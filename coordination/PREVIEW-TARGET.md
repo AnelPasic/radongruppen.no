@@ -3,7 +3,6 @@
 - Prosjektet ligger på [GitHub, gren main](https://github.com/AnelPasic/radongruppen.no).
 - Cloudflare Worker `radongruppen-no` serverer statiske Astro-filer og bruker en egen EU-D1 for ordrer.
 - [Åpne forhåndsvisningen](https://gjennomgang-radongruppen-no.anel.workers.dev).
-- Bygg fra rot med npm ci og npm run verify. Wrangler publiserer en versjon med alias gjennomgang. Cloudflare legger noindex på versjonsforhåndsvisningen.
+- Workers Builds følger `main` i GitHub og kjører `npm run build` fra repoets rot. Deploykommandoen er `npx wrangler versions upload --preview-alias gjennomgang --tag "$WORKERS_CI_COMMIT_SHA"`. Den oppdaterer gjennomgangslenken med en versjon merket med Git-committen. Cloudflare svarer med `X-Robots-Tag: noindex` på forhåndsvisningen.
 - Domenet radongruppen.no peker fortsatt til den eksisterende installasjonen. Vipps og innsending er av på forhåndsvisningen.
-- [Pages CMS](https://app.pagescms.org/github/AnelPasic/radongruppen.no/main) er koblet til `main`. En autentisert endring i forsidens sidetittel ble lagret i GitHub som `22f3f81`, åpnet igjen i editoren og verifisert på Cloudflare-versjon `fb5d2fe1` etter manuell publisering. Testtittelen er tilbakeført.
-- Automatisk publisering krever GitHub-tilkobling i den eksisterende Workeren under **Settings → Builds → Connect**. Workers Builds API svarte med HTTP 403 for den tilgjengelige Wrangler-innloggingen.
+- [Pages CMS](https://app.pagescms.org/github/AnelPasic/radongruppen.no/main) lagrer redigeringer på `main`. En autentisert testlagring av forsidens sidetittel opprettet GitHub-commit `f642764`, startet [Cloudflare-bygget](https://dash.cloudflare.com/f772a1f16c82756f67e76357c4e5adaf/workers/services/view/radongruppen-no/production/builds/a1a0d6cf-b885-4ca9-89a3-b369216ca153) og viste testtittelen på gjennomgangslenken. Testtittelen er tilbakeført.

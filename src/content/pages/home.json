@@ -1,14 +1,22 @@
 {
   "slug": "home",
+  "kind": "home",
   "seo": {
-    "title": "Radongruppen :: Radongruppen AS (CMS-autotest)",
+    "title": "Radongruppen :: Radongruppen AS",
     "description": "Vår radonrådgiver går gjennom måleresultater, bygningsinformasjon m.v.. Vi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket."
   },
   "hero": {
     "layout": "split-right",
-    "surface": "default",
     "title": "Radongruppen",
     "support": "Vi hjelper deg med radonrådgiving, leverer måleutstyr og iverksetter tiltak mot radon.",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/706a55f517f02537.jpg",
+        "alt": "",
+        "kind": "photo"
+      }
+    },
     "primaryCta": {
       "label": "Se våre radonmålere",
       "href": "/produkter/radonmaling#radonmalere"
@@ -16,79 +24,49 @@
     "secondaryCta": {
       "label": "Kontakt oss",
       "href": "/kontakt-oss"
-    },
-    "highlights": [],
-    "visual": {
-      "kind": "image",
-      "image": {
-        "src": "/images/pages/radongruppen/706a55f517f02537.jpg",
-        "kind": "photo",
-        "alt": "",
-        "positionX": 50,
-        "positionY": 50
-      }
     }
   },
   "sections": [
     {
+      "_block": "pageList",
       "id": "utforsk",
       "heading": "Våre tjenester",
-      "visibility": "visible",
-      "headingAlign": "default",
-      "surface": "default",
       "pageList": {
         "source": "pages",
         "mode": "manual",
-        "sort": "editorial",
-        "limit": 6,
         "layout": "mediaCards",
         "columns": 3,
         "entries": [
           {
-            "slug": "losninger/radon-i-borettslag",
-            "_block": "page"
+            "_block": "page",
+            "slug": "losninger/radon-i-borettslag"
           },
           {
-            "slug": "produkter/radonmaling",
-            "_block": "page"
+            "_block": "page",
+            "slug": "produkter/radonmaling"
           },
           {
-            "slug": "produkter/befaring",
-            "_block": "page"
+            "_block": "page",
+            "slug": "produkter/befaring"
           },
           {
-            "slug": "losninger/radon-i-utleieleilighet",
-            "_block": "page"
+            "_block": "page",
+            "slug": "losninger/radon-i-utleieleilighet"
           },
           {
-            "slug": "produkter/kurs",
-            "_block": "page"
+            "_block": "page",
+            "slug": "produkter/kurs"
           }
         ]
-      },
-      "_block": "pageList"
+      }
     },
     {
+      "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "headingAlign": "default",
-      "layout": "default",
-      "surface": "default",
       "body": [
         "Radongruppen henvender seg til brukere av eksisterende bygg.\n\n---\n\n### Radonproblemets omfang\n\nAnslagsvis 1 million eksisterende bygninger har for høye radonnivåer.\n\nOmtrent halvparten av nybyggene har for høye radonnivåer til tross for at den nye byggeforskriften TEK17 krever at alle nybygg skal ha radonsperre. (Pass på å måle innen reklamasjonsfristen)\n\nDet betyr at vi finner for høye radonnivåer i mange bygg: Skoler, barnehager, utleieboliger, privatboliger, arbeidsplasser, næringsbygg og offentlige bygg.\n\n#### [Målinger](/produkter/radonmaling)\n\nDet må måles for å finne byggets radonnivå\n\n#### Grenseverdier\n\nTiltak hvis større enn 100 Bq/m3\n\n#### [Løsninger](/losninger)\n\n- Trykkredusering/ventilering av grunnen\n- Tetting mot grunnen\n- Ventilasjon\n\n#### [Våre løsninger](/losninger)\n\nVår radonrådgiver går gjennom måleresultater, bygningsinformasjon m.v..\n\nVi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket.\n\nVed høye radonnivåer vil radonsug fungere best, det leder radon vekk fra bygget og hindrer radon i å trenge inn i bygningen.\n\nEtter at tiltaket er utført, måles radon på nytt med sporfilmer eller elektroniske målere.\n\nVi gjør vedlikehold på radonsugene basert på måleresultater og vi skifter filter i viften."
-      ],
-      "items": [],
-      "afterCards": [],
-      "links": [],
-      "visibility": "visible",
-      "_block": "content"
+      ]
     }
-  ],
-  "faq": [],
-  "listing": {
-    "visible": true,
-    "visual": []
-  },
-  "kind": "home",
-  "advanced": {}
+  ]
 }
