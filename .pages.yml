@@ -675,11 +675,9 @@ components:
         blocks:
           - name: none
             label: Ingen
-            type: object
             fields: []
           - name: image
             label: Bilde
-            type: object
             fields:
               - name: image
                 label: Valgt bilde og utsnitt
@@ -712,11 +710,9 @@ components:
     blocks:
       - name: none
         label: Ingen
-        type: object
         fields: []
       - name: image
         label: Bilde
-        type: object
         fields:
           - name: image
             label: Valgt bilde og utsnitt
@@ -757,10 +753,9 @@ components:
         list:
           max: 1
         blocks:
-          - { name: none, label: Ingen, type: object, fields: [] }
+          - { name: none, label: Ingen, fields: [] }
           - name: image
             label: Bilde
-            type: object
             fields:
               - { name: src, label: Bildefil, type: image, required: true, options: { media: builderListingImages } }
               - { name: alt, label: Alternativ tekst, type: string, required: true }
@@ -768,7 +763,6 @@ components:
               - { name: positionY, label: Vertikalt utsnitt (%), type: number, default: 50, options: { min: 0, max: 100 } }
           - name: icon
             label: Ikon
-            type: object
             fields:
               - name: icon
                 label: Symbol
@@ -861,7 +855,6 @@ components:
         component: builderSharedPlacement
       - name: global
         label: Globalt element
-        type: object
         fields:
           - { name: id, label: Seksjonsanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
           - name: element
@@ -881,7 +874,6 @@ components:
           - { name: visibility, label: Visning, component: builderVisibility }
       - name: pageList
         label: Innholdsliste
-        type: object
         fields:
           - { name: id, label: Seksjonsanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
           - { name: heading, label: Overskrift, type: string, required: true }
@@ -951,17 +943,14 @@ components:
                 blocks:
                   - name: page
                     label: Nettside eller artikkel
-                    type: object
                     fields:
                       - { name: slug, label: Side, component: builderPageReference, required: true }
                   - name: case
                     label: Godkjent kundecase
-                    type: object
                     fields:
                       - { name: caseId, label: Case-ID fra godkjent register, type: string, required: true }
                   - name: url
                     label: Manuell URL
-                    type: object
                     fields:
                       - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
                       - { name: href, label: URL (intern eller http/https), type: string }
@@ -1555,7 +1544,7 @@ content:
           - { name: max, label: Største antall, type: number, required: true }
 
   - name: starter404
-    label: 404
+    label: "404"
     type: file
     path: src/content/pages/404.json
     format: json
