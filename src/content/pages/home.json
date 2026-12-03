@@ -71,7 +71,7 @@
     {
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "headingAlign": "center",
+      "headingAlign": "left",
       "layout": "default",
       "surface": "default",
       "body": [
