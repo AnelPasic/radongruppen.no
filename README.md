@@ -11,6 +11,7 @@ Nettsted og butikk for Radongruppen AS. Astro-starteren fra Medon Web System er 
 
 ## Innhold og nettbutikk
 
+- [Åpne Radongruppen i Pages CMS](https://app.pagescms.org/github/AnelPasic/radongruppen.no/main). Bruk **Forside**, **Eksisterende sider**, **Globale Elementer** og **Nettbutikk** for å redigere. Varepriser oppgis i øre.
 - `src/content/legacy-urls.json` er URL-listen fra Concrete-sitemapet. Wordmark, menyer, sider og produktkatalog hentes fra de Git-baserte Pages CMS-kildene. Eksisterende URL-slugger er skrivebeskyttet i CMS.
 - `public/_redirects` inneholder de gamle medie- og dokumentadressene. Ett dokument kan nås via flere tidligere adresser.
 - Nettbutikken har Sporfilm SPAR, AlphaE og Airthings Wave med dagens varepriser. Ordresummen har ett tillegg på 99 kr for Hjem i posten til adresser i Norge. Dagens minste bestilling på to sporfilmer er videreført.
