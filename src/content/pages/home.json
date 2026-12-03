@@ -72,7 +72,7 @@
       "id": "informasjon",
       "heading": "Mer informasjon",
       "headingAlign": "left",
-      "layout": "default",
+      "layout": "two-columns",
       "surface": "default",
       "body": [
         "Radongruppen henvender seg til brukere av eksisterende bygg."
