@@ -1,0 +1,36 @@
+{
+  "slug": "personvern",
+  "kind": "article",
+  "seo": {
+    "title": "Personvern | Radongruppen AS",
+    "description": "Slik behandler Radongruppen opplysninger ved henvendelser og kjøp."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Personvern",
+    "support": "Opplysninger ved kontakt og bestilling",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "opplysninger",
+      "heading": "Når du kontakter oss eller bestiller",
+      "body": "Radongruppen AS behandler kontaktopplysninger og opplysningene du deler i kontaktskjemaet for å svare på henvendelsen din. Ved kjøp bruker vi ordreinformasjon og leveringsopplysningene du deler via Vipps til å behandle betalingen, sende ordrebekreftelse og levere varene. Vi bruker opplysninger om kjøp til å håndtere regnskap, retur og reklamasjon."
+    },
+    {
+      "_block": "content",
+      "id": "leverandoerer",
+      "heading": "Leverandører og lokal lagring",
+      "body": "Vipps behandler betaling, Cloudflare drifter nettstedet og lagring, og Resend hjelper oss å levere e-post. Vi deler nødvendige leveringsopplysninger med fraktleverandøren. Nettleseren lagrer handlekurven og en midlertidig referanse for å knytte handlekurven til betalingsforsøket."
+    },
+    {
+      "_block": "content",
+      "id": "rettigheter",
+      "heading": "Spørsmål om personvern",
+      "body": "Ta kontakt på [post@radongruppen.no](mailto:post@radongruppen.no) hvis du vil be om innsyn, retting eller sletting. Du kan også klage til [Datatilsynet](https://www.datatilsynet.no/)."
+    }
+  ]
+}

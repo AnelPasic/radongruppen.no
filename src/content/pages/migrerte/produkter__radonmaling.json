@@ -1,0 +1,39 @@
+{
+  "slug": "produkter/radonmaling",
+  "kind": "service",
+  "seo": {
+    "title": "Radonmåling - Her kan du bestille Radonmålere",
+    "description": "Radonmåling kan utføres med passive sporfilmer eller med elektronisk radonmåler. Her kan du bestille radonmålere, både passive og elektroniske."
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "Radonmåling",
+    "support": "«Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.» – DSA (Direktoratet for strålevern og atomsikkerhet).",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/d8d4f177fb12e3ee.jpg",
+        "alt": "Radonmåling",
+        "kind": "photo"
+      }
+    },
+    "eyebrow": "Her kan du bestille Radonmålere"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "### Måling av radonnivået i et hjem eller en bolig.\n\nRadon er en usynlig og luktfri radioaktiv gass som kan være skadelig over tid. Derfor er det viktig å måle radonnivåene i hjemmet ditt for å sikre at de ligger innenfor grenseverdiene.\n\n**Vi tilbyr to typer radonmålere:**\n\n#### Sporfilmer (SPAR)\n\nEn rimelig og pålitelig metode som måler over minst to måneder.\n\n#### Elektroniske målere\n\nBruker ionisasjonskammer og gir målinger over flere måneder.\n\nMålingene bør gjøres over en periode som gir et representativt bilde – minst to måneder er anbefalt for å være sikker. Når målingen er ferdig, analyseres sporfilmer eller elektroniske data, og du får en rapport med radonnivået i boligen din.\n\nHvis radonnivået er for høyt, kan vi hjelpe med råd og tiltak – for eksempel ventilasjon eller tetting av sprekker.\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n### Radonmåling med sporfilmer\n\nVåre sporfilmer leveres av en uavhengig 3.-part med akkreditert analyselab. Etter at målingene er utført, sendes sporfilmene direkte til denne laben.\n\nSporfilmer er små plastbiter som er merket med et radioaktivt stoff. Når radongass passerer gjennom sporfilmene, blir det radioaktive stoffet ionisert og gir et synlig mønster på filmen. Ved å telle antallet av ioniserte partikler på filmen etter en periode, kan man beregne radonnivået i rommet.\n\n### Radonmåling med elektroniske målere\n\nElektroniske målere kan erstatte sporfilmer ved at det måles på samme måte, dvs. minst 2 mnd. i vinterhalvåret. Noen av de elektroniske målerne kan også benyttes til TRINN 2-målinger.\n\nElektroniske målere bruker en ionisasjonskammer og en detektor for å måle radonnivået. Når radongass passerer gjennom ionisasjonskammeret, blir det ionisert og gir en elektrisk strøm som blir målt av detektoren. Ved å måle strømmen over en periode, kan man beregne radonnivået i rommet.\n\n#### Hva er Radon?\n\nRadon er en naturlig forekommende radioaktiv gass som finnes i miljøet. Denne gassen produseres ved naturlig nedbrytning av uran som finnes i bergarter og jordsmonn. Den er oppkalt etter den tsjekkiske landsbyen Radon, hvor den først ble identifisert i 1900. Høye nivåer av radon kan finnes i bygninger over hele verden. Det er en fargeløs, luktfri og smakløs gass som kan skade lunger og andre kroppsorganer. Radon finnes over hele verden og finnes i de fleste land. I noen europeiske land varierer den gjennomsnittlige konsentrasjonen av radon fra 80 til 1000 Bq/m³. Land som USA, Canada, Australia og New Zealand har lavere konsentrasjoner av radon. Det er imidlertid ingen sikre nivåer for radon fordi det er en radioaktiv gass som skader menneskers helse.\n\n#### Er Radon en helsefare?\n\nRadon har vist seg å være ansvarlig for lungekreft og luftveisproblemer. Ifølge Verdens helseorganisasjon forårsaker radon mer enn 20 000 dødsfall over hele verden hvert år. Dette beviser at radon utgjør en alvorlig helserisiko hvis den ikke måles og utbedres riktig. Alle som opplever symptomer som kortpustethet eller brystsmerter bør oppsøke lege umiddelbart. Disse symptomene viser at ens eksponering for høye nivåer av radon har skadet kroppen uopprettelig. Derfor bør alle iverksette tiltak for å beskytte seg selv og sine familier mot denne farlige gassen ved å måle radonnivåer i hjemmene eller på arbeidsplassene."
+    }
+  ],
+  "listing": {
+    "title": "Radonmåling",
+    "summary": "«Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.» – DSA (Direktoratet for strålevern og atomsikkerhet).",
+    "visual": {
+      "kind": "image",
+      "src": "/images/listing/radongruppen/7ecb36ca312ffac9.jpg",
+      "alt": "Radonmåling"
+    }
+  }
+}

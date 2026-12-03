@@ -1,0 +1,33 @@
+---
+import CardDecorations from './CardDecorations.astro';
+import PhosphorIcon from './PhosphorIcon.astro';
+import TermText from './TermText.astro';
+import RichMarkdown from './RichMarkdown.astro';
+import {hasRichMarkdown} from '../lib/rich-markdown';
+import type {CardDecoration} from '../lib/card-decoration';
+import type {CardDescriptionDisplay} from '../lib/card-description';
+interface Props extends CardDecoration {title:string;headline?:string;text:string;descriptionDisplay?:CardDescriptionDisplay;number?:string;titleTerms?:string[];textTerms?:string[];iconBesideTitle?:boolean;badgeCheck?:boolean;titleId?:string;hideEmptyDescription?:boolean;}
+const {title,headline,text,descriptionDisplay='default',number,titleTerms=[],textTerms=[],iconName,badge,badgeClass,badgeStyle,badgeSize,iconBesideTitle=false,titleId,hideEmptyDescription=false}=Astro.props;
+const heading=headline?.trim();
+const collapsed=descriptionDisplay!=='default'&&Boolean(text.trim());
+const DescriptionContainer=collapsed?'details':'div';
+const DescriptionTrigger=collapsed?'summary':'div';
+const bodyClass='text-(length:--type-body) leading-(--leading-body)';
+---
+    {!iconBesideTitle && <CardDecorations title={heading ? title : undefined} iconName={iconName} badge={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} />}
+    {number && <span class="font-semibold" aria-hidden="true" data-card-number>{number}</span>}
+    <DescriptionContainer class:list={[collapsed?'collapse relative z-20 rounded-none bg-transparent':'contents',collapsed&&descriptionDisplay==='plus'&&'collapse-plus',collapsed&&descriptionDisplay==='arrow'&&'collapse-arrow']} data-card-description={collapsed?descriptionDisplay:undefined}>
+    <DescriptionTrigger class:list={[collapsed?'collapse-title min-h-0 p-0 after:end-0 after:top-1/2':'contents',collapsed&&descriptionDisplay!=='hover'&&'pe-8',collapsed&&descriptionDisplay==='plus'&&'after:-translate-y-1/2 after:leading-[0.5rem]']} aria-label={collapsed?heading||title:undefined}>
+    <h3 id={titleId} class:list={['card-title', iconBesideTitle && 'justify-between gap-3']}>
+      {iconBesideTitle ? <>
+        <span class="min-w-0"><TermText text={title} terms={titleTerms} /></span>
+        <PhosphorIcon name={iconName} class="card-icon" />
+      </> : <TermText text={heading || title} terms={titleTerms} />}
+    </h3>
+    </DescriptionTrigger>
+    <div class={collapsed?'collapse-content p-0':'contents'}>
+    {(!hideEmptyDescription || text.trim()) && (hasRichMarkdown(text) || (heading && /\r?\n[ \t]*\r?\n/.test(text))
+      ? <RichMarkdown text={text} variant="card" class={heading ? 'mt-[18px] mb-5' : collapsed ? 'mt-5' : undefined} />
+      : <p class:list={[bodyClass, heading && 'mt-[18px] mb-5 grow-0', collapsed&&!heading&&'mt-5']}><TermText text={text} terms={textTerms} /></p>)}
+    </div>
+    </DescriptionContainer>

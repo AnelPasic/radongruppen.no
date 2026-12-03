@@ -1,0 +1,45 @@
+{
+  "slug": "ressurser",
+  "kind": "index",
+  "seo": {
+    "title": "Ressurser :: Radongruppen AS",
+    "description": "Ressurser | Radongruppen AS"
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Ressurser",
+    "support": "Ressurser",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "pageList",
+      "id": "utforsk",
+      "heading": "Les mer",
+      "pageList": {
+        "source": "pages",
+        "mode": "manual",
+        "layout": "mediaCards",
+        "columns": 3,
+        "entries": [
+          {
+            "_block": "page",
+            "slug": "ressurser/radonvitenskap"
+          },
+          {
+            "_block": "page",
+            "slug": "ressurser/myndighetene"
+          }
+        ]
+      }
+    },
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+    }
+  ]
+}

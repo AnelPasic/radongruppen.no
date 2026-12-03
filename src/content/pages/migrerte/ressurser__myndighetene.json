@@ -1,0 +1,28 @@
+{
+  "slug": "ressurser/myndighetene",
+  "kind": "article",
+  "seo": {
+    "title": "Myndighetene :: Radongruppen AS",
+    "description": "Myndighetene | Radongruppen AS"
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Myndighetene",
+    "support": "Myndighetene",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n#### [DSA]( https://dsa.no/radon)\n\nDirektoratet for strålevern og atomsikkerhet\n\n<https://dsa.no/radon>\n\n#### [AT](https://arbeidstilsynet.no)\n\nArbeidstilsynet\n\n<https://arbeidstilsynet.no>\n\n#### [NGU](https://ngu.no)\n\nNorges geologiske undersøkelser\n\n<https://ngu.no>\n\n#### [DIBK](https://dibk.no)\n\nDirektoratet for byggkvalitet\n\n<https://dibk.no>\n\nEksponering for radon øker risikoen for lungekreft og Norge er blant landene i verden som er mest utsatt. En ny nasjonal strategi skal bidra til mindre radoneksponering i befolkningen og redusere antallet lungekrefttilfeller fra radon på sikt. Eksponeringen skjer i hovedsak i egen bolig, der oppholdstiden er lengst. Radon er den viktigste årsaken til lungekreft etter røyking.\n\nLes [Ny nasjonal strategi for å redusere radonekspontering her](https://www.dsa.no/nyheter/ny-nasjonal-strategi-for-a-redusere-radoneksponering). (DSA.no)\n\n#### Grenseverdier\n\n#### Tiltaksgrense: 100 Bq/m³\n\nBegrepet tiltaksgrense defineres som den grensen hvor Direktoratet for strålevern og atomsikkerhet (DSA) anbefaler at tiltak alltid iverksettes.\n\n#### Grenseverdi: 200 Bq/m³\n\nBegrepet grenseverdi defineres som den grensen som DSA vurderer at alle oppholdsrom i alle bygninger bør tilfredsstille.\n\nMan skal søke å oppnå så lave nivåer som mulig – tiltak kan også være aktuelt under tiltaksgrensen\n\n#### Forskrifter\n\nDisse oppholdsstedene må dokumentere radonnivåer under grenseverdiene:\n\n- * Utleieboliger (strålevernforskriften)\n- * Skoler og barnehager (strålevernforskriften)\n- * Arbeidsplasser (arbeidsgivere må dokumentere trygge arbeidsplasser, arbeidsmiljøloven)\n- * Boligsamvirker (styrene har vedlikeholdsplikt, internkontrollforskriften)\n\n### Anbefalinger\n\nFor privatboliger er det ingen pålegg fra myndighetene. DSA anbefaler sterkt at også private huseiere sørger for at oppholdsrommene har radonnivåer under grenseverdiene."
+    }
+  ],
+  "listing": {
+    "title": "Myndighetene",
+    "summary": "Myndighetene"
+  }
+}

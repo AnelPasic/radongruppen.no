@@ -1,0 +1,34 @@
+{
+  "slug": "produkter/radonmaling/airthings-elektronisk",
+  "kind": "service",
+  "seo": {
+    "title": "Airthings - Elektronisk radonmåler for huseiere.",
+    "description": "Elektronisk radonmåler for huseiere. Noen av disse målerne avleses via en APP i smarttelefoner.\nDen enkleste modellen er Wave, kr 2 000."
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "Airthings - Elektronisk",
+    "support": "Elektronisk radonmåler for huseiere. Noen av disse målerne avleses via en APP i smarttelefoner.",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/8aec42b2dd1a6713.jpg",
+        "alt": "Airthings - Elektronisk",
+        "kind": "illustration"
+      }
+    },
+    "eyebrow": "Airthings - Elektronisk radonmåler for huseiere.",
+    "primaryCta": {
+      "label": "Bestill med Vipps",
+      "href": "/produkter/radonmaling/airthings-elektronisk#bestill"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "Elektroniske målere kan erstatte sporfilmer ved at det måles på samme måte, dvs. minst 2 mnd. i vinterhalvåret. Noen av de elektroniske målerne kan også benyttes til TRINN 2-målinger.\n\nMer info: <https://www.airthings.com/>\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+    }
+  ]
+}

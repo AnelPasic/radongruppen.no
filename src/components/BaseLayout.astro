@@ -1,0 +1,51 @@
+---
+import type { BuilderPage } from '../page-builder';
+import { publicPath } from '../page-builder';
+import { chrome } from '../lib/load-site';
+import { resolveSiteFavicon } from '../lib/site-favicon';
+import { parseDaisyTheme } from '../lib/site-chrome-theme';
+import SiteChromeHeader from './SiteChromeHeader.astro';
+import SiteChromeFooter from './SiteChromeFooter.astro';
+import SiteChromeThemeHead from './SiteChromeThemeHead.astro';
+import SiteChromeSearchHead from './SiteChromeSearchHead.astro';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/outfit';
+import '../styles/global.css';
+import AdvancedScripts from './AdvancedScripts.astro';
+type Props = {page:BuilderPage;title?:never;description?:never;noindex?:never}|{page?:never;title:string;description:string;noindex:true};
+const { page } = Astro.props;
+const noindex=Astro.props.noindex||page?.slug==='404';
+const seo=page?.seo??{title:Astro.props.title!,description:Astro.props.description!};
+const canonical = new URL(page?publicPath(page.slug):Astro.url.pathname, Astro.site);
+const lightTheme = parseDaisyTheme(chrome.themes.lightCss, 'light').name;
+const darkTheme = parseDaisyTheme(chrome.themes.darkCss, 'dark').name;
+const defaultTheme = chrome.themes.defaultMode === 'dark' ? darkTheme : lightTheme;
+const favicon = resolveSiteFavicon(chrome);
+---
+<!doctype html>
+<html lang="nb" data-theme={defaultTheme} data-mws-theme-mode={chrome.themes.defaultMode} data-mws-light-theme={lightTheme} data-mws-dark-theme={darkTheme}>
+<head>
+  <!-- Establish order before Astro's component CSS chunks can create a layer. -->
+  <style is:inline>@layer theme, base, composition, components, utilities, project;</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {noindex && <meta name="robots" content="noindex,nofollow" />}
+  <meta name="description" content={seo.description} />
+  <link rel="canonical" href={canonical.href} />
+  <title>{seo.title}</title>
+  {favicon && <link rel="icon" type={favicon.type} sizes={favicon.sizes} href={favicon.href} />}
+  <SiteChromeThemeHead themes={chrome.themes} typography={chrome.typography} enabled={chrome.headerOptions.showThemeSwitch} />
+  <SiteChromeSearchHead config={chrome} />
+  <AdvancedScripts sources={[chrome.advanced, page?.advanced]} placement="headerJs" />
+</head>
+<body class="site-shell" data-ui-shell>
+  <SiteChromeHeader config={chrome} />
+  <main id="main" data-pagefind-body={noindex ? undefined : ''} data-pagefind-ignore={noindex ? 'all' : undefined}><slot /></main>
+  <SiteChromeFooter config={chrome} />
+  {chrome.headerOptions.showSearch && chrome.search?.mode === 'pagefind' && <pagefind-modal reset-on-close></pagefind-modal>}
+  <AdvancedScripts sources={[chrome.advanced, page?.advanced]} placement="footerJs" />
+</body>
+</html>

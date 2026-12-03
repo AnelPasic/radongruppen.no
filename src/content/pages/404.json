@@ -1,0 +1,27 @@
+{
+  "slug": "404",
+  "kind": "utility",
+  "seo": {
+    "title": "Siden finnes ikke | Radongruppen AS",
+    "description": "Siden finnes ikke på radongruppen.no."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Vi fant ikke siden",
+    "support": "Sjekk adressen, eller gå til forsiden for å finne det du leter etter.",
+    "primaryCta": {
+      "label": "Til forsiden",
+      "href": "/"
+    },
+    "visual": {
+      "kind": "none"
+    },
+    "family": "error"
+  },
+  "listing": {
+    "title": "404",
+    "visible": false
+  },
+  "faq": [],
+  "sections": []
+}

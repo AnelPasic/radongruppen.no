@@ -1,0 +1,119 @@
+/* H-023B: component-owned package composition; palette and primitives belong to app.css/daisyUI. */
+@layer composition {
+.package-offer .package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-lg); margin-top: 44px; }
+.package-section.package-offer { background: var(--color-base-200); }
+.package-offer .package-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); flex-wrap: wrap; }
+.package-offer .package-descriptor { font-size: var(--type-body-lg); margin-top: 14px; line-height: var(--leading-body); }
+.package-offer .package-price { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.package-offer .package-price > p:first-child { font-family: var(--heading); font-size: var(--type-body-lg); line-height: var(--leading-body); font-weight: var(--weight-heading); letter-spacing: -.03em; }
+.package-offer .package-price-amount { font-size: var(--type-h3); line-height: var(--leading-h3); }
+.package-offer .package-price-unit { font-family: var(--body); font-size: var(--type-meta); letter-spacing: 0; white-space: nowrap; line-height: var(--leading-small); }
+.package-offer .package-price .small-copy { font-size: var(--type-meta); margin-top: 14px; line-height: var(--leading-small); }
+.package-offer .package-notes { margin-top: 40px; font-size: var(--type-meta); line-height: var(--leading-small); color: var(--muted); }
+.package-offer .package-notes p + p { margin-top: 10px; }
+.package-offer .package-budget-note { font-weight: var(--weight-heading); color: var(--ink); }
+.package-offer .package-card .btn { margin-top: 24px; }
+@media (max-width: 900px) {
+  .package-offer .package-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .package-offer .package-card .btn { align-self: start; }
+}
+@media (max-width: 650px) {
+  .package-offer .package-grid { gap: var(--gap); margin-top: 32px; }
+}
+.package-offer .package-grid { align-items: start; gap: var(--gap); }
+.package-offer-full { padding-block: 24px 36px; }
+/* Package-card remains only as a feature-specific hook; daisyUI owns border, surface, padding and radius. */
+.package-offer .package-card { min-height: 770px; }
+.package-offer .package-top { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: var(--gap-sm); min-height: 68px; }
+.package-offer .package-heading { display: flex; flex-direction: column; align-items: start; gap: var(--gap-xs); }
+.package-offer .package-heading h2, .package-offer .package-heading h3 { font-size: var(--type-h4); line-height: var(--leading-h4); }
+.package-offer .package-price { margin: 0; border: 0; padding: 0; text-align: right; }
+.package-offer .package-price > p:first-child { font-size: var(--type-body-lg); line-height: var(--leading-body); }
+.package-offer .package-price-amount { font-size: var(--type-h3); line-height: var(--leading-h3); }
+.package-offer .package-price-unit { font-size: var(--type-meta); line-height: var(--leading-small); }
+.package-offer .package-price .small-copy { margin-top: 4px; }
+.package-offer .package-price-prefix { font-size: var(--type-meta); margin-right: .2em; line-height: var(--leading-small); }
+.package-offer .package-descriptor { font-family: var(--heading); font-size: var(--type-body-lg); line-height: var(--leading-body); font-weight: var(--weight-heading); margin-top: 12px; min-height: 28px; }
+.package-offer .package-visual-area { height: 120px; width: 100%; margin-block: 16px; border-radius: var(--radius-md); overflow: hidden; display: grid; place-items: center; background: var(--color-info); color: var(--color-info-content); }
+.package-offer .package-visual-area-accelerating { background: color-mix(in srgb, var(--color-secondary) 12%, var(--color-base-100)); color: var(--color-base-content); }
+.package-offer .package-visual-area-tracks { background: color-mix(in srgb, var(--color-accent) 12%, var(--color-base-100)); color: var(--color-base-content); }
+.package-offer .package-visual { width: 100%; height: 100%; }
+.package-offer .package-visual-area[data-supplied="true"] { background: transparent; }
+.package-offer .package-block-heading { font-family: var(--body); font-size: var(--type-label); font-weight: var(--weight-heading); line-height: var(--leading-small); letter-spacing: 0; margin-bottom: 6px; }
+.package-offer .package-fit, .package-offer .package-detail { font-size: var(--type-body-sm); line-height: var(--leading-body); color: var(--muted); }
+.package-offer .package-fit { margin-bottom: 16px; }
+.package-offer .package-situations { margin-bottom: 16px; }
+.package-offer .package-situations ul, .package-offer .package-icon-items { margin: 0; }
+.package-offer .package-situations ul { padding-left: 18px; font-size: var(--type-body-sm); line-height: var(--leading-body); color: var(--muted); }
+.package-offer .package-situations li + li { margin-top: 7px; }
+.package-offer .package-focus { margin-bottom: 16px; }
+.package-offer .package-icon-items { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-sm); }
+.package-offer .package-icon-items li { display: flex; gap: var(--gap-xs); align-items: start; min-width: 0; font-size: var(--type-body-sm); line-height: var(--leading-body); }
+.package-offer .package-icon-items span { min-width: 0; overflow-wrap: anywhere; }
+.package-offer .package-focus-icon { flex-shrink: 0; width: 20px; height: 20px; color: var(--color-primary); }
+.package-offer .is-recommended .package-focus-icon { color: var(--color-secondary); }
+.package-offer .package-icon-items.package-combos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-sm); }
+.package-offer .package-combos li { flex-direction: column; }
+.package-offer .package-card .btn { margin-top: auto; align-self: stretch; justify-content: space-between; }
+.package-offer .package-uncertain { margin-top: 16px; font-size: var(--type-body-sm); line-height: var(--leading-body); }
+.package-offer .package-details { margin-top: 12px; font-size: var(--type-body-sm); line-height: var(--leading-body); }
+.package-offer .package-details summary { cursor: pointer; padding-block: 8px; }
+.package-offer .package-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.package-offer .package-detail { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 24px; }
+.package-offer .package-detail > * + * { margin-top: 24px; }
+.package-offer .package-detail ul { padding-left: 18px; }
+.package-offer .package-detail li + li { margin-top: 12px; }
+.package-offer .package-focus-label { color: var(--ink); }
+.package-offer .package-focus-description { margin-top: 6px; }
+.package-offer .package-price-note { font-size: var(--type-meta); color: var(--muted); line-height: var(--leading-small); }
+/* Former stand-alone order layout removed: forms now expand in each global package card. */
+@media (max-width: 1100px) {
+  .package-offer .package-grid { gap: var(--gap-md); }
+}
+@media (max-width: 900px) { .package-offer .package-icon-items.package-combos { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .package-offer .package-combos li { flex-direction: row; } }
+@media (max-width: 650px) {
+  .package-offer .package-grid { gap: var(--gap-lg); }
+}
+@media (max-width: 650px) {
+  .package-offer .package-card { min-height: 0; }
+}
+@media (max-width: 650px) {
+  .package-offer .package-visual-area { height: 110px; }
+}
+@media (max-width: 650px) {
+  .package-offer .package-card .btn { margin-top: 0; }
+}
+@media (max-width: 650px) {
+  .package-offer .package-descriptor { min-height: 0; }
+}
+@media (max-width: 359px) { .package-offer .package-top { gap: var(--gap-xs); } }
+@media (max-width: 359px) { .package-offer .package-price-unit { display: block; } }
+.package-offer .package-infographic { display: grid; align-items: center; width: 100%; height: 100%; min-height: 0; min-width: 0; padding: 6px 10px; }
+.package-offer .package-infographic.has-caption { grid-template-columns: minmax(0, 1.65fr) minmax(104px, 1fr); gap: 10px; }
+.package-offer .package-infographic .package-visual { display: block; min-width: 0; min-height: 0; }
+.package-offer .package-visual-caption { min-width: 0; padding: 6px 8px; background: var(--color-info); color: var(--color-info-content); border-radius: var(--radius-md); overflow-wrap: break-word; }
+.package-offer .package-visual-caption p:first-child { font-family: var(--heading); font-size: var(--type-meta); font-weight: var(--weight-heading); line-height: var(--leading-small); letter-spacing: -.01em; }
+.package-offer .package-visual-caption p + p { margin-top: 6px; font-size: var(--type-meta); line-height: var(--leading-small); }
+.package-offer .package-visual-area[data-editorial="true"] { background: linear-gradient(115deg, var(--color-base-100), color-mix(in srgb, var(--color-info) 35%, var(--color-base-100))); color: var(--color-base-content); }
+.package-offer .package-visual-area-accelerating[data-editorial="true"] { background: linear-gradient(115deg, var(--color-base-100), color-mix(in srgb, var(--color-accent) 20%, var(--color-base-100))); }
+@media (max-width: 359px) { .package-offer .package-infographic.has-caption { gap: 6px; } }
+/* Global package order: compact in-card reveal using existing daisyUI inputs. */
+.package-offer .package-order-inline { margin-top: auto; min-width: 0; }
+.package-offer .package-order-inline > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--gap-xs); width: 100%; }
+.package-offer .package-order-inline > summary::-webkit-details-marker { display: none; }
+.package-offer .package-order-inline > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.package-offer .package-order-inline[open] > summary { margin-bottom: 16px; }
+.package-offer .package-order-panel { border-top: 1px solid var(--line); padding-top: 16px; }
+.package-offer .package-order-panel h4 { font-size: var(--type-body-lg); line-height: var(--leading-body); font-weight: var(--weight-heading); }
+.package-offer .package-order-panel > p { color: var(--muted); font-size: var(--type-body-sm); line-height: var(--leading-body); margin-top: 8px; }
+.package-offer .package-order-panel form { display: grid; gap: 12px; margin-top: 16px; }
+.package-offer .package-order-panel label { font-size: var(--type-label); font-weight: var(--weight-label); }
+.package-offer .package-order-fields { display: grid; gap: 8px; }
+.package-offer .package-order-panel .form-privacy { font-size: var(--type-helper); color: var(--muted); line-height: var(--leading-small); }
+.package-offer .package-order-panel .form-notice { font-size: var(--type-helper); line-height: var(--leading-small); }
+.package-offer .package-order-panel .package-order-submit { margin: 4px 0 0; width: 100%; }
+.package-offer .package-order-panel .package-order-submit:disabled { opacity: .65; cursor: not-allowed; }
+}

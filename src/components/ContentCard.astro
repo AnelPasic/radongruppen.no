@@ -1,0 +1,88 @@
+---
+import Arrow from './Arrow.astro';
+import CardContent from './CardContent.astro';
+import type {HTMLAttributes} from 'astro/types';
+import { resolveCardImage, type CardImage } from '../lib/card-image';
+import type { CardDecoration } from '../lib/card-decoration';
+import { actionClasses, buttonChoice, type ButtonStyle } from '../lib/section-buttons';
+import type {CardDescriptionDisplay} from '../lib/card-description';
+import { surfaceAttribute, surfaceClasses, type Surface } from '../lib/surface';
+
+interface Props extends CardDecoration {
+  class?: string;
+  bodyClass?: string;
+  titleId?: string;
+  attributes?: HTMLAttributes<'article'>;
+  title: string;
+  headline?: string;
+  descriptionDisplay?: CardDescriptionDisplay;
+  image?: CardImage;
+  text: string;
+  surface?: Surface;
+  number?: string;
+  href?: string;
+  label?: string;
+  titleTerms?: string[];
+  textTerms?: string[];
+  linkVariant?: 'button' | 'text';
+  buttonStyle?: ButtonStyle;
+  transparent?: boolean;
+}
+const { title, headline, text, surface, number, href, label, iconName, badge, badgeClass, badgeStyle, badgeSize,
+  titleTerms = [], textTerms = [], linkVariant = 'button', buttonStyle, transparent = false } = Astro.props;
+const heading = headline?.trim();
+const descriptionDisplay=Astro.props.descriptionDisplay??'default';
+const image = resolveCardImage(Astro.props.image);
+const iconBesideTitle = !heading && !badge?.trim() && Boolean(iconName);
+const selected = surfaceAttribute(surface) ?? 'base-100';
+const action = buttonChoice(buttonStyle) ?? (linkVariant === 'text' ? 'link' : 'btn');
+const supplemental=Astro.slots.has('default');
+const contentProps={title,headline:heading,text,descriptionDisplay,number,titleTerms,textTerms,iconName,badge,badgeClass,badgeStyle,badgeSize,iconBesideTitle,titleId:Astro.props.titleId};
+---
+<article {...Astro.props.attributes} class:list={['card min-w-0 wrap-anywhere',Astro.props.class,
+  transparent ? 'bg-transparent card-border border-base-300' : surfaceClasses(selected),
+  !transparent && selected === 'base-200' && 'border border-base-300',
+]} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected}>
+  {image && <figure class="shrink-0">
+    <img src={image.src} alt={image.alt} width="1200" height="800" loading="lazy" decoding="async"
+      class="aspect-3/2 w-full object-cover" style={{ objectPosition: `${image.positionX}% ${image.positionY}%` }} />
+  </figure>}
+  <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5',Astro.props.bodyClass]}>
+    {supplemental ? <header class:list={['flex min-w-0 flex-col',heading?'gap-0':'gap-5']}>
+      <CardContent {...contentProps} hideEmptyDescription><slot name="icon" slot="icon" /></CardContent>
+    </header> : <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>}
+    <slot />
+    {(href || Astro.slots.has('actions')) && <div class:list={['card-actions', action === 'link' ? 'mt-auto pt-3' : 'mt-3']}>
+      <slot name="actions">
+        {href && <a class={actionClasses(action)} href={href}>{label || title}<Arrow diagonal /></a>}
+      </slot>
+    </div>}
+  </div>
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details[data-card-description="hover"]').forEach(details=>{
+    const summary=details.querySelector('summary')!;
+    let pinned=false,hovering=false;
+    summary.addEventListener('pointerenter',event=>{
+      if(event.pointerType!=='mouse'||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+      hovering=true;details.open=true;
+    });
+    details.addEventListener('pointerleave',event=>{
+      if(event.pointerType!=='mouse')return;
+      hovering=false;
+      const focusedContent=details.contains(document.activeElement)&&document.activeElement!==summary;
+      if(!pinned&&!focusedContent)details.open=false;
+    });
+    summary.addEventListener('click',event=>{
+      if(event.defaultPrevented||(event.target instanceof Element&&event.target.closest('a,button')))return;
+      event.preventDefault();pinned=!pinned;details.open=pinned||hovering;
+    });
+    details.addEventListener('focusout',event=>{
+      if(!details.contains(event.relatedTarget as Node)&&!pinned&&!hovering)details.open=false;
+    });
+    details.addEventListener('keydown',event=>{
+      if(event.key!=='Escape')return;
+      pinned=false;hovering=false;details.open=false;summary.focus();event.preventDefault();
+    });
+  });
+</script>
+</article>

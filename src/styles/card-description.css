@@ -1,0 +1,28 @@
+@layer project {
+  /* Only lists with an actual disclosure use each card's natural height. */
+  :has(> [data-content-card] [data-card-description]) > [data-content-card] {
+    align-self: start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[data-card-description] {
+      transition: grid-template-rows 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    details[data-card-description]::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      transition:
+        height 240ms cubic-bezier(0.2, 0, 0, 1),
+        content-visibility 240ms allow-discrete;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details[data-card-description],
+    details[data-card-description]::details-content,
+    details[data-card-description] > summary::after {
+      transition: none;
+    }
+  }
+}

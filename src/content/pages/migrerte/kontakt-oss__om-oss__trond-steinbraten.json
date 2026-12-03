@@ -1,0 +1,24 @@
+{
+  "slug": "kontakt-oss/om-oss/trond-steinbraten",
+  "kind": "article",
+  "seo": {
+    "title": "Trond Steinbråten",
+    "description": "Montør, teknisk leder og medeier"
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Trond Steinbråten",
+    "support": "Fagbrev og mange års erfaring fra bil- og mc bransjen Ca 10 år i oljebransjen innenfor test og utvikling Har drevet Norsk Radonsanering AS siden 1999 Jobbet med radon på heltid siden 2009. Ansvarlig for våre tekniske løsninger innen tiltak.",
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+    }
+  ]
+}

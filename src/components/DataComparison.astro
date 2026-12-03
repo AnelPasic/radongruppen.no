@@ -1,0 +1,50 @@
+---
+import {comparisonRows,formatComparisonValue,type DataComparison} from '../lib/data-comparison';
+import DataComparisonValue from './DataComparisonValue.astro';
+import ContentCard from './ContentCard.astro';
+import ComparisonStat from './ComparisonStat.astro';
+import {surfaceClasses,type Surface} from '../lib/surface';
+import {sectionDefaultsAt} from '../lib/section-appearance';
+import {resolveSectionSurface} from '../lib/surface';
+import {resolveHeadingAlignment,type HeadingAlign} from '../lib/heading-alignment';
+import {chrome} from '../lib/load-site';
+interface Props {section:{id:string;heading:string;eyebrow?:string;intro?:string;surface?:Surface;headingAlign?:HeadingAlign;dataComparison:DataComparison};index?:number;class?:string;}
+const {section,index,class:className}=Astro.props;
+const data=section.dataComparison,rows=comparisonRows(data);
+const bodyRows=rows.length+1+Number(data.options.some(option=>option.href));
+const defaults=sectionDefaultsAt(chrome,index);
+const surface=resolveSectionSurface(section.surface,defaults?.surface);
+const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAlign);
+---
+<section id={section.id} aria-labelledby={section.id+'-heading'} class:list={['content-section section-space',className]} data-surface={surface} data-data-comparison>
+ <div class="shell">
+  <div class="section-heading" data-heading-align={alignment}>
+   <div>{section.eyebrow&&<p class="eyebrow wrap-anywhere">{section.eyebrow}</p>}<h2 id={section.id+'-heading'} class="wrap-anywhere">{section.heading}</h2></div>
+   {section.intro&&<div class="body-copy"><p class="whitespace-pre-line wrap-anywhere">{section.intro}</p></div>}
+  </div>
+  <div class="mt-12 grid grid-cols-1 gap-x-(--gap) gap-y-6 min-[900px]:grid-cols-[repeat(var(--comparison-count),minmax(0,1fr))] min-[900px]:gap-y-0" style={{'--comparison-count':data.options.length,'--comparison-rows':bodyRows+1,'--comparison-body-rows':bodyRows,'--comparison-data-rows':rows.length}} data-comparison-options>
+   {data.options.map((option,optionIndex)=><ContentCard
+    title={option.title} headline={option.headline} text={option.description??''} descriptionDisplay={option.descriptionDisplay}
+    image={option.image} iconName={option.iconName} badge={option.badge} badgeClass={option.badgeClass} badgeStyle={option.badgeStyle} badgeSize={option.badgeSize}
+    surface={option.surface} href={option.href} label={option.label} buttonStyle={option.buttonStyle}
+    titleId={section.id+'-option-'+option.id} attributes={{'aria-labelledby':section.id+'-option-'+option.id,'data-comparison-option':option.id}}
+    class="grid grid-cols-1 min-[900px]:row-span-(--comparison-rows) min-[900px]:grid-rows-subgrid"
+    bodyClass="grid grid-cols-1 gap-y-5 min-[900px]:row-start-2 min-[900px]:row-span-(--comparison-body-rows) min-[900px]:grid-rows-subgrid">
+    <ul class="list grid min-w-0 grid-cols-1 min-[900px]:row-span-(--comparison-data-rows) min-[900px]:grid-rows-subgrid">
+     {rows.map(row=><DataComparisonValue row={row} cell={row.values[optionIndex]} optionTitle={option.headline??option.title}/>)}
+    </ul>
+   </ContentCard>)}
+  </div>
+  {data.summary.length>0&&<div class="stats stats-vertical lg:stats-horizontal mt-8 w-full auto-cols-fr bg-transparent" data-comparison-summary>
+    {data.summary.map(stat=><ComparisonStat
+     label={stat.label} value={formatComparisonValue({presentation:'number'},stat)} description={stat.description}
+     iconName={stat.iconName} image={stat.image} textColor={stat.textColor} iconColor={stat.iconColor}
+     class={stat.color?surfaceClasses(stat.color):undefined} />)}
+   </div>}
+  {(data.explanation||data.formula||data.sources.length>0)&&<div class="mt-6 space-y-4 wrap-anywhere" data-comparison-notes>
+   {data.explanation&&<p class="whitespace-pre-line">{data.explanation}</p>}
+   {data.formula&&<p class="whitespace-pre-line">{data.formula}</p>}
+   {data.sources.length>0&&<ul class="list">{data.sources.map(source=><li class="list-row px-0"><a href={source.href} class="link wrap-anywhere">{source.label}</a></li>)}</ul>}
+  </div>}
+ </div>
+</section>

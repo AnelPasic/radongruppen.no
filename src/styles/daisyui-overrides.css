@@ -1,0 +1,98 @@
+/* Approved site type/control roles. @utility lets per-element Tailwind
+   utilities override them without a late component selector or !important. */
+@utility btn {
+  --btn-p: 1.25rem;
+  font-family: var(--body);
+  font-size: var(--type-button);
+  font-weight: var(--weight-button);
+  line-height: var(--leading-small);
+  min-height: 48px;
+  height: auto;
+  white-space: normal;
+  padding-block: 12px;
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+@utility btn-sm {
+  min-height: 44px;
+  font-size: var(--type-button-sm);
+}
+@utility input {
+  font-family: var(--body);
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-base-content);
+  background-color: var(--color-base-200);
+  min-height: var(--control-height);
+  &::placeholder { color: var(--color-muted); opacity: 1; }
+  &[aria-invalid="true"] { border-color: var(--color-error); }
+}
+@utility textarea {
+  font-family: var(--body);
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-base-content);
+  background-color: var(--color-base-200);
+  min-height: 100px;
+  &::placeholder { color: var(--color-muted); opacity: 1; }
+}
+@utility select {
+  font-family: var(--body);
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-base-content);
+  background-color: var(--color-base-200);
+  min-height: var(--control-height);
+}
+@utility badge {
+  &:where(:not([data-badge-size])) {
+    font-size: var(--type-label);
+    line-height: var(--leading-small);
+    height: auto;
+    white-space: normal;
+    padding-block: 4px;
+  }
+}
+@utility card-icon {
+  inline-size: 34px;
+  block-size: 34px;
+  flex-shrink: 0;
+}
+@utility card-title {
+  font-size: var(--type-h4);
+  line-height: var(--leading-h4);
+}
+@utility alert {
+  font-size: var(--type-helper);
+  line-height: var(--leading-small);
+}
+@utility collapse-title {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-label);
+}
+@utility collapse-content {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+@utility stat-title {
+  font-size: var(--type-meta);
+  line-height: var(--leading-small);
+  opacity: 1;
+  white-space: normal;
+}
+@utility stat-desc {
+  font-size: var(--type-meta);
+  line-height: var(--leading-small);
+  opacity: 1;
+  white-space: normal;
+}
+@utility stat-value {
+  font-family: var(--heading);
+  font-size: var(--type-stat);
+  line-height: var(--leading-stat);
+  overflow-wrap: anywhere;
+}
+@utility menu {
+  font-size: var(--type-label);
+  line-height: var(--leading-small);
+}

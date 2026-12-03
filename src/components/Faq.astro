@@ -1,0 +1,9 @@
+---
+import EditorialText from './EditorialText.astro';
+import type { faqItemSchema } from '../page-builder';
+import type { z } from 'astro/zod';
+import {sectionSpacing,type SectionLayout} from '../lib/section-layout';
+interface Props {items:readonly z.infer<typeof faqItemSchema>[];id?:string;heading?:string;eyebrow?:string;layoutContext?:SectionLayout;}
+const {items,id='sporsmal',heading,eyebrow='Greit å vite',layoutContext='standard'}=Astro.props;
+---
+{items.length > 0 && <section id={id} class:list={['faq-section',sectionSpacing(layoutContext)]}><div class="shell faq-grid"><div><p class:list={['eyebrow',layoutContext!=='standard'&&'mb-6']}>{eyebrow}</p><h2>{heading??<>Før du tar<br />neste steg.</>}</h2></div><div class="faq-list">{items.map(item => <details class="collapse collapse-plus rounded-none [border-bottom:var(--border-subtle)]"><summary class="collapse-title pl-0">{item.question}</summary><div class="collapse-content pl-0"><EditorialText text={item.answer} /></div></details>)}</div></div></section>}

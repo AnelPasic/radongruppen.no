@@ -1,0 +1,27 @@
+---
+import AddToCart from './AddToCart.astro';
+import { products, formatPrice, shipping } from '../../shop/cart.mjs';
+import { getPage } from '../../lib/load-site';
+import { publicPath } from '../../page-builder';
+---
+<section class="shell py-12" id="radonmalere" aria-labelledby="radonmalere-title">
+  <h2 id="radonmalere-title" class="mb-3 text-3xl font-semibold">Våre radonmålere</h2>
+  <p class="mb-6">{shipping.name} · {formatPrice(shipping.price)} per ordre</p>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {products.map(product => {
+      const page = getPage(product.slug);
+      const visual = page.hero.visual;
+      return <article class="card border border-base-300 bg-base-100">
+        {visual.kind === 'image' && <figure class="h-48 bg-base-200 p-3">
+          <img class="h-full w-full object-contain" loading="lazy" src={visual.image.src} alt={visual.image.alt} />
+        </figure>}
+        <div class="card-body">
+          <h3 class="card-title"><a class="link link-hover" href={publicPath(product.slug)}>{product.name}</a></h3>
+          <p>{page.hero.support}</p>
+          <p class="mt-2 text-xl font-semibold">{formatPrice(product.price)} per stk.</p>
+          <AddToCart productId={product.id} />
+        </div>
+      </article>;
+    })}
+  </div>
+</section>

@@ -1,0 +1,9 @@
+# Global X-Robots-Tag removed by OWNER; manage indexing through Cloudflare.
+# This is an intentional app-level noindex OFF, not evidence Cloudflare is configured.
+/bestilling/ferdig
+  Cache-Control: private, no-store
+  Referrer-Policy: no-referrer
+/handlekurv
+  Cache-Control: private, no-store
+/*
+  X-Content-Type-Options: nosniff

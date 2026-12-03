@@ -1,0 +1,46 @@
+{
+  "name": "radongruppen-no",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build && npm run search:index",
+    "test": "node scripts/test-project.mjs",
+    "sync:choices": "node scripts/sync-page-options.mjs --pages src/content/pages --config .pages.yml --write",
+    "check:choices": "node scripts/sync-page-options.mjs --pages src/content/pages --config .pages.yml --check",
+    "verify": "npm run check:choices && npm test && npm run qa:copy && npm run check && npm run build",
+    "search:index": "pagefind --site dist && node scripts/verify-pagefind.mjs",
+    "qa:copy": "node scripts/audit-copy-style.mjs src/content/pages/home.json src/content/pages/404.json src/content/pages/migrerte/personvern.json src/content/pages/migrerte/salgsbetingelser.json src/content/site-chrome src/shop/policies.json",
+    "preview": "wrangler dev --port 8787"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "@phosphor-icons/core": "2.1.1",
+    "astro": "^7.3.7",
+    "jose": "^6.2.19",
+    "postcss": "^8.5.6",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "^24.19.2",
+    "daisyui": "5.7.50",
+    "miniflare": "^5.20261129.0-beta",
+    "pagefind": "1.5.2",
+    "playwright": "^1.56.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0",
+    "yaml": "^2.8.1"
+  }
+}

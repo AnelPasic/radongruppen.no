@@ -1,0 +1,25 @@
+---
+import {formatComparisonValue,progressColorClasses,type ComparisonRow,type ComparisonCell} from '../lib/data-comparison';
+import {surfaceClasses} from '../lib/surface';
+import ComparisonStat from './ComparisonStat.astro';
+interface Props {row:ComparisonRow & {maximum:number};cell:ComparisonCell;optionTitle:string;}
+const {row,cell,optionTitle}=Astro.props;
+const value=formatComparisonValue(row,cell);
+const showMeter=row.presentation==='meter'||row.showMeter;
+const color=cell.color??row.color??'default';
+const hasBackground=color!=='default';
+---
+<li class="list-row min-w-0 gap-3 border-base-300 px-0 py-5" data-comparison-row={row.id}>
+ {row.presentation==='stat'
+  ? <div class:list={['list-col-grow stats grid min-w-0 overflow-visible',hasBackground?surfaceClasses(color):'bg-transparent']}>
+     <ComparisonStat label={row.label} value={value} description={cell.text} flush={!hasBackground}
+       iconName={cell.iconName} image={cell.image} textColor={cell.textColor} iconColor={cell.iconColor} />
+    </div>
+  : <div class="list-col-grow flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      <span class="min-w-0 flex-1 wrap-anywhere">{row.label}</span>
+      <span class="min-w-0 wrap-anywhere font-(--weight-heading)" data-comparison-value>{value}</span>
+    </div>}
+ {showMeter&&<div class="list-col-wrap" role="meter" aria-label={optionTitle+': '+row.label} aria-valuenow={cell.value} aria-valuemin="0" aria-valuemax={row.maximum} aria-valuetext={value} data-comparison-meter>
+   <progress class:list={['progress block w-full',progressColorClasses[color]]} value={cell.value} max={row.maximum} aria-hidden="true" />
+  </div>}
+</li>

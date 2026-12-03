@@ -1,0 +1,11 @@
+---
+/** Oslo AssessmentSection markup with MWS' opt-in, approved Lead Intake slot.
+ * Never publish an inert/unauthorized lead form. */
+import Arrow from './Arrow.astro';
+import {landingSectionSpacing} from '../lib/section-layout';
+interface Props {id:string;eyebrow?:string;heading:string;body?:readonly string[];
+items?:readonly {title:string;text:string}[];links?:readonly {label:string;href:string}[];}
+const {id,eyebrow,heading,body=[],items=[],links=[]}=Astro.props;
+if(!Astro.slots.has('form'))throw new Error('Assessment requires an approved Lead Intake form in slot="form"');
+---
+<section id={id} class:list={['assessment-section bg-info text-info-content [&_.assessment-form]:[border:var(--border-subtle)]',landingSectionSpacing]}><div class="shell standalone-assessment-grid"><div class="assessment-copy"><p class="eyebrow mb-6">{eyebrow}</p><h2>{heading}</h2>{body.map(text=><p class="text-(length:--type-body) leading-(--leading-body) mt-[22px] max-w-[520px] text-(--muted)">{text}</p>)}<div >{items.map(item=><div><h3>{item.title}</h3><p class="text-(length:--type-body) leading-(--leading-body) mt-[22px] max-w-[520px] text-(--muted)">{item.text}</p></div>)}</div><div class="section-links mt-6">{links.map(link=><a class="text-link link link-hover inline-flex items-center gap-3 text-(length:--type-label) font-(--weight-heading) leading-(--leading-small) py-2.5 underline-offset-[5px]" href={link.href}>{link.label}<Arrow /></a>)}</div></div><slot name="form"/></div></section>

@@ -1,0 +1,41 @@
+---
+import DataComparison from './DataComparison.astro';
+import {sectionSpacing} from '../lib/section-layout';
+import type { BuilderPage, GlobalMasters, CaseReference } from '../page-builder';
+import { resolveSections } from '../page-builder';
+import PageList from './PageList.astro';
+import Faq from './Faq.astro';
+import RichContentSection from './RichContentSection.astro';
+import type {SharedContentRegistry} from '../page-builder';
+import type {SectionLayout} from '../lib/section-layout';
+
+interface Props {
+  page: BuilderPage;
+  pages: readonly BuilderPage[];
+  masters: GlobalMasters;
+  sharedContent?:SharedContentRegistry;
+  cases?: readonly CaseReference[];
+}
+const { page, pages, masters, cases = [], sharedContent={} } = Astro.props;
+const sections = resolveSections(page, masters, pages, cases, sharedContent);
+const family=page.hero.family??page.kind;
+const layoutContext:SectionLayout=family==='service'||family==='index'?'service':family==='home'||family==='pricing'?'landing':'standard';
+// Customer-specific price/proof/lead implementations MUST be installed explicitly.
+// Never quietly render an inaccurate marketing claim or an inert form.
+for (const item of sections) {
+  if (item.type === 'global' && item.master.type === 'protected') {
+    throw new Error('Project must supply an approved renderer for protected global: ' + item.master.renderKey);
+  }
+}
+---
+{sections.map((item,index) =>
+    item.type === 'dataComparison' ? <DataComparison section={item.section} index={index} class={sectionSpacing(layoutContext)}/> : item.type === 'content'
+      ? <RichContentSection section={item.section} family={page.kind} index={index} layoutContext={layoutContext}/>
+      : item.type === 'faq'
+        ? <Faq id={item.section.id} items={item.items} layoutContext={layoutContext}/>
+        : item.type === 'pageList'
+          ? <PageList id={item.section.id} heading={item.section.heading} items={item.items} layout={item.section.pageList.layout} columns={item.section.pageList.columns} layoutContext={layoutContext} index={index} surface={item.section.surface} headingAlign={item.section.headingAlign} boxButtonStyle={item.section.boxButtonStyle} />
+          : item.master.type === 'content'
+            ? <RichContentSection section={{...item.master,id:item.section.id}} family={page.kind} index={index} layoutContext={layoutContext}/>
+            : null
+  )}

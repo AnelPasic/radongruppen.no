@@ -1,0 +1,49 @@
+---
+import { productFor } from '../../shop/cart.mjs';
+
+interface Props { productId: string; }
+const { productId } = Astro.props;
+const product = productFor(productId);
+if (!product) throw new Error('Unknown product ' + productId);
+---
+<form class="flex flex-wrap items-end gap-3" data-add-to-cart={product.id}>
+  <label class="fieldset p-0">
+    <span class="fieldset-legend">Antall</span>
+    <input class="input w-22" name="quantity" type="number" value={product.min} min={product.min} max={product.max} required />
+  </label>
+  <button class="btn btn-primary" type="submit" disabled>Legg i handlekurv</button>
+  <p class="w-full text-sm empty:hidden" role="status"></p>
+  <noscript><p>Slå på JavaScript for å bruke handlekurven.</p></noscript>
+</form>
+<script>
+  import { readCart, saveCart } from '../../shop/browser-cart.mjs';
+  import { productFor } from '../../shop/cart.mjs';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-add-to-cart]')) {
+    const product = productFor(form.dataset.addToCart);
+    const button = form.querySelector('button')!;
+    const status = form.querySelector('[role="status"]')!;
+    if (!product) continue;
+    button.disabled = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const quantity = Number(new FormData(form).get('quantity'));
+      if (!Number.isInteger(quantity) || quantity < product.min || quantity > product.max) return;
+      const { items } = readCart();
+      const existing = items.find(item => item.id === product.id);
+      const total = (existing?.quantity ?? 0) + quantity;
+      if (total > product.max) {
+        status.textContent = `Du kan legge maks ${product.max} av denne varen i handlekurven.`;
+        return;
+      }
+      try {
+        if (existing) existing.quantity = total;
+        else items.push({ id: product.id, quantity });
+        saveCart(items);
+        status.textContent = 'Lagt i handlekurven.';
+      } catch {
+        status.textContent = 'Handlekurven kunne ikke lagres. Tillat lokal lagring i nettleseren og prøv igjen.';
+      }
+    });
+  }
+</script>

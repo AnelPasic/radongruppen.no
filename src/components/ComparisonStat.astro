@@ -1,0 +1,22 @@
+---
+import PhosphorIcon from './PhosphorIcon.astro';
+import {resolveCardImage} from '../lib/card-image';
+import {comparisonTextClasses,type ComparisonCell} from '../lib/data-comparison';
+interface Props extends Pick<ComparisonCell,'iconName'|'image'|'textColor'|'iconColor'> {
+ label:string;value:string;description?:string;flush?:boolean;class?:string;
+}
+const {label,value,description,iconName,textColor,iconColor,flush=false}=Astro.props;
+const image=resolveCardImage(Astro.props.image);
+const textClass=comparisonTextClasses[textColor??'default'];
+---
+<div class:list={['stat',flush&&'px-0',Astro.props.class]}>
+ {image||iconName ? <div class:list={['stat-figure',comparisonTextClasses[iconColor??'default']]}>
+   {image ? <div class="avatar"><div class="size-16 rounded-full">
+     <img src={image.src} alt={image.alt} width="64" height="64" loading="lazy" decoding="async"
+       style={{objectPosition:`${image.positionX}% ${image.positionY}%`}} />
+   </div></div> : <PhosphorIcon name={iconName} size={32} class="size-8" />}
+  </div> : null}
+ <div class:list={['stat-title min-w-0 whitespace-normal wrap-anywhere',textClass]}>{label}</div>
+ <div class:list={['stat-value min-w-0 whitespace-normal wrap-anywhere',textClass]} data-comparison-value>{value}</div>
+ {description&&<div class:list={['stat-desc min-w-0 whitespace-normal wrap-anywhere',textClass]}>{description}</div>}
+</div>

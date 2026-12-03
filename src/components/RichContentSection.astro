@@ -1,0 +1,13 @@
+---
+import type { SharedContent, BuilderPage } from '../page-builder';
+import OsloHomeSection from './OsloHomeSection.astro';
+import OsloContentSection from './OsloContentSection.astro';
+import type {SectionLayout} from '../lib/section-layout';
+type Section=Partial<SharedContent> & Pick<SharedContent,'id'|'heading'>;
+interface Props {section:Section;family?:BuilderPage['kind'];index?:number;layoutContext?:SectionLayout;}
+const {section,family='home',index=0,layoutContext='standard'}=Astro.props;
+const cta=section.presentation==='cta';
+---
+{cta||family==='home'||family==='service'||family==='index'
+  ? <OsloHomeSection section={section} index={index} infoSurface={cta} linkVariant={cta?'button':undefined} layoutContext={layoutContext}/>
+  : <OsloContentSection section={section} index={index} layoutContext={layoutContext}/>}

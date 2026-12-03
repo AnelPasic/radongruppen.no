@@ -1,0 +1,33 @@
+---
+import type { BuilderPage } from '../page-builder';
+import { pages, masters, sharedContent, heroProofCases } from '../lib/load-site';
+import { resolveHeroProof } from '../lib/hero-proof';
+import BaseLayout from './BaseLayout.astro';
+import Hero from './Hero.astro';
+import PageSections from './PageSections.astro';
+import ProductCatalog from './shop/ProductCatalog.astro';
+import ProductPurchase from './shop/ProductPurchase.astro';
+import ContactIntake from './ContactIntake.astro';
+import leadRoutes from '../content/lead-routes.json';
+import leadConfig from '../../lead-intake/site.config.json';
+import { products } from '../shop/cart.mjs';
+import { publicPath } from '../page-builder';
+interface Props { page:BuilderPage; }
+const {page}=Astro.props;
+const featuredProof=resolveHeroProof(page.hero,masters,heroProofCases);
+const heroFamily=page.hero.family??page.kind;
+const commercial=heroFamily==='home'||heroFamily==='service'||heroFamily==='index'||heroFamily==='pricing';
+const path=publicPath(page.slug);
+const leadForm=(leadRoutes as Record<string, keyof typeof leadConfig.forms>)[path];
+const product=products.find(product=>product.slug===page.slug);
+---
+<BaseLayout page={page}>
+  <Hero hero={page.hero} family={page.kind} featuredProof={featuredProof}/>
+  {product && <ProductPurchase productId={product.id} />}
+  {['produkter','produkter/radonmaling'].includes(page.slug) && <ProductCatalog />}
+  <slot />
+  {page.kind==='article'&&!commercial
+    ? <div class="article-content"><PageSections page={page} pages={pages} masters={masters} sharedContent={sharedContent}/></div>
+    : <PageSections page={page} pages={pages} masters={masters} sharedContent={sharedContent}/>}
+  {leadForm && <ContactIntake formId={leadForm} anchor={path.startsWith('/produkter/') ? 'bestill' : 'henvendelse'} />}
+</BaseLayout>

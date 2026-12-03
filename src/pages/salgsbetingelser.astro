@@ -1,0 +1,17 @@
+---
+import PageView from '../components/PageView.astro';
+import { getPage } from '../lib/load-site';
+import policies from '../shop/policies.json';
+---
+<PageView page={getPage('salgsbetingelser')}>
+  <section class="shell py-10">
+    <div class="max-w-prose space-y-6">
+      <p>{policies.seller}</p>
+      {policies.terms.map(section => <div>
+        <h2 class="mb-2 text-2xl font-semibold">{section.heading}</h2>
+        <p>{section.text}</p>
+      </div>)}
+      <a class="link" href={policies.withdrawalForm}>Last ned angrerettskjema</a>
+    </div>
+  </section>
+</PageView>

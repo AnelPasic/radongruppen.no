@@ -1,0 +1,27 @@
+---
+/** The approved Oslo LanguageSwitch HTML; routes are gated against actual
+ * exported MWS pages, never linked merely because a CMS URL was typed. */
+import type {SiteChrome} from '../lib/site-chrome';
+import {pages} from '../lib/load-site';
+import {publicPath} from '../page-builder';
+interface Props {languages:SiteChrome['languages'];placement:'desktop'|'mobile';}
+const {languages,placement}=Astro.props;
+const normalize=(url:string)=>url.split(/[?#]/,1)[0].replace(/\/+$/,'')||'/';
+const availablePaths=new Set(pages.map(page=>normalize(publicPath(page.slug))));
+const choice='language-switch__choice join-item btn btn-ghost min-w-10 min-h-[38px] h-auto px-[9px] py-1.5 rounded-[calc(var(--radius-field)-3px)] border-0 shadow-none text-(length:--type-label) font-(--weight-label) leading-none whitespace-nowrap no-underline';
+---
+<div class:list={['language-switch join items-center shrink-0 gap-0.5 p-[3px] border border-base-300 rounded-field bg-base-100 font-(family-name:--body) leading-none',placement==='mobile'?'language-switch--mobile hidden [@media(max-width:900px)]:inline-flex mt-[18px] mb-1':'language-switch--desktop inline-flex [@media(max-width:900px)]:hidden']}
+ role="group" aria-label="Språkvalg">
+ {languages.map(language=>{
+  const isCurrent=language.current;
+  const destination=language.href&&availablePaths.has(normalize(language.href))
+   ?language.href:undefined;
+  return isCurrent
+   ?<span class:list={[choice,'bg-secondary text-secondary-content hover:bg-secondary']} aria-current="true" lang={language.locale}>{language.label}</span>
+   :destination
+    ?<a class:list={[choice,'text-base-content hover:bg-base-300']} href={destination} lang={language.locale}
+       hreflang={language.locale}>{language.label}</a>
+    :<span class:list={[choice,'btn-disabled bg-transparent text-base-content opacity-60 cursor-default select-none']} role="button" tabindex="-1" aria-disabled="true" lang={language.locale}
+       title="Språkversjonen er ikke publisert">{language.label}</span>;
+ })}
+</div>

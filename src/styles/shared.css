@@ -1,0 +1,494 @@
+/* H-023B: shared structure and type roles; palette and primitives belong to app.css/daisyUI. */
+@layer composition {
+:root { --heading: var(--font-heading); --body: var(--font-body); --sage: var(--color-info); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: var(--type-body); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+a, button { touch-action: manipulation; }
+img, svg { max-width: 100%; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+::selection { background-color: var(--color-primary); color: var(--color-primary-content); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: var(--focus-gap); }
+.shell { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--heading); font-weight: var(--weight-heading); text-wrap: balance; }
+h1 { font-size: var(--type-display); line-height: var(--leading-display); letter-spacing: var(--tracking-tight); }
+h2 { font-size: var(--type-h2); line-height: var(--leading-h2); letter-spacing: -.04em; }
+h3 { font-size: var(--type-h3); line-height: var(--leading-h3); letter-spacing: -.035em; }
+h4 { font-size: var(--type-h4); line-height: var(--leading-h4); }
+p { text-wrap: pretty; }
+.eyebrow { font-size: var(--type-eyebrow); font-weight: var(--weight-label); letter-spacing: var(--tracking-eyebrow); line-height: var(--leading-small); text-transform: uppercase; margin-bottom: 22px; }
+.small-copy { font-size: var(--type-meta); line-height: var(--leading-small); color: var(--muted); }
+.small-dot { display: inline-block; width: 7px; height: 7px; background: var(--green); border-radius: 50%; flex-shrink: 0; }
+.body-copy { font-size: var(--type-body); line-height: var(--leading-body); }
+.body-copy p + p { margin-top: 18px; }
+.section-space { padding-block: 90px; }
+.arrow-icon { flex-shrink: 0; }
+.skip-link { position: absolute; top: -100px; left: 20px; background: var(--color-primary); color: var(--color-primary-content); padding: 15px; z-index: 100; }
+.skip-link:focus { top: 15px; }
+
+.site-header { border-bottom: 1px solid var(--line); background: var(--cream); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 101px; }
+.wordmark { display: flex; align-items: center; gap: 11px; font-family: var(--heading); font-size: var(--type-label); font-weight: var(--weight-heading); line-height: var(--leading-small); letter-spacing: -.035em; text-decoration: none; }
+.desktop-nav { display: flex; gap: 31px; }
+.desktop-nav a { font-size: var(--type-label); text-decoration: none; padding-block: 14px; line-height: var(--leading-small); }
+.desktop-nav a:hover, .desktop-nav a[aria-current] { text-decoration: underline; text-underline-offset: 8px; }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.mobile-menu { padding-block: 15px 25px; }
+.mobile-menu a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; border-top: 1px solid var(--line); padding-block: 14px; }
+
+.content-section { background: var(--paper); }
+.section-tint { background: var(--cream); }
+.section-heading { width: 100%; text-align: center; }
+.section-heading[data-heading-align="left"] { text-align: left; }
+.section-heading > .body-copy { margin-top: 24px; }
+.section-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 42px; }
+.section-items.two-items { grid-template-columns: repeat(2, 1fr); }
+.info-item { position: relative; padding: var(--panel-pad-lg); display: flex; flex-direction: column; align-items: start; }
+.info-item h3 { margin-bottom: 16px; }
+.info-item p { font-size: var(--type-body); color: var(--muted); margin-bottom: 24px; line-height: var(--leading-body); }
+.info-item .text-link { margin-top: auto; }
+.section-links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 36px; margin-top: 28px; }
+.process-items .info-item { background: transparent; border-radius: 0; padding: 0 var(--panel-pad) 0 0; border: 0; border-right: 1px solid var(--line); }
+.process-items .info-item:last-child { border-right: 0; }
+.process-items h3 { font-size: var(--type-h4); line-height: var(--leading-h4); }
+
+.leverage-section { background: var(--color-secondary); }
+.leverage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 85px; align-items: center; }
+.leverage-grid .body-copy { margin-top: 24px; font-size: var(--type-body); line-height: var(--leading-body); }
+.leverage-grid .text-link { margin-top: 15px; }
+.leverage-tool { padding: var(--panel-pad); border-radius: var(--radius-card); background: var(--paper); }
+.leverage-tool .small-copy { margin-top: 16px; font-size: var(--type-meta); line-height: var(--leading-small); }
+
+.assessment-section .assessment-copy { --ink: var(--color-info-content); --muted: var(--color-info-content); --green: var(--color-info-content); }
+.standalone-assessment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: start; }
+.assessment-copy { padding-top: 36px; }
+.assessment-copy > p:not(.eyebrow) { max-width: 400px; margin-top: 25px; }
+.assessment-copy .text-link { margin-top: 26px; }
+.assessment-form { background: var(--paper); border-radius: var(--radius-card); padding: var(--panel-pad-lg); }
+.form-heading .eyebrow { font-size: var(--type-eyebrow); margin-bottom: 14px; line-height: var(--leading-small); }
+.form-heading h3 { margin-bottom: 27px; }
+.assessment-form label { display: block; font-size: var(--type-form-label); font-weight: var(--weight-label); margin-top: 16px; margin-bottom: 7px; line-height: var(--leading-small); }
+.optional { float: right; color: var(--muted); font-size: var(--type-helper); font-weight: var(--weight-body); line-height: var(--leading-small); }
+.form-submit { width: 100%; justify-content: space-between; margin-top: 22px; }
+.form-privacy { margin-top: 13px; color: var(--muted); font-size: var(--type-helper); line-height: var(--leading-small); }
+.form-privacy a { text-underline-offset: 3px; }
+.form-notice { font-size: var(--type-helper); margin-top: 18px; line-height: var(--leading-small); }
+.form-status { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--type-helper); line-height: var(--leading-small); }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.faq-section { background: var(--paper); }
+.faq-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 90px; }
+.article-content .content-section { padding-block: 65px; }
+
+.site-footer { padding-top: 65px; }
+
+.footer-brand { font-family: var(--heading); text-decoration: none; font-size: var(--type-h4); letter-spacing: -.04em; line-height: var(--leading-h4); }
+.footer-brand span { color: var(--color-primary); }
+.footer-grid p { font-size: var(--type-meta); color: var(--muted); line-height: var(--leading-small); margin-top: 20px; }
+
+.footer-grid nav a { font-size: var(--type-meta); text-decoration: none; line-height: var(--leading-small); }
+.footer-grid nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-block: 20px; font-size: var(--type-meta); color: var(--muted); line-height: var(--leading-small); }
+/* Approved footer direction: Mementor's clear service groups, Storebrand's restraint.
+   Existing site palette and daisyUI footer primitive remain authoritative. */
+.site-shell .site-footer .footer-grid--columns {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: minmax(235px, 1.45fr) repeat(3, minmax(0, 1fr));
+  column-gap: clamp(26px, 3.2vw, 70px);
+  align-items: start;
+}
+.site-shell .site-footer .footer-about { min-width: 0; }
+.site-shell .site-footer .footer-link-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+.site-shell .site-footer .footer-group-title {
+  color: inherit;
+  font-size: var(--type-label);
+  line-height: var(--leading-small);
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.site-shell .site-footer .footer-link-group a {
+  overflow-wrap: anywhere;
+  line-height: var(--leading-small);
+}
+.site-shell .site-footer .footer-group-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-shell .site-footer .footer-group-title a:is(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-shell .site-footer .footer-bottom--columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.site-shell .site-footer .footer-bottom--columns nav {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.site-shell .site-footer .footer-bottom--columns nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-shell .site-footer .footer-bottom--columns nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 651px) and (max-width: 1100px) {
+  .site-shell .site-footer .footer-grid--columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 38px;
+  }
+  .site-shell .site-footer .footer-about { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .site-shell .site-footer .footer-grid--columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 22px;
+  }
+  .site-shell .site-footer .footer-about,
+  .site-shell .site-footer .footer-link-group:last-child { grid-column: 1 / -1; }
+  .site-shell .site-footer .footer-bottom--columns nav { margin-left: 0; width: 100%; }
+}
+@media (max-width: 480px) {
+  .site-shell .site-footer .footer-grid--columns { grid-template-columns: 1fr; }
+  .site-shell .site-footer .footer-about,
+  .site-shell .site-footer .footer-link-group:last-child { grid-column: auto; }
+}
+
+@media (max-width: 1100px) {
+  .shell { width: calc(100% - 64px); }
+}
+@media (max-width: 1100px) {
+  .desktop-nav { gap: 20px; }
+}
+@media (max-width: 1100px) {
+.leverage-grid, .standalone-assessment-grid { gap: 45px; }
+}
+
+@media (max-width: 900px) {
+  .desktop-nav { display: none; }
+}
+
+@media (max-width: 900px) {
+  .header-inner { min-height: 86px; }
+}
+
+@media (max-width: 900px) {
+  .section-space { padding-block: 65px; }
+}
+
+@media (max-width: 900px) {
+  .section-items { gap: 16px; }
+}
+
+@media (max-width: 900px) {
+  .info-item { padding: var(--panel-pad); }
+}
+
+@media (max-width: 900px) {
+  .info-item h3 { font-size: var(--type-h4); line-height: var(--leading-h4); }
+}
+
+@media (max-width: 900px) {
+  .faq-grid { gap: 40px; }
+}
+
+@media (max-width: 900px) {
+  .assessment-form { padding: var(--panel-pad); }
+}
+
+@media (max-width: 650px) {
+  html { scroll-padding-top: 30px; }
+}
+
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 40px); }
+}
+
+@media (max-width: 650px) {
+  .header-inner { min-height: 79px; gap: 14px; }
+}
+
+@media (max-width: 650px) {
+  .wordmark { gap: 7px; }
+}
+
+@media (max-width: 650px) {
+  .wordmark svg { width: 32px; height: 32px; }
+}
+
+@media (max-width: 650px) {
+  .header-actions { gap: 8px; }
+}
+
+@media (max-width: 650px) {
+  .section-space { padding-block: 52px; }
+}
+
+@media (max-width: 650px) {
+  .eyebrow { margin-bottom: 17px; }
+}
+
+@media (max-width: 650px) {
+  .section-items, .section-items.two-items { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+}
+
+@media (max-width: 650px) {
+  .info-item { padding: var(--panel-pad); }
+}
+
+@media (max-width: 650px) {
+  .info-item p { margin-bottom: 16px; }
+}
+
+@media (max-width: 650px) {
+  .section-links { gap: 6px 20px; margin-top: 20px; }
+}
+
+@media (max-width: 650px) {
+  .process-items .info-item { padding: 0 0 var(--panel-pad); border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 650px) {
+  .process-items .info-item:last-child { border-bottom: 0; padding-bottom: 0; }
+}
+
+@media (max-width: 650px) {
+  .leverage-grid, .standalone-assessment-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@media (max-width: 650px) {
+  .leverage-grid .body-copy { margin-top: 20px; }
+}
+
+@media (max-width: 650px) {
+  .assessment-copy { padding-top: 0; }
+}
+
+@media (max-width: 650px) {
+  .assessment-copy > p:not(.eyebrow) { margin-top: 19px; }
+}
+
+@media (max-width: 650px) {
+  .assessment-copy .text-link { margin-top: 16px; }
+}
+
+@media (max-width: 650px) {
+  .assessment-form { padding: var(--panel-pad); }
+}
+
+@media (max-width: 650px) {
+  .faq-grid { grid-template-columns: 1fr; gap: 26px; }
+}
+
+@media (max-width: 650px) {
+  .article-content .content-section { padding-block: 48px; }
+}
+
+@media (max-width: 650px) {
+  .site-footer { padding-top: 45px; }
+}
+
+@media (max-width: 359px) {
+  .shell { width: calc(100% - 32px); }
+}
+
+@media (max-width: 359px) {
+  .header-inner { gap: 8px; }
+}
+
+@media (max-width: 359px) {
+  .wordmark { gap: 6px; }
+}
+
+@media (max-width: 359px) {
+  .wordmark svg { width: 27px; }
+}
+
+@media (max-width: 359px) {
+  .header-actions { gap: 6px; }
+}
+
+@media (max-width: 359px) {
+  .assessment-form, .leverage-tool { padding: var(--panel-pad); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+.site-shell .shell { width: min(1440px, calc(100% - 80px)); }
+.site-shell .site-header { background: var(--color-base-200); }
+.site-shell .site-header[data-surface] .mws-chrome-theme-switch { color: inherit; }
+.site-shell .btn:disabled { cursor: default; }
+.site-shell .desktop-nav a, .site-shell .header-actions { font-family: var(--body); }
+.site-shell :focus-visible { outline-color: var(--color-focus); }
+.faq-section { background: var(--color-base-100); }
+.faq-grid { grid-template-columns: .8fr 1.2fr; gap: 96px; }
+/* daisyUI semantic pair owns the footer palette; CSS here only handles layout. */
+.site-shell .site-footer { padding-top: 88px; }
+.site-shell .footer-brand span { color: inherit; }
+.site-shell .footer-grid p, .site-shell .footer-bottom { color: inherit; }
+.site-shell .footer-bottom { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+@media (max-width: 1100px) {
+  .site-shell .shell { width: calc(100% - 64px); }
+}
+@media (max-width: 650px) {
+  .site-shell .shell { width: calc(100% - 40px); }
+}
+@media (max-width: 650px) {
+  .site-shell .header-inner { min-height: 78px; }
+}
+@media (max-width: 650px) {
+  .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 359px) {
+  .site-shell .shell { width: calc(100% - 32px); }
+}
+@media (max-width: 359px) {
+  .site-shell .header-inner { min-height: 74px; }
+}
+}
+
+/* Each CMS paragraph is one column item, regardless of whether the section
+   also has cards. Paragraphs and cards remain two independent grids. */
+.content-section .body-copy[data-content-layout] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  text-align: left;
+}
+.content-section .body-copy[data-content-layout] > p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin-top: 0;
+}
+@media (min-width: 651px) {
+  .content-section .body-copy[data-content-layout="two-columns"],
+  .content-section .body-copy[data-content-layout="three-columns"],
+  .content-section .body-copy[data-content-layout="four-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .content-section .body-copy[data-content-layout="three-columns"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Explicit ordinary-content choices; absent attributes keep automatic compositions. */
+.content-section .section-items[data-content-layout] { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 651px) {
+  .content-section .section-items[data-content-layout="two-columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Six tracks allow thirds in full rows and halves in the final row. */
+  .content-section .section-items[data-content-layout="three-columns"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .content-section .section-items[data-content-layout="three-columns"] > * { grid-column: span 2; }
+  .content-section .section-items[data-content-layout="three-columns"] > :where(:last-child:nth-child(3n + 1)) {
+    grid-column: 1 / -1;
+  }
+  .content-section .section-items[data-content-layout="three-columns"] > :where(:nth-last-child(2):nth-child(3n + 1), :last-child:nth-child(3n + 2)) {
+    grid-column: span 3;
+  }
+  .content-section .section-items[data-content-layout="four-columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 651px) and (max-width: 1100px) {
+  /* PageList uses fewer visible columns at these widths. */
+  .content-section .section-items[data-content-layout="three-columns"][data-page-list-columns] > * {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1101px) {
+  .content-section .body-copy[data-content-layout="four-columns"],
+  .content-section .section-items[data-content-layout="four-columns"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Compact phones: retain CTA and menu by using the icon-only brand.
+   The home link keeps its complete aria-label. Larger viewports are unchanged. */
+@media (max-width: 480px) {
+  .site-shell .site-header .wordmark > span:not(.site-brand-image-pair) { display: none; }
+}
+
+/* Shared Light/Dark branding. Theme mode is set before first paint and
+   updated by the existing sun/moon controller without reload or flash. */
+.site-brand-image-pair { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+.site-brand-image { display: block; max-width: 100%; object-fit: contain; }
+.site-brand-image--dark { display: none; }
+html[data-mws-theme-mode="dark"] .site-brand-image--light { display: none; }
+html[data-mws-theme-mode="dark"] .site-brand-image--dark { display: block; }
+.site-shell .site-header .site-brand-image-pair--header {
+  max-width: 176px;
+}
+.site-shell .site-header .site-brand-image-pair--header .site-brand-image {
+  width: auto; height: 42px; max-width: 176px;
+}
+.site-shell .site-footer .site-brand-image-pair--footer { max-width: 220px; }
+.site-shell .site-footer .site-brand-image-pair--footer .site-brand-image {
+  width: auto; height: auto; max-height: 60px; max-width: 220px;
+}
+@media (max-width: 480px) {
+  .site-shell .site-header .site-brand-image-pair--header,
+  .site-shell .site-header .site-brand-image-pair--header .site-brand-image {
+    max-width: 58px; max-height: 42px;
+  }
+}
+
+/* Mobile-specific brand art only replaces the desktop logo or original
+   wordmark when its own image has been supplied in the native CMS.
+   Leave every previously accepted desktop/logo fallback untouched. */
+.site-shell .site-header .site-brand-image-pair--mobile { display: none; }
+@media (max-width: 480px) {
+  .site-shell .site-header .wordmark--has-mobile-logo > .site-brand-image-pair--header,
+  .site-shell .site-header .wordmark--has-mobile-logo > svg,
+  .site-shell .site-header .wordmark--has-mobile-logo > span:not(.site-brand-image-pair--mobile) {
+    display: none;
+  }
+  .site-shell .site-header .site-brand-image-pair--mobile {
+    display: inline-flex;
+    flex: 0 1 auto;
+    max-width: 58px;
+    max-height: 42px;
+  }
+  .site-shell .site-header .site-brand-image-pair--mobile .site-brand-image {
+    width: auto;
+    height: auto;
+    max-width: 58px;
+    max-height: 42px;
+    object-fit: contain;
+  }
+}
+
+/* At 320px the currently uploaded desktop logo must also fit beside the
+   existing CTA and hamburger. Do not change any wider phone or desktop. */
+@media (max-width: 359px) {
+  .site-shell .site-header .site-brand-image-pair--header,
+  .site-shell .site-header .site-brand-image-pair--header .site-brand-image,
+  .site-shell .site-header .site-brand-image-pair--mobile,
+  .site-shell .site-header .site-brand-image-pair--mobile .site-brand-image {
+    max-width: 38px;
+  }
+}

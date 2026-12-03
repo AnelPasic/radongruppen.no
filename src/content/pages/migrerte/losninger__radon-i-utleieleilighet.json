@@ -1,0 +1,38 @@
+{
+  "slug": "losninger/radon-i-utleieleilighet",
+  "kind": "article",
+  "seo": {
+    "title": "Radon i utleieleilighet",
+    "description": "Som utleier er du ansvarlig for at radonnivået i boligen er forsvarlig, uavhengig av om du leier ut til én eller flere personer. Å måle radon viser ansvarlighet og gir trygghet både for deg som utleier og for leietakerne"
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "Radon i utleieleilighet",
+    "support": "Som utleier er du ansvarlig for at radonnivået i boligen er så lavt som praktisk mulig. En enkel og rimelig radonmåling kan avdekke om nivåene overstiger de lovpålagte grenseverdiene. Hvis nivåene er for høye, må du sette inn tiltak.",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/f36019f1fe023025.jpg",
+        "alt": "Radon i utleieleilighet",
+        "kind": "photo"
+      }
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "### **Tiltak mot radon i hybel og utleieenhet**\n\nDe som leier ut bolig må måle radon i utleieboligen. Utleier skal sørge for at nivået er så lavt som praktisk mulig å få til. Tiltaksgrensen er 100 Bq/m3. De som leier bolig har rett til å få svar på spørsmål om radon.\n\nKILDE: Direktoratet for strålevern og atomsikkerhet\n\n**Skal alle utleieboliger måles?**\n\nJa. Unntaket er leiligheter som ligger fra og med tre etasjer over bakken. Hvordan måles radon? En radonmåling tar minst to måneder og skal gjøres i perioden fra midten av oktober til midten av april. Radon kan måles med sporfilm eller elektronisk måleapparat. [DSA har laget en måleprosedyre for boliger.](https://dsa.no/radon/slik-maler-du-radon)\n\n**Må det kunne dokumenteres at det er målt radon?**\n\nUtleier trenger dokumentasjon hvis kommunen eller DSA skal gjøre tilsyn i  utleieboligen. Måleprosedyren beskriver hva dokumentasjonen skal inneholde.  Leietaker har også rett til å vite radonnivået og se dokumentasjon på målingen.\n\n**Hva hvis radonnivåene er for høye?**\n\nHvis målingen viser nivåer over tiltaksgrensen på 100 Bq/m3 (becquerel per kubikkmeter), må utleier sørge for at det blir gjort tiltak for å få ned nivåene. Det beste er så lave radonnivåer som praktisk mulig å få til.  Grenseverdien på 200 Bq/m3 er høyeste tillatte radonnivå etter tiltak. Du kan lese mer om tiltak mot radon på våre nettsider. Kan boliger leies ut selv om det ikke er målt radon? Ja, men utleier må måle radon første mulige måleperiode etter at boligen leies ut.\n\n**Hvor kan jeg finne mer informasjon?**\n\nDu kan lese mer på DSA sine nettsider her: → Mer om radon → Radon i utleieboliger Kommunen gjør tilsyn med radon i utleieboliger og kan også kontaktes ved spørsmål.\n\n[Last gjerne ned DSA sin brosjyre her.](/download_file/view/49/255)\n\n**Artikler:**\n\n<https://dsa.no/nyheter/tilsynskampanje-med-radon-i-utleieboliger>\n\n<https://www.varden.no/boligogeiendom/i/o3PJvj/varsler-stortilsyn-av-boliger-i-grenland-maa-holde-seg-innenfor-lovlige-grenser>\n\n**Radongruppen er eksperter på å finne kostnadseffektive løsninger som også senker radonnivåene. Målet er at dere skal bli radontrygge - til en lavest mulig kostnad.**\n\nDet er flere tiltak som nytter, avhengig av radonsituasjonen deres. I hovedsak er dette\n\n- - Tetting\n- - Ventilasjon\n- - Trykkredusering / Radonsug\n\nVi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket.\n\nEtter at tiltaket er utført, måles radon på nytt med sporfilmer eller elektroniske målere for å dokumentere at vi har oppnådd ønsket resultat.\n\nHar dere målt høye nivåer? [Ta kontakt med oss for en uforpliktende evaluering av radonsituasjonen deres](/kontakt-oss)\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+    }
+  ],
+  "listing": {
+    "title": "Radon i utleieleilighet",
+    "summary": "Som utleier er du ansvarlig for at radonnivået i boligen er så lavt som praktisk mulig. En enkel og rimelig radonmåling kan avdekke om nivåene overstiger de lovpålagte grenseverdiene. Hvis nivåene er for høye, må du sette inn tiltak.",
+    "visual": {
+      "kind": "image",
+      "src": "/images/listing/radongruppen/e3b9825508e7925e.jpg",
+      "alt": "Radon i utleieleilighet"
+    }
+  }
+}

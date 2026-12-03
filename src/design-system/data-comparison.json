@@ -1,0 +1,170 @@
+{
+  "_block": "dataComparison",
+  "id": "data-comparison",
+  "heading": "98 % lavere søkevolum. 7,2 ganger så mange relevante besøk.",
+  "eyebrow": "Intensjonsdrevet SEO",
+  "headingAlign": "left",
+  "dataComparison": {
+    "options": [
+      {
+        "id": "broad",
+        "title": "Solskjerming"
+      },
+      {
+        "id": "house",
+        "title": "Solskjerming hus"
+      },
+      {
+        "id": "local",
+        "title": "Utvendig screen montert i Oslo"
+      }
+    ],
+    "rows": [
+      {
+        "id": "searches",
+        "label": "Søk per måned",
+        "presentation": "stat",
+        "values": [
+          {
+            "optionId": "broad",
+            "value": 10000
+          },
+          {
+            "optionId": "house",
+            "value": 1000
+          },
+          {
+            "optionId": "local",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "id": "relevance",
+        "label": "Andel relevante søk (%)",
+        "presentation": "percent",
+        "showMeter": true,
+        "color": "primary",
+        "values": [
+          {
+            "optionId": "broad",
+            "value": 5
+          },
+          {
+            "optionId": "house",
+            "value": 40
+          },
+          {
+            "optionId": "local",
+            "value": 90
+          }
+        ]
+      },
+      {
+        "id": "competition",
+        "label": "Konkurrenter",
+        "presentation": "number",
+        "values": [
+          {
+            "optionId": "broad",
+            "value": 500
+          },
+          {
+            "optionId": "house",
+            "value": 80
+          },
+          {
+            "optionId": "local",
+            "value": 12
+          }
+        ]
+      },
+      {
+        "id": "difficulty",
+        "label": "Vanskelighetsgrad (maks 10)",
+        "presentation": "meter",
+        "maximum": 10,
+        "unit": "/ 10",
+        "values": [
+          {
+            "optionId": "broad",
+            "value": 10,
+            "color": "error"
+          },
+          {
+            "optionId": "house",
+            "value": 7,
+            "color": "warning"
+          },
+          {
+            "optionId": "local",
+            "value": 3,
+            "color": "primary"
+          }
+        ]
+      },
+      {
+        "id": "attraction",
+        "label": "Andel relevante søk vi tiltrekker (%)",
+        "presentation": "percent",
+        "values": [
+          {
+            "optionId": "broad",
+            "value": 1
+          },
+          {
+            "optionId": "house",
+            "value": 5
+          },
+          {
+            "optionId": "local",
+            "value": 20
+          }
+        ]
+      },
+      {
+        "id": "visits",
+        "label": "Relevante besøk per måned",
+        "presentation": "stat",
+        "showMeter": true,
+        "color": "primary",
+        "values": [
+          {
+            "optionId": "broad",
+            "value": 5
+          },
+          {
+            "optionId": "house",
+            "value": 20
+          },
+          {
+            "optionId": "local",
+            "value": 36
+          }
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "label": "Søkevolum",
+        "iconName": "magnifying-glass",
+        "textColor": "secondary",
+        "iconColor": "primary",
+        "value": -98,
+        "unit": "%",
+        "description": "Sammenlignet med det bredeste søket."
+      },
+      {
+        "label": "Relevante besøk",
+        "image": [{"src":"/images/pages/hero-demo.svg","alt":"Nøytral eksempelillustrasjon"}],
+        "textColor": "primary",
+        "value": 7.2,
+        "unit": "x",
+        "description": "36 relevante besøk mot 5."
+      }
+    ],
+    "explanation": "Illustrativt regneeksempel, ikke faktiske søkedata.",
+    "formula": "Relevante besøk = søk per måned x andel relevante søk / 100 x andel vi tiltrekker / 100.",
+    "sources": []
+  }
+}

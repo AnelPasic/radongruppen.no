@@ -1,0 +1,16 @@
+{
+  "slug": "salgsbetingelser",
+  "kind": "article",
+  "seo": {
+    "title": "Salgsbetingelser | Radongruppen AS",
+    "description": "Vilkår for kjøp av varer i Radongruppens nettbutikk."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Salgsbetingelser",
+    "support": "Kjøp av varer fra Radongruppen AS",
+    "visual": {
+      "kind": "none"
+    }
+  }
+}

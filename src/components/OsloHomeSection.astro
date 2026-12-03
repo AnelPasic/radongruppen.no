@@ -1,0 +1,37 @@
+---
+import {sectionSpacing,sectionItems,type SectionLayout} from '../lib/section-layout';
+import type { SharedContent } from '../page-builder';
+import Arrow from './Arrow.astro';
+import { sectionDefaultsAt } from '../lib/section-appearance';
+import { actionClasses, buttonChoice } from '../lib/section-buttons';
+import TermText from './TermText.astro';
+import ContentCard from './ContentCard.astro';
+import RichMarkdown from './RichMarkdown.astro';
+import SectionAfterCards from './SectionAfterCards.astro';
+import {hasRichMarkdown} from '../lib/rich-markdown';
+import {resolveSectionSurface,surfaceAttribute} from '../lib/surface';
+import { chrome } from '../lib/load-site';
+import {resolveHeadingAlignment} from '../lib/heading-alignment';
+import {contentLayoutAttribute,paragraphLayoutAttribute} from '../lib/content-presentation';
+type Section=Partial<SharedContent> & Pick<SharedContent,'id'|'heading'>;
+interface Props {section:Section;index?:number;visualId?:'behov'|'kanaler';linkVariant?:'button';defaultSurface?:'secondary';anchor?:string;infoSurface?:boolean;layoutContext?:SectionLayout;}
+const {section:input,index,visualId,linkVariant,defaultSurface,anchor,infoSurface=false,layoutContext='standard'}=Astro.props;
+const section={...input,_block:'content' as 'content'|'protected',body:typeof input.body==='string'?(input.body?[input.body]:[]):input.body??[]};
+const protectedRow = section._block === 'protected';
+const defaults = sectionDefaultsAt(chrome, index);
+const sectionButton = protectedRow ? undefined : buttonChoice(section.buttonStyle, defaults?.buttonStyle);
+const boxButton = protectedRow ? undefined : buttonChoice(section.boxButtonStyle, defaults?.boxButtonStyle);
+const surface = resolveSectionSurface(section.surface, defaults?.surface, protectedRow)
+  ?? (infoSurface ? 'info' : protectedRow ? undefined : defaultSurface);
+const terms:string[]=[];
+const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headingAlign);
+---
+<section id={anchor??section.id} class:list={[`content-section home-section-${visualId ?? section.id}`,sectionSpacing(layoutContext),{'bg-info text-info-content':infoSurface&&surface==='info','bg-base-200':layoutContext!=='standard'&&section.id==='passer'&&!surface}]} data-surface={surface}>
+  <div class="shell">
+    <div class="section-heading" data-heading-align={alignment}><div>{section.eyebrow && <p class:list={['eyebrow',layoutContext!=='standard'&&'mb-6']}>{section.eyebrow}</p>}<h2>{section.heading}</h2></div><div class:list={['body-copy',layoutContext!=='standard'&&'mt-7']} data-content-layout={paragraphLayoutAttribute(section,protectedRow)}>{section.body.map(text => hasRichMarkdown(text)?<RichMarkdown text={text}/>:<p><TermText text={text} terms={terms}/></p>)}</div></div>
+    {section.items && <div class:list={['section-items',sectionItems(layoutContext), { '[@media(max-width:650px)]:grid-cols-1':layoutContext!=='standard'&&section.items.length===2, 'grid-cols-4 [@media(max-width:900px)]:grid-cols-2 max-sm:grid-cols-1! [@media(max-width:650px)]:gap-y-7 [@media(max-width:650px)]:gap-x-5':layoutContext!=='standard'&&section.id==='mekanisme', 'two-items': section.items.length === 2, 'mechanism-steps': section.id === 'mekanisme', 'max-sm:grid-cols-1':section.id==='mekanisme' }]} data-content-layout={contentLayoutAttribute(section.layout,protectedRow)}>{section.items.map((item,i)=><ContentCard image={item.image} iconName={item.iconName} badge={item.badge} badgeStyle={item.badgeStyle} badgeSize={item.badgeSize} badgeClass={item.badgeClass} buttonStyle={buttonChoice(item.buttonStyle, boxButton)} title={item.title} headline={item.headline} descriptionDisplay={item.descriptionDisplay} text={item.text} surface={surfaceAttribute(item.surface)??'secondary'} number={section.id==='mekanisme'?String(i+1).padStart(2,'0'):undefined} href={item.href} label={item.label} textTerms={terms} linkVariant="button"/>)}</div>}
+    <SectionAfterCards paragraphs={section.afterCards} alignment={alignment} terms={terms} />
+    {section.links && <div class:list={['section-links', alignment === 'center' ? 'justify-center' : 'justify-start', layoutContext!=='standard'&&'mt-6']}>{section.links.map(link => <a class={actionClasses(sectionButton ?? (protectedRow || linkVariant==='button' ? 'btn' : 'link'))} href={link.href}>{link.label}<Arrow /></a>)}</div>}
+    <slot />
+  </div>
+</section>

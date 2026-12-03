@@ -1,0 +1,37 @@
+{
+  "products": [
+    {
+      "id": "sporfilm-spar",
+      "slug": "produkter/radonmaling/sporfilmer",
+      "name": "Sporfilm - SPAR",
+      "price": 25000,
+      "min": 2,
+      "max": 20
+    },
+    {
+      "id": "alphae",
+      "slug": "produkter/radonmaling/alphae-elektronisk",
+      "name": "AlphaE - Elektronisk",
+      "price": 2000000,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "airthings",
+      "slug": "produkter/radonmaling/airthings-elektronisk",
+      "name": "Airthings Wave",
+      "price": 200000,
+      "min": 1,
+      "max": 20
+    }
+  ],
+  "shipping": {
+    "id": "hjem-i-posten",
+    "name": "Hjem i posten",
+    "price": 9900,
+    "brand": "POSTEN",
+    "type": "HOME_DELIVERY",
+    "country": "NO"
+  },
+  "termsVersion": "2026-12-03"
+}

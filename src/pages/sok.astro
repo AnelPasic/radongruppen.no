@@ -1,0 +1,53 @@
+---
+import PageView from '../components/PageView.astro';
+import { getPage } from '../lib/load-site';
+---
+<PageView page={getPage('sok')}>
+  <section class="shell py-8" aria-labelledby="sok-overskrift">
+    <h2 class="sr-only" id="sok-overskrift">Søk på nettstedet</h2>
+    <form action="/sok" method="get" class="flex max-w-xl items-end gap-2">
+      <label class="fieldset min-w-0 flex-1 p-0">
+        <span class="fieldset-legend">Søkeord</span>
+        <input class="input w-full" name="query" type="search" required />
+      </label>
+      <button class="btn btn-primary" type="submit">Søk</button>
+    </form>
+    <p class="mt-4" role="status" data-search-status></p>
+    <ul class="mt-4 grid max-w-3xl gap-3" data-search-results></ul>
+  </section>
+</PageView>
+<script>
+  const query = new URL(location.href).searchParams.get('query')?.trim().slice(0, 200) ?? '';
+  const input = document.querySelector<HTMLInputElement>('input[name="query"]')!;
+  const status = document.querySelector<HTMLElement>('[data-search-status]')!;
+  const list = document.querySelector<HTMLElement>('[data-search-results]')!;
+  if (query) {
+    input.value = query;
+    status.textContent = 'Søker …';
+    const modulePath = '/pagefind/pagefind.js';
+    try {
+      const pagefind = await import(/* @vite-ignore */ modulePath);
+      const result = await pagefind.search(query);
+      for (const hit of await Promise.all(result.results.slice(0, 30).map((row: { data: () => Promise<{url: string; meta: {title?: string}; excerpt: string}> }) => row.data()))) {
+        const url = new URL(hit.url, location.origin);
+        if (url.origin !== location.origin) continue;
+        const item = document.createElement('li');
+        item.className = 'card bg-base-200';
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        const link = document.createElement('a');
+        link.className = 'link font-semibold';
+        link.href = url.pathname.replace(/\/$/, '') || '/';
+        link.textContent = hit.meta.title || link.getAttribute('href');
+        const excerpt = document.createElement('p');
+        excerpt.textContent = new DOMParser().parseFromString(hit.excerpt, 'text/html').body.textContent;
+        body.append(link, excerpt);
+        item.append(body);
+        list.append(item);
+      }
+      status.textContent = list.children.length ? `${list.children.length} treff` : 'Ingen treff.';
+    } catch {
+      status.textContent = 'Søket er midlertidig utilgjengelig.';
+    }
+  }
+</script>

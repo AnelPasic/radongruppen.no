@@ -1,0 +1,7 @@
+---
+import {badgePresentation,type CardDecoration} from '../lib/card-decoration';
+interface Props extends Pick<CardDecoration,'badgeClass'|'badgeStyle'|'badgeSize'> { text?: string; class?: string; }
+const { text, badgeClass = 'badge', badgeStyle, badgeSize, class: className } = Astro.props;
+const presentation=badgePresentation({badgeClass,badgeStyle,badgeSize});
+---
+{text?.trim() && <span class:list={['badge', presentation.color, presentation.style, presentation.size, 'h-auto max-w-full whitespace-normal', presentation.size && 'min-h-(--size) leading-tight', presentation.style === 'badge-outline' && !presentation.color && 'border-current text-inherit', className]} data-card-badge data-badge-size={presentation.size}><slot />{text}</span>}

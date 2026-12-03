@@ -1,0 +1,19 @@
+---
+import AddToCart from './AddToCart.astro';
+import { formatPrice, productFor, shipping } from '../../shop/cart.mjs';
+interface Props { productId: string; }
+const product = productFor(Astro.props.productId);
+if (!product) throw new Error('Product not found');
+---
+<section class="shell py-8" id="bestill" aria-labelledby="bestill-title">
+  <div class="card bg-base-200">
+    <div class="card-body">
+      <h2 id="bestill-title" class="card-title">Bestill {product.name}</h2>
+      <p class="text-xl font-semibold">{formatPrice(product.price)} per stk.</p>
+      <p>{shipping.name} · {formatPrice(shipping.price)} per ordre</p>
+      {product.min > 1 && <p>Minste bestilling er {product.min} stk.</p>}
+      <AddToCart productId={product.id} />
+      <a href="/handlekurv" class="link">Gå til handlekurven</a>
+    </div>
+  </div>
+</section>

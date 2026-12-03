@@ -1,0 +1,63 @@
+---
+import type { SpecimenContent as HomepageContent } from '../../design-system/fixtures';
+import {landingSectionSpacing} from '../../lib/section-layout';
+import Arrow from '../Arrow.astro';
+type AssessmentLayout='split'|'horizontal';
+
+interface Props {
+  section: {id:string;eyebrow?:string;heading?:string;body?:readonly string[]};
+  content: Omit<HomepageContent['form'],'promise'|'heading'> & {promise?:string;heading?:string};
+  specimen?: boolean;
+  layout?: AssessmentLayout;
+}
+const { section, content, specimen = true, layout = 'split' } = Astro.props;
+const horizontal=layout==='horizontal';
+const introBody=(section.body ?? []).filter(text=>text.trim());
+const hasIntro=Boolean(section.eyebrow?.trim() || section.heading?.trim() || content.promise?.trim() || introBody.length);
+const prefix=horizontal?'ds-home-horizontal':'ds-home';
+const fieldId = (name: string) => specimen ? `${prefix}-${name}` : name;
+const enabled = false;
+---
+<section id={specimen ? `${prefix}-assessment` : section.id} class:list={['assessment-section bg-info text-info-content',landingSectionSpacing]} data-assessment-layout={layout}><div class:list={['shell assessment-grid grid grid-cols-1 items-start gap-(--gap-lg) min-[1101px]:gap-16',{'min-[901px]:grid-cols-2':!horizontal && hasIntro}]}>
+  {hasIntro && <div class:list={['assessment-copy min-w-0 text-left',horizontal && 'pt-0 [&_p]:max-w-none [&_h2]:max-w-none']}>
+    {section.eyebrow?.trim() && <p class="eyebrow mb-6">{section.eyebrow}</p>}
+    {section.heading?.trim() && <h2>{section.heading}</h2>}
+    {content.promise?.trim() && <p class="text-(length:--type-body) leading-(--leading-body) mt-[22px] max-w-[520px] text-(--ink) font-(--weight-heading)">{content.promise}</p>}
+    {introBody.map(text => <p class="text-(length:--type-body) leading-(--leading-body) mt-[22px] max-w-[520px] text-(--muted)">{text}</p>)}
+  </div>}
+  <form id={fieldId('skjema')} class="assessment-form card min-w-0 p-0 [border:var(--border-subtle)] text-base-content" method="dialog" data-specimen-form onsubmit="return false" data-home-assessment data-enabled={String(enabled)} data-specimen={specimen || undefined} data-disabled-status={content.disabledStatus}>
+   <div class="card-body min-w-0 gap-0 p-(--panel-pad) min-[651px]:p-(--panel-pad-lg) text-(length:--type-body) leading-(--leading-body)">
+    {content.heading?.trim() && <div class="form-heading"><h3>{content.heading}</h3></div>}
+    <div class={horizontal?'grid grid-cols-1 min-[901px]:grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-x-(--gap) gap-y-4':'contents'}>
+    <div class={horizontal?'min-w-0':'contents'}>
+    <label for={fieldId('website')}>{content.websiteLabel} <span aria-hidden="true">*</span></label>
+    <input class="input w-full" id={fieldId('website')} name="website" type="text" inputmode="url" placeholder={content.websitePlaceholder} required maxlength="2048" autocomplete="url" />
+    </div><div class={horizontal?'min-w-0':'contents'}>
+    <label for={fieldId('email')}>{content.emailLabel} <span aria-hidden="true">*</span></label>
+    <input class="input w-full" id={fieldId('email')} name="email" type="email" placeholder={content.emailPlaceholder} required maxlength="254" autocomplete="email" />
+    </div>
+    <div class={horizontal?'min-w-0':'contents'}>
+    <label for={fieldId('phone')}>{content.phoneLabel} <span class="optional">{content.optional}</span></label>
+    <input class="input w-full" id={fieldId('phone')} name="phone" type="tel" inputmode="tel" placeholder={content.phonePlaceholder} maxlength="40" autocomplete="tel" />
+    </div>
+    {horizontal && <button type="submit" class="form-submit btn btn-primary mt-0" disabled>{content.submitLabel}<Arrow diagonal /></button>}
+    </div>
+    <div class={horizontal?'min-w-0':'contents'}>
+    <label for={fieldId('message')}>{content.messageLabel} <span class="optional">{content.optional}</span></label>
+    <textarea class="textarea w-full" id={fieldId('message')} name="message" rows="3" maxlength="2000" placeholder={content.messagePlaceholder}></textarea>
+    </div>
+    <div class="honeypot" hidden aria-hidden="true"><label for={fieldId('website-confirmation')}>La feltet stå tomt</label><input id={fieldId('website-confirmation')} name="website_confirmation" tabindex="-1" autocomplete="off" /></div>
+    <p class:list={['form-privacy',{'col-span-full':horizontal}]}>{content.sensitiveNotice}</p>
+    {!enabled && <p class:list={['form-notice alert alert-warning',{'col-span-full':horizontal}]}>{content.previewNotice}</p>}
+    {!horizontal && <button type="submit" class="form-submit btn btn-primary" disabled>{content.submitLabel}<Arrow diagonal /></button>}
+    <p class:list={['form-privacy',{'col-span-full':horizontal}]}>{content.privacyText} <a href={content.privacyLink.href}>{content.privacyLink.label}</a>.</p>
+    <p class:list={['form-status',{'col-span-full':horizontal}]} role="status" tabindex="-1" hidden></p>
+   </div>
+  </form>
+</div></section>
+<script>
+ document.querySelectorAll<HTMLFormElement>('[data-specimen-form]').forEach(form=>{
+  form.addEventListener('submit',event=>event.preventDefault());
+  form.submit=()=>{};
+ });
+</script>

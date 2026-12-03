@@ -1,0 +1,68 @@
+{
+  "footer": {
+    "about": "Radongruppen AS · 928 257 746 MVA · Man–fre 09:00–16:00",
+    "groups": [
+      {
+        "heading": "Radongruppen AS",
+        "links": [
+          {
+            "label": "Tapperiveien 10, 1619 Fredrikstad",
+            "href": "https://maps.app.goo.gl/Kvdih7cbFEXyoWz87"
+          },
+          {
+            "label": "91 36 62 00",
+            "href": "tel:91366200"
+          },
+          {
+            "label": "post@radongruppen.no",
+            "href": "mailto:post@radongruppen.no"
+          }
+        ]
+      },
+      {
+        "heading": "På nettstedet",
+        "links": [
+          {
+            "label": "Produkter og tjenester",
+            "href": "/produkter"
+          },
+          {
+            "label": "Løsninger",
+            "href": "/losninger"
+          },
+          {
+            "label": "Ressurser",
+            "href": "/ressurser"
+          },
+          {
+            "label": "Kontakt Oss",
+            "href": "/kontakt-oss"
+          },
+          {
+            "label": "Søk",
+            "href": "/sok"
+          }
+        ]
+      },
+      {
+        "heading": "Nettbutikk",
+        "links": [
+          {
+            "label": "Salgsbetingelser",
+            "href": "/salgsbetingelser"
+          },
+          {
+            "label": "Personvern",
+            "href": "/personvern"
+          },
+          {
+            "label": "Last ned angrerettskjema",
+            "href": "/dokumenter/1b11e84b1bebb048.pdf"
+          }
+        ]
+      }
+    ],
+    "copyright": "Radongruppen AS",
+    "note": "Webutvikling – Medon"
+  }
+}

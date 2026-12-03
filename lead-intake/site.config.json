@@ -1,0 +1,182 @@
+{
+  "siteId": "radongruppen",
+  "siteLabel": "Radongruppen AS",
+  "siteOrigin": "https://radongruppen.no",
+  "ingressOrigin": "https://radongruppen-intake.unconfigured.invalid",
+  "workerName": "radongruppen-intake",
+  "databaseName": "radongruppen-leads",
+  "databaseId": "00000000-0000-0000-0000-000000000000",
+  "installationMode": "customer",
+  "timezone": "Europe/Oslo",
+  "forms": {
+    "kontakt": {
+      "label": "Kontakt Radongruppen",
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true,
+          "max": 150
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "phone": {
+          "type": "phone",
+          "required": false
+        },
+        "company": {
+          "type": "text",
+          "required": false,
+          "max": 150
+        },
+        "address": {
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        "postal": {
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        "topic": {
+          "type": "multi-choice",
+          "required": false,
+          "values": [
+            "Har målt høye radonverdier, trenger råd.",
+            "Ønsker å bli kontaktet av en radonrådgiver",
+            "Ønsker pris på radonmåling",
+            "Ønsker pris på radonbefaring",
+            "Ønsker pris på radonsug",
+            "Interessert i radonkurs",
+            "Annet"
+          ]
+        },
+        "message": {
+          "type": "text",
+          "required": false,
+          "max": 4000
+        }
+      }
+    },
+    "befaring": {
+      "label": "Bestill radonbefaring",
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true,
+          "max": 150
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "phone": {
+          "type": "phone",
+          "required": false
+        },
+        "place": {
+          "type": "text",
+          "required": true,
+          "max": 200
+        }
+      }
+    },
+    "kurs": {
+      "label": "Radonkurs",
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true,
+          "max": 150
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "phone": {
+          "type": "phone",
+          "required": false
+        },
+        "message": {
+          "type": "text",
+          "required": false,
+          "max": 4000
+        }
+      }
+    },
+    "borettslag": {
+      "label": "Forespørsel om måling eller tiltak",
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true,
+          "max": 150
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "phone": {
+          "type": "phone",
+          "required": false
+        },
+        "association": {
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        "topic": {
+          "type": "multi-choice",
+          "required": false,
+          "values": [
+            "Måling",
+            "Tiltak"
+          ]
+        },
+        "message": {
+          "type": "text",
+          "required": false,
+          "max": 4000
+        }
+      }
+    },
+    "tiltak-borettslag": {
+      "label": "Tiltak i borettslag eller sameie",
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true,
+          "max": 150
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "phone": {
+          "type": "phone",
+          "required": false
+        },
+        "association": {
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        "message": {
+          "type": "text",
+          "required": false,
+          "max": 4000
+        }
+      }
+    }
+  },
+  "packages": [],
+  "privacy": {
+    "approved": false
+  },
+  "attribution": {
+    "mode": "off",
+    "consentCookie": "attribution_permission"
+  }
+}

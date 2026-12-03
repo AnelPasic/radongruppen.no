@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {composeSiteChrome} from '../src/lib/site-chrome-content.ts';
+import {builderPageSchema} from '../src/page-builder.ts';
+import {resolveHeroDefaults} from '../src/lib/hero-defaults.ts';
+const source=path=>JSON.parse(readFileSync(new URL('../src/content/'+path,import.meta.url),'utf8'));
+test('appearance defaults survive composition and per-page serialized choices remain independent',()=>{
+ const appearance=source('site-chrome/appearance.json'),header=source('site-chrome/header.json'),footer=source('site-chrome/footer.json');
+ const defaults={layout:'split-left',surface:'secondary',primaryCta:{buttonStyle:'btn-accent',iconName:'chart-bar'},secondaryCta:{buttonStyle:'link',iconName:'map-pin'}};
+ const edited={...appearance,heroDefaults:defaults},before=JSON.stringify(edited);
+ const chrome=composeSiteChrome(header,footer,JSON.parse(before));
+ assert.deepEqual(chrome.heroDefaults,defaults);assert.equal(JSON.stringify(edited),before);
+ const page=source('pages/home.json'),original=JSON.stringify(page);
+ page.hero.layout='default';page.hero.surface='default';
+ page.hero.primaryCta={...page.hero.primaryCta,iconName:'arrow-right'};
+ const parsed=builderPageSchema.parse(JSON.parse(JSON.stringify(page))),view=resolveHeroDefaults(parsed.hero,chrome.heroDefaults);
+ assert.equal(view.layout,'split-left');assert.equal(view.surface,'secondary');assert.equal(view.primaryCta.iconName,'arrow-right');
+ assert.equal(view.primaryCta.buttonStyle,'btn-accent');assert.deepEqual(view.visual,page.hero.visual);
+ assert.deepEqual(source('pages/home.json'),JSON.parse(original));
+ assert.throws(()=>composeSiteChrome({...header,heroDefaults:defaults},footer,appearance));
+ assert.throws(()=>composeSiteChrome(header,footer,{...appearance,heroDefaults:{primaryCta:{iconName:'not-a-phosphor-icon'}}}));
+ delete page.hero.primaryCta.iconName;page.hero.primaryCta.buttonStyle='default';
+ assert.equal(resolveHeroDefaults(builderPageSchema.parse(page).hero,chrome.heroDefaults).primaryCta.iconName,'chart-bar');
+});

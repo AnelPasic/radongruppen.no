@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "radongruppen-no",
+  "main": "./worker/index.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": true,
+  "d1_databases": [
+    {
+      "binding": "ORDERS",
+      "database_name": "radongruppen-orders",
+      "database_id": "3dcf6351-483a-4c8b-9341-e0bd8271570b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/2 * * * *"
+    ]
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/shop/*",
+      "/api/leads",
+      "/ordre",
+      "/ordre/*"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false
+    }
+  },
+  "vars": {
+    "SHOP_ENABLED": "false",
+    "CONTACT_ENABLED": "false",
+    "VIPPS_ENV": "test"
+  }
+}

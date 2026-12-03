@@ -1,0 +1,34 @@
+{
+  "slug": "produkter/radonmaling/alphae-elektronisk",
+  "kind": "service",
+  "seo": {
+    "title": "AlphaE - Elektronisk radonmåler",
+    "description": "Elektronisk radonmåler for proffene.\nStor detektor. Velegnet til TRINN2-målinger."
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "AlphaE - Elektronisk",
+    "support": "Elektronisk radonmåler for proffene. Stor detektor. Velegnet til TRINN2-målinger.",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/d002314f86a8cb46.png",
+        "alt": "AlphaE - Elektronisk",
+        "kind": "illustration"
+      }
+    },
+    "eyebrow": "AlphaE - Elektronisk radonmåler",
+    "primaryCta": {
+      "label": "Bestill med Vipps",
+      "href": "/produkter/radonmaling/alphae-elektronisk#bestill"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "Elektroniske målere kan erstatte sporfilmer ved at det måles på samme måte, dvs. minst 2 mnd. i vinterhalvåret. Noen av de elektroniske målerne kan også benyttes til TRINN 2-målinger.\n\nAlphaE er et profesjonelt måleinstrument for radonkonsentrasjon, personlig eksponering og dose. Dette ultrasmå og lettvektige instrumentet leveres med en valgfri belteveske, som et alternativ til veggmontering.\n\nMer info: [https://www.bertin-technologies.com](https://www.bertin-technologies.com/product/radon-professional-monitoring/radon-alphae/)\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\nAlphaE radonmåler er et elektronisk, håndholdt instrument for rask og tidsoppløst overvåking av radon i bygninger, utendørs og i gruver. Vanligvis oppnås 80 % av sluttresultatet etter 2 timer (enda raskere respons ved høyere verdier).\n\nTakket være sin ultralette konstruksjon og avanserte funksjoner er AlphaE også svært godt egnet til kartlegging av personlig radoneksponering og doser på arbeidsplasser.\n\nAlphaE har et svært gunstig forhold mellom pris og ytelse, noe som gjør den velegnet både for tjenesteleverandører som jobber med radonmåling og -tiltak, og for brukere i private boliger.\n\nOpptil 6 måneders batterilevetid muliggjør langtidsmålinger uten strømtilkobling. Kontinuerlig drift med nettilkobling er mulig via USB-port.\n\nDetektor: Diffusjonskammer med silisiumdiode\n\nMåleområde: Fra 20 Bq/m³ til 10 MBq/m³\n\nKalibreringsusikkerhet for instrument: 10 %\n\nDetektorfølsomhet: 3 tellinger per time (cph) ved 100 Bq/m³\n\nMålesyklus: Justerbar fra 1 minutt til 12 timer\n\nLagringskapasitet: 8 500 datasett (ca. 6 til 4 250 dager, avhengig av valgt målesyklus)\n\nAutonomi / batteritid: Opptil 6 måneder (oppladbar via USB)\n\nGrensesnitt: USB, kabel inkludert ladingsenhet\n\nEkstra sensorer: Lufttemperatur, luftfuktighet og lufttrykk, sabotasje-/manipulasjonsdeteksjon\n\nDisplay: 6-sifret LCD + 5-sifret alfanumerisk display, med bakgrunnsbelysning\n\nDimensjoner: 108 × 68 × 30 mm\n\nVekt: 165 g\n\nKabinett: Aluminium"
+    }
+  ]
+}

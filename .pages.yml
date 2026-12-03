@@ -1,0 +1,1605 @@
+# Integrated Pages CMS — MWS-052 step 3. Native shared-content collection, no promotion workflow.
+media:
+  - name: faviconImages
+    label: Favicons
+    input: public/images/favicons
+    output: /images/favicons
+    extensions: [svg, png, ico]
+    rename: safe
+  - name: cardImages
+    label: Card images
+    input: public/images/cards
+    output: /images/cards
+    extensions: [webp, png, jpg, jpeg, avif, svg]
+    rename: safe
+  - name: brandLogos
+    label: Logoer
+    input: public/images/branding
+    output: /images/branding
+    extensions: [svg, png, webp, jpg, jpeg, avif]
+  - name: pageHeroImages
+    label: Hero-bilder
+    input: public/images/pages
+    output: /images/pages
+    extensions: [svg, png, webp, jpg, jpeg, avif]
+  - name: builderListingImages
+    label: Bilder i innholdslister
+    input: public/images/listing
+    output: /images/listing
+    extensions: [webp, png, jpg, jpeg, avif]
+settings:
+  content:
+    merge: true
+components:
+  comparisonTextColor:
+    type: select
+    description: Default inherits the current text color. Use a content color on its matching background.
+    options:
+      values:
+        - default
+        - base-content
+        - primary
+        - primary-content
+        - secondary
+        - secondary-content
+        - accent
+        - accent-content
+        - neutral
+        - neutral-content
+        - info
+        - info-content
+        - success
+        - success-content
+        - warning
+        - warning-content
+        - error
+        - error-content
+  dataComparisonSection:
+    type: object
+    fields:
+      - name: id
+        label: Section anchor
+        type: string
+        required: true
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: headingAlign
+        label: Heading alignment
+        component: richAlign
+      - name: surface
+        label: Section surface
+        component: richSurface
+      - name: visibility
+        label: Visibility
+        type: select
+        options:
+          values:
+            - name: hidden
+              label: Hidden
+        description: Leave empty to publish this section.
+      - name: dataComparison
+        label: DataComparison
+        type: object
+        required: true
+        fields:
+          - name: options
+            label: Comparison options
+            type: object
+            list:
+              min: 2
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            description: Add 2–6 options. The list determines the column count. Use stable unique IDs, such as broad, house and local.
+            fields:
+              - name: id
+                label: Option ID
+                type: string
+                required: true
+              - name: image
+                label: Image (optional)
+                component: cardImage
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: headline
+                label: Large heading (optional)
+                type: string
+              - name: description
+                label: Description (optional)
+                component: editorialMarkdown
+              - name: descriptionDisplay
+                label: Collapsed description
+                component: cardDescriptionDisplay
+              - name: suggestedHref
+                label: Select a page or shortcut
+                component: cmsSuggestedHref
+              - name: href
+                label: Internal link
+                type: string
+                pattern: ^(\s*|/(?![/\\])[^<>"\s]*)$
+              - name: label
+                label: Link text
+                type: string
+              - name: surface
+                label: Card surface
+                component: richSurface
+              - name: iconName
+                label: Phosphor icon
+                component: cardIconName
+              - name: badge
+                label: Badge
+                component: cardBadgeText
+              - name: badgeClass
+                label: Badge class
+                component: cardBadgeClass
+              - name: badgeStyle
+                label: Badge style
+                component: cardBadgeStyle
+              - name: badgeSize
+                label: Badge size
+                component: cardBadgeSize
+              - name: buttonStyle
+                label: Button
+                component: sectionButtonChoice
+          - name: rows
+            label: Shared comparison rows
+            type: object
+            list:
+              min: 1
+              max: 30
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: id
+                label: Row ID
+                type: string
+                required: true
+              - name: label
+                label: Shared row label
+                type: string
+                required: true
+              - name: presentation
+                label: Presentation
+                type: select
+                required: true
+                default: number
+                options:
+                  values:
+                    - name: text
+                      label: Text
+                    - name: number
+                      label: Number
+                    - name: percent
+                      label: Percentage
+                    - name: meter
+                      label: Meter
+                    - name: stat
+                      label: Highlighted key figure (Stat)
+              - name: unit
+                label: Shared unit (optional)
+                type: string
+              - name: maximum
+                label: Common meter maximum
+                type: number
+              - name: showMeter
+                label: Also show a meter for percentages/key figures
+                type: boolean
+                default: false
+              - &a1
+                name: color
+                label: Semantic color (optional)
+                type: select
+                options:
+                  values:
+                    - default
+                    - primary
+                    - secondary
+                    - accent
+                    - neutral
+                    - info
+                    - success
+                    - warning
+                    - error
+              - name: values
+                label: Values per option
+                type: object
+                list:
+                  min: 2
+                  max: 6
+                  collapsible:
+                    collapsed: true
+                    summary: "{optionId}"
+                description: One value per option ID. Order can change. Author the row label only once above. An empty maximum uses 100 for percentages or the highest value in this row.
+                fields:
+                  - name: optionId
+                    label: Option ID
+                    type: string
+                    required: true
+                  - name: value
+                    label: Numeric value
+                    type: number
+                  - name: text
+                    label: Text value / explanation (optional for numbers)
+                    type: text
+                  - name: unit
+                    label: Unit for this value (optional)
+                    type: string
+                  - *a1
+                  - name: iconName
+                    label: Phosphor-icon (Stat)
+                    component: cardIconName
+                  - name: image
+                    label: Image (Stat)
+                    component: cardImage
+                    description: Optional round image in stat-figure. An image replaces the icon. Remove the image row to use the icon again.
+                  - name: textColor
+                    label: Text color (Stat)
+                    component: comparisonTextColor
+                  - name: iconColor
+                    label: Icon color (Stat)
+                    component: comparisonTextColor
+          - name: summary
+            label: Summary key figures
+            type: object
+            list:
+              min: 0
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: number
+                required: true
+              - name: unit
+                label: Unit
+                type: string
+              - name: description
+                label: Description
+                type: text
+              - *a1
+              - name: iconName
+                label: Phosphor-icon (Stat)
+                component: cardIconName
+              - name: image
+                label: Image (Stat)
+                component: cardImage
+                description: Optional round image in stat-figure. An image replaces the icon. Remove the image row to use the icon again.
+              - name: textColor
+                label: Text color (Stat)
+                component: comparisonTextColor
+              - name: iconColor
+                label: Icon color (Stat)
+                component: comparisonTextColor
+          - name: explanation
+            label: Explanation / caveat
+            type: text
+          - name: formula
+            label: Formula (display text, not evaluated)
+            type: text
+          - name: sources
+            label: Sources
+            type: object
+            list:
+              min: 0
+              max: 10
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: label
+                label: Source name
+                type: string
+                required: true
+              - name: href
+                label: Source URL
+                type: string
+                required: true
+  advancedScripts:
+    label: Avansert
+    type: object
+    fields:
+      - name: headerJs
+        label: HeaderJS
+        type: text
+        description: JavaScript eller HTML-snutter for head, for eksempel script-tagger. Global kode legges inn før sidens egen kode.
+      - name: footerJs
+        label: FooterJS
+        type: text
+        description: JavaScript eller HTML-snutter rett før avsluttende body-tag. Støtter script, img og noscript. Legg bildepiksler her.
+  editorialMarkdown:
+    type: rich-text
+    options:
+      format: markdown
+      media: false
+      switcher: true
+  cmsSuggestedHref:
+    type: select
+    description: Velg en side eller skriv inn en manuell adresse. Det valgte forslaget brukes når begge er fylt ut.
+    options:
+      placeholder: Velg side
+      values:
+# CMS_URL_CHOICES_BEGIN
+        - { name: "/", label: "/" }
+        - { name: "/kontakt-oss", label: "/kontakt-oss" }
+        - { name: "/kontakt-oss/om-oss", label: "/kontakt-oss/om-oss" }
+        - { name: "/kontakt-oss/om-oss/fjaere", label: "/kontakt-oss/om-oss/fjaere" }
+        - { name: "/kontakt-oss/om-oss/hakon-moe", label: "/kontakt-oss/om-oss/hakon-moe" }
+        - { name: "/kontakt-oss/om-oss/karsten-fredriksen", label: "/kontakt-oss/om-oss/karsten-fredriksen" }
+        - { name: "/kontakt-oss/om-oss/terje-aas", label: "/kontakt-oss/om-oss/terje-aas" }
+        - { name: "/kontakt-oss/om-oss/trond-steinbraten", label: "/kontakt-oss/om-oss/trond-steinbraten" }
+        - { name: "/losninger", label: "/losninger" }
+        - { name: "/losninger/radon-i-borettslag", label: "/losninger/radon-i-borettslag" }
+        - { name: "/losninger/radon-i-egen-bolig", label: "/losninger/radon-i-egen-bolig" }
+        - { name: "/losninger/radon-i-utleieleilighet", label: "/losninger/radon-i-utleieleilighet" }
+        - { name: "/losninger/tiltak-mot-radon-i-borettslaget-eller-sameiet", label: "/losninger/tiltak-mot-radon-i-borettslaget-eller-sameiet" }
+        - { name: "/personvern", label: "/personvern" }
+        - { name: "/produkter", label: "/produkter" }
+        - { name: "/produkter/befaring", label: "/produkter/befaring" }
+        - { name: "/produkter/kurs", label: "/produkter/kurs" }
+        - { name: "/produkter/radonmaling", label: "/produkter/radonmaling" }
+        - { name: "/produkter/radonmaling/airthings-elektronisk", label: "/produkter/radonmaling/airthings-elektronisk" }
+        - { name: "/produkter/radonmaling/alphae-elektronisk", label: "/produkter/radonmaling/alphae-elektronisk" }
+        - { name: "/produkter/radonmaling/sporfilmer", label: "/produkter/radonmaling/sporfilmer" }
+        - { name: "/produkter/tiltak", label: "/produkter/tiltak" }
+        - { name: "/ressurser", label: "/ressurser" }
+        - { name: "/ressurser/myndighetene", label: "/ressurser/myndighetene" }
+        - { name: "/ressurser/radonvitenskap", label: "/ressurser/radonvitenskap" }
+        - { name: "/salgsbetingelser", label: "/salgsbetingelser" }
+        - { name: "/sok", label: "/sok" }
+# CMS_URL_CHOICES_END
+  cardImage:
+    type: object
+    list:
+      min: 0
+      max: 1
+      collapsible: { collapsed: true, summary: "{alt}" }
+    description: Optional image above the card content. Remove this row to clear the image.
+    fields:
+      - name: src
+        label: Image
+        type: image
+        required: true
+        options: { media: cardImages }
+      - name: alt
+        label: Alternative text
+        type: string
+        required: true
+        description: Describe the actual image briefly.
+      - name: positionX
+        label: Horizontal crop (%)
+        type: number
+        default: 50
+        options: { min: 0, max: 100 }
+      - name: positionY
+        label: Vertical crop (%)
+        type: number
+        default: 50
+        options: { min: 0, max: 100 }
+  cardIconName:
+    type: string
+    description: Valgfritt. Skriv navnet fra phosphoricons.com, for eksempel lightning eller map-pin.
+  cardBadgeText:
+    type: string
+    description: Valgfri merketekst. Tomt felt skjuler merket.
+  cardBadgeStyle:
+    type: select
+    options:
+      placeholder: Default
+      values:
+        - { name: default, label: Default (filled) }
+        - { name: badge-outline, label: badge-outline }
+        - { name: badge-soft, label: badge-soft }
+        - { name: badge-dash, label: badge-dash }
+        - { name: badge-ghost, label: badge-ghost }
+  cardBadgeSize:
+    type: select
+    options:
+      placeholder: Default
+      values:
+        - { name: default, label: Default }
+        - { name: badge-xs, label: badge-xs }
+        - { name: badge-sm, label: badge-sm }
+        - { name: badge-md, label: badge-md }
+        - { name: badge-lg, label: badge-lg }
+        - { name: badge-xl, label: badge-xl }
+  cardBadgeClass:
+    type: select
+    options:
+      placeholder: Standard
+      values:
+        - { name: badge, label: badge }
+        - { name: badge-primary, label: badge-primary }
+        - { name: badge-secondary, label: badge-secondary }
+        - { name: badge-accent, label: badge-accent }
+        - { name: badge-neutral, label: badge-neutral }
+        - { name: badge-info, label: badge-info }
+        - { name: badge-success, label: badge-success }
+        - { name: badge-warning, label: badge-warning }
+        - { name: badge-error, label: badge-error }
+        - { name: badge-outline, label: badge-outline }
+        - { name: badge-soft, label: badge-soft }
+        - { name: badge-dash, label: badge-dash }
+        - { name: badge-ghost, label: badge-ghost }
+  sectionButtonChoice:
+    type: select
+    options:
+      placeholder: Standard
+      values:
+        - { name: default, label: Standard }
+        - { name: link, label: Tekstlenke }
+        - { name: btn, label: btn }
+        - { name: btn-primary, label: btn-primary }
+        - { name: btn-secondary, label: btn-secondary }
+        - { name: btn-accent, label: btn-accent }
+        - { name: btn-neutral, label: btn-neutral }
+        - { name: btn-info, label: btn-info }
+        - { name: btn-success, label: btn-success }
+        - { name: btn-warning, label: btn-warning }
+        - { name: btn-error, label: btn-error }
+        - { name: btn-outline, label: btn-outline }
+        - { name: btn-soft, label: btn-soft }
+        - { name: btn-ghost, label: btn-ghost }
+  heroActionAppearance:
+    type: object
+    fields:
+      - { name: buttonStyle, label: Button class, component: sectionButtonChoice }
+      - { name: iconName, label: Phosphor-icon, component: cardIconName }
+  sectionPositionAppearance:
+    type: object
+    fields:
+      - { name: surface, label: Seksjonsfarge, component: richSurface }
+      - { name: headingAlign, label: Justering, component: richAlign }
+      - { name: buttonStyle, label: Knapp i seksjonen, component: sectionButtonChoice }
+      - { name: boxButtonStyle, label: Knapp i boksene, component: sectionButtonChoice }
+  richSurface:
+    type: select
+    default: default
+    options:
+      values: [ { name: default, label: Standard }, { name: base-100, label: base-100 base-content }, { name: base-200, label: base-200 base-content }, { name: base-300, label: base-300 base-content }, { name: primary, label: primary primary-content }, { name: secondary, label: secondary secondary-content }, { name: accent, label: accent accent-content }, { name: neutral, label: neutral neutral-content }, { name: info, label: info info-content }, { name: success, label: success success-content }, { name: warning, label: warning warning-content }, { name: error, label: error error-content } ]
+  richLayout:
+    type: select
+    default: default
+    options:
+      values: [ { name: default, label: Standard }, { name: two-columns, label: To kolonner }, { name: three-columns, label: Tre kolonner }, { name: four-columns, label: Fire kolonner }, { name: stacked, label: Én kolonne } ]
+  richAlign:
+    type: select
+    default: default
+    options:
+      values: [ { name: default, label: Standard }, { name: center, label: Sentrert }, { name: left, label: Venstrestilt } ]
+  builderSharedPlacement:
+    type: object
+    fields:
+      - name: entry
+        label: Velg global innholdsseksjon
+        type: reference
+        required: true
+        options:
+          collection: sharedContent
+          search: "name,heading,id"
+          value: "{fields.id}"
+          label: "{fields.name}"
+      - { name: visibility, label: Visning bare på denne siden, component: builderVisibility }
+  sectionAfterCards:
+    label: Avsnitt under kortene
+    type: rich-text
+    list: {}
+    options: { format: markdown, media: false, switcher: true }
+  globalMarkdownBody:
+    type: rich-text
+    list: {}
+    description: "Ett Markdown-felt per avsnitt eller kolonne. H2–H6, lister, lenker, fet og kursiv. H1 tilhører Hero."
+    options: { format: markdown, media: false, switcher: true }
+  cardDescriptionDisplay:
+    type: select
+    description: Default shows the description. Other options reveal it from the card heading. Hover also supports click and touch.
+    options:
+      placeholder: Default
+      values:
+        - { name: default, label: Default }
+        - { name: plus, label: "Collapsed +" }
+        - { name: arrow, label: Collapsed Arrow }
+        - { name: hover, label: Collapsed hover }
+  globalMarkdownItems:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{title}" }
+    fields:
+      - { name: image, label: Image (optional), component: cardImage }
+      - { name: title, label: Tittel, type: string, required: true }
+      - &cardHeadline
+        name: headline
+        label: Large heading (optional)
+        type: string
+        description: Moves Tittel to the top line and uses this text as the main card heading. Leave empty to use Tittel as the heading.
+      - name: text
+        label: Beskrivelse (rik tekst / Markdown)
+        type: rich-text
+        required: true
+        options: { format: markdown, media: false, switcher: true }
+      - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
+      - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+      - { name: href, label: Intern lenke, type: string, pattern: '^(\s*|/(?![/\\])[^<>"\s]*)$' }
+      - { name: label, label: Lenketekst, type: string }
+      - { name: surface, label: Boksfarge, component: richSurface }
+      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
+      - { name: badge, label: Badge, component: cardBadgeText }
+      - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+      - { name: badgeStyle, label: Badge style, component: cardBadgeStyle }
+      - { name: badgeSize, label: Badge size, component: cardBadgeSize }
+      - { name: buttonStyle, label: Knapp, component: sectionButtonChoice }
+  richBody:
+    type: rich-text
+    options:
+      format: markdown
+      media: false
+      switcher: true
+    list: {}
+    description: Avsnittene får egne kolonner, uavhengig av kortene, ved valgt seksjonsoppsett.
+  richItems:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{title}" }
+    fields:
+      - { name: image, label: Image (optional), component: cardImage }
+      - { name: title, label: Tittel, type: string, required: true }
+      - *cardHeadline
+      - { name: text, label: Tekst, component: editorialMarkdown, required: true }
+      - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
+      - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+      - { name: href, label: Intern lenke, type: string, pattern: '^(\s*|/(?![/\\])[^<>"\s]*)$', description: 'Brukes når du ikke har valgt et URL-forslag.' }
+      - { name: label, label: Lenketekst, type: string }
+      - { name: surface, label: Boksfarge, component: richSurface }
+      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
+      - { name: badge, label: Badge, component: cardBadgeText }
+      - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+      - { name: badgeStyle, label: Badge style, component: cardBadgeStyle }
+      - { name: badgeSize, label: Badge size, component: cardBadgeSize }
+      - { name: buttonStyle, label: Knapp, component: sectionButtonChoice }
+  richLinks:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{label}" }
+    fields:
+      - { name: label, label: Lenketekst, type: string, required: true }
+      - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+      - { name: href, label: Intern lenke, type: string, pattern: '^/' }
+  richPresentation:
+    label: Seksjonstype
+    type: select
+    options:
+      values: [ { name: content, label: Vanlig innhold }, { name: cta, label: CTA – Oslo-blåkopi (info/info-content) } ]
+  builderRichLocal:
+    type: object
+    fields:
+      - { name: id, label: Seksjonens lenkeanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' , description: "Unikt anker på denne siden, for eksempel testing-links. Bruk små bokstaver og bindestrek. Endre ikke eksisterende ankere uten å oppdatere interne lenker." }
+      - { name: eyebrow, label: Overtekst, type: string }
+      - { name: heading, label: Overskrift, type: string, required: true }
+      - { name: headingAlign, label: Overskriftsjustering, component: richAlign }
+      - { name: layout, label: Avsnitt og bokser - layout, component: richLayout }
+      - { name: presentation, label: Seksjonstype, component: richPresentation, description: 'CTA bruker alltid bg-info text-info-content og Oslo sin seksjonsstruktur. Tomt felt = vanlig innhold.' }
+      - { name: surface, label: Seksjonsfarge, component: richSurface }
+      - { name: buttonStyle, label: Knapp i seksjonen, component: sectionButtonChoice }
+      - { name: boxButtonStyle, label: Knapp i boksene, component: sectionButtonChoice }
+      - { name: body, label: Avsnitt, component: richBody }
+      - { name: items, label: Cards, component: richItems }
+      - { name: afterCards, component: sectionAfterCards }
+      - { name: links, label: Lenker, component: richLinks }
+      - { name: visibility, label: Visning, component: builderVisibility }
+  heroLayoutChoice:
+    type: select
+    description: Standard follows Theme and appearance. Saved images and crop settings are preserved when hidden.
+    options:
+      placeholder: Default – follow Theme and appearance
+      values:
+        - { name: default, label: Default – follow Theme and appearance }
+        - { name: split-right, label: Text left / image right }
+        - { name: split-left, label: Image left / text right }
+        - { name: centered, label: Centered with image }
+        - { name: centered-none, label: Centered without image }
+  standardPageHero:
+    type: object
+    label: Hero
+    fields:
+      - name: layout
+        label: Oppsett
+        component: heroLayoutChoice
+      - { name: surface, label: Fargepar, component: richSurface }
+      - name: family
+        label: Hero-variant (kun spesialsider)
+        description: Tomt felt bruker sidetypen. Bruk Oslo sine varianter for pris, vurdering, begrep og 404.
+        type: select
+        options:
+          values:
+            - { name: pricing, label: Prisside }
+            - { name: assessment, label: Vurdering / skjema }
+            - { name: glossary, label: Begrepsside }
+            - { name: error, label: 404 / feilside }
+      - { name: eyebrow, label: Overtekst, type: string }
+      - { name: title, label: Hovedoverskrift, type: string, required: true }
+      - { name: support, label: Ingress, component: editorialMarkdown, required: true }
+      - name: primaryCta
+        label: Primær handling
+        type: object
+        fields:
+          - { name: label, label: Knappetekst, type: string, required: true }
+          - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+          - { name: href, label: Intern adresse, type: string, pattern: '^/' }
+          - { name: buttonStyle, label: Button class, component: sectionButtonChoice }
+          - { name: iconName, label: Phosphor-icon, component: cardIconName }
+      - name: secondaryCta
+        label: Sekundær handling
+        type: object
+        fields:
+          - { name: label, label: Knappetekst, type: string, required: true }
+          - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+          - { name: href, label: Intern adresse, type: string, pattern: '^/' }
+          - { name: buttonStyle, label: Button class, component: sectionButtonChoice }
+          - { name: iconName, label: Phosphor-icon, component: cardIconName }
+      - name: highlights
+        label: Sjekkpunkter under Hero-knappene (valgfritt)
+        description: Korte fakta om inkluderte tjenester, startpris eller omfang. Sjekk gjeldende pakkemodell, ikke lov mer enn avtalt.
+        type: string
+        list: { min: 0, max: 4 }
+      - name: titleEmphasis
+        label: Fremhev første setning
+        type: select
+        options:
+          values:
+            - { name: none, label: Ingen }
+            - { name: first-sentence, label: Fremhev første setning }
+      - { name: featuredProofCaseId, label: Godkjent case-ID (krever godkjent proof-kilde og dokumentasjon), type: string }
+      - name: visual
+        label: Visuelt innhold
+        type: block
+        blockKey: kind
+        required: true
+        blocks:
+          - name: none
+            label: Ingen
+            type: object
+            fields: []
+          - name: image
+            label: Bilde
+            type: object
+            fields:
+              - name: image
+                label: Valgt bilde og utsnitt
+                type: object
+                required: true
+                fields:
+                  - { name: src, label: Bildefil, type: image, required: true, options: { media: pageHeroImages } }
+                  - name: kind
+                    label: Bildetype
+                    type: select
+                    options:
+                      values:
+                        - { name: photo, label: Foto }
+                        - { name: illustration, label: Illustrasjon }
+                  - { name: alt, label: Alternativ tekst, type: string }
+                  - { name: positionX, label: Horisontalt utsnitt (%), type: number, default: 50, required: true, options: { min: 0, max: 100 } }
+                  - { name: positionY, label: Vertikalt utsnitt (%), type: number, default: 50, required: true, options: { min: 0, max: 100 } }
+  builderVisibility:
+    type: select
+    default: visible
+    options:
+      values:
+        - { name: visible, label: Publisert }
+        - { name: hidden, label: Skjult - behold i CMS }
+  builderHeroVisual:
+    type: block
+    label: Visuelt innhold
+    blockKey: kind
+    required: true
+    blocks:
+      - name: none
+        label: Ingen
+        type: object
+        fields: []
+      - name: image
+        label: Bilde
+        type: object
+        fields:
+          - name: image
+            label: Valgt bilde og utsnitt
+            type: object
+            required: true
+            fields:
+              - { name: src, label: Bilde, type: image, required: true, options: { media: pageHeroImages } }
+              - { name: alt, label: Alternativ tekst, type: string }
+              - { name: positionX, label: Horisontalt utsnitt (%), type: number, default: 50, required: true, options: { min: 0, max: 100 } }
+              - { name: positionY, label: Vertikalt utsnitt (%), type: number, default: 50, required: true, options: { min: 0, max: 100 } }
+  builderFaq:
+    type: object
+    label: Egne spørsmål og svar
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{question}"
+    fields:
+      - { name: question, label: Spørsmål, type: string, required: true }
+      - { name: answer, label: Svar, component: editorialMarkdown, required: true }
+  builderListing:
+    type: object
+    fields:
+      - { name: title, label: Tittel i lister, type: string }
+      - { name: summary, label: Sammendrag i lister, component: editorialMarkdown }
+      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
+      - { name: badge, label: Badge, component: cardBadgeText }
+      - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+      - { name: badgeStyle, label: Badge style, component: cardBadgeStyle }
+      - { name: badgeSize, label: Badge size, component: cardBadgeSize }
+      - { name: label, label: Lenketekst i lister, type: string }
+      - { name: order, label: Sorteringsnummer, type: number }
+      - { name: visible, label: Synlig i automatiske lister, type: boolean, default: true }
+      - name: visual
+        label: Listevisual
+        type: block
+        blockKey: kind
+        list:
+          max: 1
+        blocks:
+          - { name: none, label: Ingen, type: object, fields: [] }
+          - name: image
+            label: Bilde
+            type: object
+            fields:
+              - { name: src, label: Bildefil, type: image, required: true, options: { media: builderListingImages } }
+              - { name: alt, label: Alternativ tekst, type: string, required: true }
+              - { name: positionX, label: Horisontalt utsnitt (%), type: number, default: 50, options: { min: 0, max: 100 } }
+              - { name: positionY, label: Vertikalt utsnitt (%), type: number, default: 50, options: { min: 0, max: 100 } }
+          - name: icon
+            label: Ikon
+            type: object
+            fields:
+              - name: icon
+                label: Symbol
+                type: select
+                required: true
+                options:
+                  values:
+                    - { name: search, label: Søk }
+                    - { name: conversion, label: Handling }
+                    - { name: analytics, label: Analyse }
+                    - { name: trend, label: Vekst }
+                    - { name: page, label: Side }
+                    - { name: route, label: Veivalg }
+  builderContentMaster:
+    type: object
+    description: Gjenbrukbart redigerbart innhold. Samme Oslo-seksjon og daisyUI-kort som lokalt innhold.
+    fields:
+      - { name: type, label: Innholdstype, type: string, readonly: true, required: true }
+      - { name: eyebrow, label: Overtekst, type: string }
+      - { name: heading, label: Overskrift, type: string, required: true }
+      - { name: body, label: Tekst, component: editorialMarkdown, required: true }
+      - { name: headingAlign, label: Overskriftsjustering, component: richAlign }
+      - { name: layout, label: Avsnitt og bokser - layout, component: richLayout }
+      - { name: surface, label: Seksjonsfarge, component: richSurface }
+      - { name: buttonStyle, label: Knapp i seksjonen, component: sectionButtonChoice }
+      - { name: boxButtonStyle, label: Knapp i boksene, component: sectionButtonChoice }
+      - { name: presentation, label: Seksjonstype, component: richPresentation }
+      - { name: items, label: Cards, component: richItems }
+      - { name: afterCards, component: sectionAfterCards }
+      - { name: links, label: Lenker, component: richLinks }
+  builderProtectedMaster:
+    type: object
+    description: Prosjektspesifikke beskyttede komponenter må kobles til før publisering.
+    fields:
+      - { name: type, label: Innholdstype, type: string, readonly: true, required: true }
+      - { name: renderKey, label: Komponentnøkkel, type: string, readonly: true, required: true }
+      - { name: publicationApproved, label: Godkjent for publisering, type: boolean, default: false }
+  builderPageReference:
+    type: select
+    description: Genereres fra kanoniske side-JSON via scripts/sync-page-options.mjs.
+    options:
+      values:
+# PAGE_BUILDER_CHOICES_BEGIN
+        - { name: "home", label: "/" }
+        - { name: "kontakt-oss", label: "/kontakt-oss" }
+        - { name: "kontakt-oss/om-oss", label: "/kontakt-oss/om-oss" }
+        - { name: "kontakt-oss/om-oss/fjaere", label: "/kontakt-oss/om-oss/fjaere" }
+        - { name: "kontakt-oss/om-oss/hakon-moe", label: "/kontakt-oss/om-oss/hakon-moe" }
+        - { name: "kontakt-oss/om-oss/karsten-fredriksen", label: "/kontakt-oss/om-oss/karsten-fredriksen" }
+        - { name: "kontakt-oss/om-oss/terje-aas", label: "/kontakt-oss/om-oss/terje-aas" }
+        - { name: "kontakt-oss/om-oss/trond-steinbraten", label: "/kontakt-oss/om-oss/trond-steinbraten" }
+        - { name: "losninger", label: "/losninger" }
+        - { name: "losninger/radon-i-borettslag", label: "/losninger/radon-i-borettslag" }
+        - { name: "losninger/radon-i-egen-bolig", label: "/losninger/radon-i-egen-bolig" }
+        - { name: "losninger/radon-i-utleieleilighet", label: "/losninger/radon-i-utleieleilighet" }
+        - { name: "losninger/tiltak-mot-radon-i-borettslaget-eller-sameiet", label: "/losninger/tiltak-mot-radon-i-borettslaget-eller-sameiet" }
+        - { name: "personvern", label: "/personvern" }
+        - { name: "produkter", label: "/produkter" }
+        - { name: "produkter/befaring", label: "/produkter/befaring" }
+        - { name: "produkter/kurs", label: "/produkter/kurs" }
+        - { name: "produkter/radonmaling", label: "/produkter/radonmaling" }
+        - { name: "produkter/radonmaling/airthings-elektronisk", label: "/produkter/radonmaling/airthings-elektronisk" }
+        - { name: "produkter/radonmaling/alphae-elektronisk", label: "/produkter/radonmaling/alphae-elektronisk" }
+        - { name: "produkter/radonmaling/sporfilmer", label: "/produkter/radonmaling/sporfilmer" }
+        - { name: "produkter/tiltak", label: "/produkter/tiltak" }
+        - { name: "ressurser", label: "/ressurser" }
+        - { name: "ressurser/myndighetene", label: "/ressurser/myndighetene" }
+        - { name: "ressurser/radonvitenskap", label: "/ressurser/radonvitenskap" }
+        - { name: "salgsbetingelser", label: "/salgsbetingelser" }
+        - { name: "sok", label: "/sok" }
+# PAGE_BUILDER_CHOICES_END
+  builderSections:
+    type: block
+    label: Innholdsseksjoner
+    blockKey: _block
+    required: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{index}. {heading}{element}"
+    blocks:
+      - name: dataComparison
+        label: DataComparison
+        component: dataComparisonSection
+      - name: content
+        label: Innholdsseksjon
+        component: builderRichLocal
+      - name: sharedContent
+        label: Global innholdsseksjon
+        component: builderSharedPlacement
+      - name: global
+        label: Globalt element
+        type: object
+        fields:
+          - { name: id, label: Seksjonsanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+          - name: element
+            label: Felles kilde
+            type: select
+            required: true
+            options:
+              values:
+                - { name: faq, label: Felles FAQ }
+                - { name: services, label: Tjenester }
+                - { name: pricing, label: Pakker og priser }
+                - { name: proof, label: Resultater og kundecaser }
+                - { name: contact, label: Kontaktskjema }
+                - { name: process, label: Slik jobber vi }
+                - { name: calculator, label: Kalkulator }
+                - { name: benefits, label: Fordeler }
+          - { name: visibility, label: Visning, component: builderVisibility }
+      - name: pageList
+        label: Innholdsliste
+        type: object
+        fields:
+          - { name: id, label: Seksjonsanker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+          - { name: heading, label: Overskrift, type: string, required: true }
+          - { name: visibility, label: Visning, component: builderVisibility }
+          - { name: headingAlign, label: Overskriftsjustering, component: richAlign }
+          - { name: surface, label: Seksjonsfarge, component: richSurface }
+          - { name: boxButtonStyle, label: Knapp i boksene, component: sectionButtonChoice }
+          - name: pageList
+            label: Innholdsliste
+            type: object
+            required: true
+            fields:
+              - name: source
+                label: Automatisk kilde
+                description: "Tjenester og produkter viser sider med sidetype service, også produktsider. Manuelt utvalg påvirkes ikke."
+                type: select
+                default: articles
+                options:
+                  values:
+                    - { name: articles, label: Artikler }
+                    - { name: pages, label: Tjenester og produkter }
+                    - { name: cases, label: Godkjente kundecaser }
+              - name: mode
+                label: Utvalg
+                type: select
+                required: true
+                default: automatic
+                options:
+                  values:
+                    - { name: automatic, label: Automatisk }
+                    - { name: manual, label: Manuelt }
+              - name: sort
+                label: Sortering
+                type: select
+                default: editorial
+                options:
+                  values:
+                    - { name: editorial, label: Redaksjonell }
+                    - { name: title, label: Tittel }
+              - { name: limit, label: Maks antall automatisk, type: number, default: 6, options: { min: 1, max: 12, step: 1 } }
+              - name: layout
+                label: Visning
+                type: select
+                required: true
+                default: cards
+                options:
+                  values:
+                    - { name: cards, label: Kort }
+                    - { name: mediaCards, label: Bildekort }
+                    - { name: alternating, label: Bilde og tekst annenhver side }
+                    - { name: compact, label: Kompakt }
+                    - { name: links, label: Lenker }
+              - name: columns
+                label: Items per row
+                type: number
+                description: Optional. Mobile uses one column; tablet at most two. Alternating keeps one entry per row.
+                options: { min: 1, max: 3, step: 1 }
+              - name: entries
+                label: Velg 2 til 9 manuelt
+                type: block
+                blockKey: _block
+                list:
+                  max: 9
+                  collapsible:
+                    collapsed: true
+                    summary: "{index}. {title}{slug}{caseId}"
+                blocks:
+                  - name: page
+                    label: Nettside eller artikkel
+                    type: object
+                    fields:
+                      - { name: slug, label: Side, component: builderPageReference, required: true }
+                  - name: case
+                    label: Godkjent kundecase
+                    type: object
+                    fields:
+                      - { name: caseId, label: Case-ID fra godkjent register, type: string, required: true }
+                  - name: url
+                    label: Manuell URL
+                    type: object
+                    fields:
+                      - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                      - { name: href, label: URL (intern eller http/https), type: string }
+                      - { name: title, label: Tittel, type: string, required: true }
+                      - { name: summary, label: Sammendrag, component: editorialMarkdown }
+                      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
+                      - { name: badge, label: Badge, component: cardBadgeText }
+                      - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+                      - { name: badgeStyle, label: Badge style, component: cardBadgeStyle }
+                      - { name: badgeSize, label: Badge size, component: cardBadgeSize }
+                      - { name: label, label: Lenketekst, type: string }
+content:
+  - name: globalUi
+    label: Globale Elementer
+    type: group
+    items:
+      - name: siteHeader
+        label: Toppmeny
+        type: file
+        path: src/content/site-chrome/header.json
+        format: json
+        operations: { create: false, delete: false, rename: false }
+        fields:
+          - name: brand
+            label: Merkevare
+            type: object
+            fields:
+              - { name: name, label: Bedriftsnavn, type: string, required: true }
+              - { name: homeHref, label: Hjem-adresse, type: string, required: true }
+              - { name: logoSrc, label: Logofilbane, type: string }
+              - { name: logoAlt, label: Logotekst, type: string }
+          - name: logoLight
+            label: Headerlogo - Light
+            type: image
+            options:
+              media: brandLogos
+          - name: logoDark
+            label: Headerlogo - Dark
+            type: image
+            options:
+              media: brandLogos
+          - name: favicon
+            label: Favicon
+            type: image
+            options:
+              media: faviconImages
+            description: Optional square SVG, PNG or ICO. Leave empty to generate from the small mobile logo, falling back to the header logo when the site builds.
+          - name: mobileLogoLight
+            label: Liten mobil-logo - Light
+            type: image
+            options:
+              media: brandLogos
+          - name: mobileLogoDark
+            label: Liten mobil-logo - Dark
+            type: image
+            options:
+              media: brandLogos
+          - { name: skipLabel, label: Hopp til innhold, type: string, required: true }
+          - { name: navigationLabel, label: Hovedmenynavn, type: string, required: true }
+          - { name: mobileNavigationLabel, label: Mobilmenynavn, type: string, required: true }
+          - { name: openMenuLabel, label: Åpne mobilmeny, type: string, required: true }
+          - { name: closeMenuLabel, label: Lukk mobilmeny, type: string, required: true }
+          - name: headerOptions
+            label: Header-innstillinger
+            type: object
+            required: true
+            fields:
+              - { name: surface, label: Fargepar, component: richSurface }
+              - { name: sticky, label: Sticky ved scrolling, type: boolean, required: true }
+              - { name: showLanguageSwitch, label: Vis NO / EN, type: boolean, required: true }
+              - { name: showSearch, label: Vis søk, type: boolean, required: true }
+              - { name: showCta, label: Vis CTA-knapp, type: boolean, required: true }
+          - name: navigation
+            label: Meny (dra for å sortere)
+            type: block
+            blockKey: kind
+            list:
+              min: 1
+              max: 12
+              collapsible: { collapsed: true, summary: "{label}" }
+            blocks:
+              - name: link
+                label: Enkel lenke
+                fields:
+                  - { name: id, label: Unik ID, type: string, required: true }
+                  - { name: label, label: Tittel, type: string, required: true }
+                  - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                  - { name: href, label: Adresse, type: string }
+              - name: dropdown
+                label: Dropdown
+                fields:
+                  - { name: id, label: Unik ID, type: string, required: true }
+                  - { name: label, label: Tittel, type: string, required: true }
+                  - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                  - { name: href, label: Landingsside, type: string }
+                  - { name: toggleLabel, label: Åpne-knapp tekst, type: string, required: true }
+                  - name: links
+                    label: Undersider
+                    type: object
+                    list:
+                      min: 1
+                      max: 12
+                      collapsible: { collapsed: true, summary: "{label}" }
+                    fields:
+                      - { name: label, label: Tittel, type: string, required: true }
+                      - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                      - { name: href, label: Intern lenke, type: string }
+                      - { name: description, label: Forklaring, type: string }
+              - name: mega
+                label: Mega-meny
+                fields:
+                  - { name: id, label: Unik ID, type: string, required: true }
+                  - { name: label, label: Tittel, type: string, required: true }
+                  - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                  - { name: href, label: Landingsside, type: string }
+                  - { name: toggleLabel, label: Åpne-knapp tekst, type: string, required: true }
+                  - name: columns
+                    label: Kolonner (sorterbare)
+                    type: object
+                    list:
+                      min: 2
+                      max: 4
+                      collapsible: { collapsed: true, summary: "{heading}" }
+                    fields:
+                      - { name: heading, label: Overskrift, type: string, required: true }
+                      - name: links
+                        label: Lenker
+                        type: object
+                        list:
+                          min: 1
+                          max: 12
+                          collapsible: { collapsed: true, summary: "{label}" }
+                        fields:
+                          - { name: label, label: Tittel, type: string, required: true }
+                          - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                          - { name: href, label: Intern lenke, type: string }
+                          - { name: description, label: Forklaring, type: string }
+                  - name: promo
+                    label: Valgfritt tilbudskort
+                    type: object
+                    fields:
+                      - { name: eyebrow, label: Overtekst, type: string }
+                      - { name: heading, label: Overskrift, type: string }
+                      - { name: body, label: Tekst, component: editorialMarkdown }
+                      - name: cta
+                        label: Knapp
+                        type: object
+                        fields:
+                          - { name: label, label: Knappetekst, type: string }
+                          - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                          - { name: href, label: Intern adresse, type: string }
+          - name: primaryCta
+            label: Handlingsknapp i header
+            type: object
+            fields:
+              - { name: label, label: Knappetekst, type: string }
+              - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+              - { name: href, label: Intern eller HTTPS-adresse, type: string }
+              - { name: iconName, label: Phosphor icon (optional), component: cardIconName, description: "Enter a Phosphor name, for example chart-bar. Leave empty to keep the current arrow." }
+              - name: variant
+                label: Knappfarge (daisyUI)
+                type: select
+                options:
+                  values:
+                    - { name: default, label: Standard }
+                    - { name: primary, label: primary primary-content }
+                    - { name: secondary, label: secondary secondary-content }
+                    - { name: accent, label: accent accent-content }
+                    - { name: neutral, label: neutral neutral-content }
+                    - { name: info, label: info info-content }
+                    - { name: success, label: success success-content }
+                    - { name: warning, label: warning warning-content }
+                    - { name: error, label: error error-content }
+          - name: search
+            label: Søk (Pagefind eller søkeside)
+            type: object
+            description: Pagefind er klart ved vanlig bygg. Vis søk viser eller skjuler søkeknappen. Lenke til søkeside er fortsatt mulig.
+            fields:
+              - { name: label, label: Søk-tekst, type: string, required: true }
+              - name: mode
+                label: Søkemetode
+                type: select
+                options:
+                  values:
+                    - { name: pagefind, label: Pagefind – søk i nettstedet }
+                    - { name: link, label: Lenke til eksisterende søkeside }
+              - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+              - { name: href, label: Adresse (påkrevd ved lenke), type: string }
+          - name: utilityLinks
+            label: Ekstralenker
+            type: object
+            list:
+              max: 3
+              collapsible: { collapsed: true, summary: "{label}" }
+            fields:
+              - { name: label, label: Tekst, type: string }
+              - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+              - { name: href, label: Adresse, type: string }
+          - name: languages
+            label: Språklenker (bare publiserte sider)
+            type: object
+            list:
+              max: 4
+              collapsible: { collapsed: true, summary: "{label}" }
+            fields:
+              - { name: label, label: Språk, type: string, required: true }
+              - { name: locale, label: Språkkode, type: string, required: true }
+              - { name: href, label: Lenke (tom = deaktivert språk), type: string }
+              - { name: current, label: Aktuelt språk, type: boolean, required: true }
+      - name: siteAppearance
+        label: Tema og utseende
+        type: file
+        path: src/content/site-chrome/appearance.json
+        format: json
+        operations: { create: false, delete: false, rename: false }
+        fields:
+          - { name: showThemeSwitch, label: Vis Light / Dark-bryter, type: boolean, required: true }
+          - name: heroDefaults
+            label: Hero defaults
+            type: object
+            description: Used when a page selects Default or leaves a field empty. Page choices take precedence. Empty defaults preserve the existing layout, colors and arrows.
+            fields:
+              - { name: layout, label: Layout, component: heroLayoutChoice }
+              - { name: surface, label: Color pair, component: richSurface }
+              - { name: primaryCta, label: Primary action, component: heroActionAppearance }
+              - { name: secondaryCta, label: Secondary action, component: heroActionAppearance }
+          - name: sectionDefaults
+            label: Standardfarge - Justering og Knapper
+            type: object
+            description: >
+              Gjelder seksjon 1–5 etter rekkefølgen på synlige rader i Innholdsseksjoner.
+              Standard på seksjonen eller boksen følger valget for plassen. Hero har egne valg.
+            fields:
+              - { name: first, label: "1. seksjon", component: sectionPositionAppearance }
+              - { name: second, label: "2. seksjon", component: sectionPositionAppearance }
+              - { name: third, label: "3. seksjon", component: sectionPositionAppearance }
+              - { name: fourth, label: "4. seksjon", component: sectionPositionAppearance }
+              - { name: fifth, label: "5. seksjon", component: sectionPositionAppearance }
+          - name: typography
+            label: Typografi (Tailwind CSS v4)
+            type: object
+            fields:
+              - name: fontFamily
+                label: Skriftfamilie
+                type: select
+                description: Outfit-Figtree bruker Outfit i overskrifter og Figtree i brødtekst.
+                options:
+                  values:
+                    - { name: current, label: Dagens Instrument Sans + Figtree (standard) }
+                    - { name: instrument, label: Instrument Sans overalt }
+                    - { name: figtree, label: Figtree overalt }
+                    - { name: montserrat, label: Montserrat }
+                    - { name: hanken-grotesk, label: Hanken Grotesk }
+                    - { name: outfit-figtree, label: Outfit-Figtree }
+                    - { name: system, label: Systemskrift }
+                    - { name: serif, label: Georgia (serif) }
+                    - { name: mono, label: System monospace }
+              - name: cssVariables
+                label: CSS-variabler (avansert)
+                type: text
+                description: >
+                  Bruk godkjente Tailwind v4-variabler, for eksempel --text-5xl: clamp(1.75rem, 4.5vw, 3.25rem);
+                  Knappenes sidepadding kan endres med --btn-p: 1.25rem; (standard). Bruk 0 eller en lengde i rem, px eller em.
+                  Du kan også lime inn én :root-blokk med variablene.
+          - name: themes
+            label: Tema og utseende (lim inn fra daisyUI Theme Generator)
+            type: object
+            required: true
+            fields:
+              - name: defaultMode
+                label: Standard ved første besøk
+                type: select
+                required: true
+                options:
+                  values:
+                    - { name: light, label: Light }
+                    - { name: dark, label: Dark }
+              - { name: lightLabel, label: Tekst på lys knapp, type: string, required: true }
+              - { name: darkLabel, label: Tekst på mørk knapp, type: string, required: true }
+              - name: lightCss
+                label: Light – komplett daisyUI-temakode
+                type: text
+                required: true
+                description: Lim inn hele blokken fra Theme Generator. Må ha color-scheme light og et unikt name.
+              - name: darkCss
+                label: Dark – komplett daisyUI-temakode
+                type: text
+                required: true
+                description: Lim inn hele blokken fra Theme Generator. Må ha color-scheme dark og et annet name.
+          - { name: advanced, component: advancedScripts }
+      - name: siteFooter
+        label: Footer
+        type: file
+        path: src/content/site-chrome/footer.json
+        format: json
+        operations: { create: false, delete: false, rename: false }
+        fields:
+          - name: footerLogoLight
+            label: Footerlogo - Light (arver header)
+            type: image
+            options:
+              media: brandLogos
+          - name: footerLogoDark
+            label: Footerlogo - Dark (arver header)
+            type: image
+            options:
+              media: brandLogos
+          - name: footer
+            label: Bunntekst
+            type: object
+            fields:
+              - { name: surface, label: Fargepar, component: richSurface }
+              - { name: about, label: Bedriftsbeskrivelse, component: editorialMarkdown, required: true }
+              - name: groups
+                label: Bunntekstkolonner
+                type: object
+                list:
+                  min: 1
+                  max: 4
+                  collapsible: { collapsed: true, summary: "{heading}" }
+                fields:
+                  - { name: heading, label: Overskrift, type: string, required: true }
+                  - { name: suggestedHeadingHref, label: Velg side for overskriften, component: cmsSuggestedHref }
+                  - { name: headingHref, label: Lenke fra overskrift (valgfritt), type: string }
+                  - name: links
+                    label: Lenker
+                    type: object
+                    list:
+                      min: 1
+                      max: 12
+                      collapsible: { collapsed: true, summary: "{label}" }
+                    fields:
+                      - { name: label, label: Tekst, type: string, required: true }
+                      - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                      - { name: href, label: Adresse, type: string }
+              - { name: copyright, label: Opphavsrett, type: string, required: true }
+              - { name: note, label: Avsluttende tekst, type: string }
+              - name: legalLinks
+                label: Juridiske lenker
+                type: object
+                list:
+                  max: 5
+                  collapsible: { collapsed: true, summary: "{label}" }
+                fields:
+                  - { name: label, label: Tekst, type: string, required: true }
+                  - { name: suggestedHref, label: Velg side eller snarvei, component: cmsSuggestedHref }
+                  - { name: href, label: Intern adresse, type: string }
+  - name: globalContentGroup
+    label: Global Innhold
+    type: group
+    items:
+      - name: sharedContent
+        label: Egendefinerte seksjoner
+        type: collection
+        path: src/content/global-content
+        format: json
+        subfolders: false
+        filename: "{fields.id}.json"
+        operations: { create: true, rename: false, delete: false }
+        view:
+          primary: name
+          fields: [name, id, heading]
+          search: [name, heading, id]
+        fields:
+          - { name: _block, type: string, hidden: true, readonly: true, required: true, default: content }
+          - name: uid
+            type: uuid
+            hidden: true
+            required: true
+            options: { editable: false, generate: true }
+          - { name: id, label: Stabil ID og anker, type: string, required: true, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }
+          - { name: name, label: Navn i seksjonslisten, type: string, required: true }
+          - { name: eyebrow, label: Overtekst, type: string }
+          - { name: heading, label: Overskrift, type: string, required: true }
+          - { name: headingAlign, label: Overskriftsjustering, component: richAlign }
+          - { name: layout, label: Seksjonsoppsett, component: richLayout }
+          - { name: presentation, label: Seksjonstype, component: richPresentation }
+          - { name: surface, label: Seksjonsfarge, component: richSurface }
+          - { name: buttonStyle, label: Knapp i seksjonen, component: sectionButtonChoice }
+          - { name: boxButtonStyle, label: Knapp i boksene, component: sectionButtonChoice }
+          - { name: body, label: Avsnitt / kolonner (Markdown), component: globalMarkdownBody }
+          - { name: items, label: Cards, component: globalMarkdownItems }
+          - { name: afterCards, component: sectionAfterCards }
+          - { name: links, label: Lenker, component: richLinks }
+      - name: builderGlobalMasters
+        label: Beskyttede og faste elementer
+        type: file
+        path: src/content/global-masters.json
+        format: json
+        operations: { create: false, rename: false, delete: false }
+        fields:
+          - name: faq
+            label: Ofte stilte spørsmål
+            type: object
+            fields:
+              - { name: type, label: Innholdstype, type: string, readonly: true, required: true }
+              - { name: items, label: Spørsmål og svar, component: builderFaq }
+          - { name: services, label: Tjenester, component: builderContentMaster }
+          - { name: process, label: Slik jobber vi, component: builderContentMaster }
+          - { name: benefits, label: Fordeler, component: builderContentMaster }
+          - { name: pricing, label: Priser (beskyttet), component: builderProtectedMaster }
+          - { name: proof, label: Resultater (beskyttet), component: builderProtectedMaster }
+          - { name: contact, label: Kontaktskjema (beskyttet), component: builderProtectedMaster }
+          - { name: calculator, label: Kalkulator (beskyttet), component: builderProtectedMaster }
+  - name: contentTone
+    label: Språk og tone
+    type: file
+    path: coordination/CONTENT-TONE.json
+    format: json
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: defaultPreset
+        label: Normal tone på nettsiden
+        type: select
+        required: true
+        description: Brukes først ved neste redaksjonelle omskriving. Endrer ikke eksisterende innhold automatisk.
+        options:
+          values:
+            - name: noktern
+              label: Nøktern - presis og rett på sak
+            - name: balansert
+              label: Balansert - naturlig, konkret og kommersiell
+            - name: spiss
+              label: Spiss - tørr observasjonshumor
+            - name: spissplus
+              label: Spiss+ - skarpere kontrast og kommersiell brodd
+            - name: spisspluskomisk
+              label: Spiss+ komisk - med faktisk humor
+            - name: spisspluskomiskplus
+              label: Spiss+ komisk+ - absurd vri og treffende punchline
+            - name: spissplushysterisk
+              label: Spiss+ Hysterisk - standup og absurd bransjesatire (mest SoMe)
+      - name: heroPreset
+        label: Hero og hovedoverskrifter
+        type: select
+        required: true
+        description: Følg normal tone med mindre denne teksttypen trenger en særskilt styrke.
+        options: &contentVoiceOverrides
+          values:
+            - name: inherit
+              label: Følg normal tone
+            - name: noktern
+              label: Nøktern
+            - name: balansert
+              label: Balansert
+            - name: spiss
+              label: Spiss
+            - name: spissplus
+              label: Spiss+
+            - name: spisspluskomisk
+              label: Spiss+ komisk
+            - name: spisspluskomiskplus
+              label: Spiss+ komisk+
+            - name: spissplushysterisk
+              label: Spiss+ Hysterisk
+      - name: servicePreset
+        label: Tjenestekort og salgstekster
+        type: select
+        required: true
+        options: *contentVoiceOverrides
+      - name: explanationPreset
+        label: Begrepsforklaringer og innsikt
+        type: select
+        required: true
+        options: *contentVoiceOverrides
+      - name: faqPreset
+        label: Spørsmål og svar
+        type: select
+        required: true
+        options: *contentVoiceOverrides
+      - name: editorNotes
+        label: Særlige ønsker for tonen
+        type: text
+        required: false
+        options:
+          maxlength: 2000
+        description: Gjelder fremtidige redaksjonelle endringer. Pris, vilkår, resultater, sikkerhet og personvern beholder presist, nøkternt språk.
+  - name: starterHome
+    label: Forside
+    type: file
+    path: src/content/pages/home.json
+    format: json
+    operations: { create: false, delete: false, rename: false }
+    fields:
+      - &rootSlug
+        name: slug
+        label: URL-slug
+        type: string
+        readonly: true
+        required: true
+      - &rootSeo
+        name: seo
+        label: SEO
+        type: object
+        required: true
+        fields:
+          - { name: title, label: Sidetittel, type: string, required: true }
+          - { name: description, label: Metabeskrivelse, type: text, required: true }
+      - &rootHero
+        name: hero
+        label: Hero
+        component: standardPageHero
+        required: true
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: listing, component: builderListing }
+      - { name: kind, label: Sidetype, type: string, required: true, readonly: true }
+      - { name: advanced, component: advancedScripts }
+
+  - name: serviceGroup
+    label: Tjenester
+    type: group
+    items:
+      - name: services
+        label: Alle tjenester
+        type: collection
+        path: src/content/pages
+        exclude:
+          - 404.json
+          - home.json
+          - kontakt.json
+          - om.json
+          - priser.json
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        description: "Create, edit or delete services here. Delete also applies to existing services. Check inbound links and redirects first. Core and article pages stay protected."
+        view:
+          primary: seo.title
+          fields: [seo.title, slug]
+          search: [seo.title, slug]
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use lowercase letters, numbers and hyphens."
+            description: "Public URL /your-slug/. Existing page URLs must keep their original filenames."
+          - *rootSeo
+          - *rootHero
+          - { name: sections, component: builderSections }
+          - { name: faq, component: builderFaq }
+          - { name: listing, component: builderListing }
+          - { name: kind, label: Page type, type: string, required: true, readonly: true, hidden: true, default: service }
+          - { name: advanced, component: advancedScripts }
+
+  - name: migratedPages
+    label: Eksisterende sider
+    type: collection
+    path: src/content/pages/migrerte
+    format: json
+    subfolders: false
+    operations: { create: false, rename: false, delete: false }
+    view:
+      primary: seo.title
+      fields: [seo.title, slug]
+      search: [seo.title, slug]
+    fields:
+      - *rootSlug
+      - *rootSeo
+      - *rootHero
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: listing, component: builderListing }
+      - { name: kind, label: Sidetype, type: string, required: true, readonly: true }
+      - { name: advanced, component: advancedScripts }
+
+  - name: shopCatalog
+    label: Nettbutikk
+    type: file
+    path: src/shop/catalog.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - name: products
+        label: Produkter
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Varenummer, type: string, readonly: true, required: true }
+          - { name: slug, label: Produktside, type: string, readonly: true, required: true }
+          - { name: name, label: Produktnavn, type: string, required: true }
+          - { name: price, label: Pris i øre, type: number, required: true }
+          - { name: min, label: Minste antall, type: number, required: true }
+          - { name: max, label: Største antall, type: number, required: true }
+
+  - name: starter404
+    label: 404
+    type: file
+    path: src/content/pages/404.json
+    format: json
+    operations: { create: false, delete: false, rename: false }
+    fields:
+      - *rootSlug
+      - *rootSeo
+      - *rootHero
+      - { name: sections, component: builderSections }
+      - { name: faq, component: builderFaq }
+      - { name: listing, component: builderListing }
+      - { name: kind, label: Sidetype, type: string, required: true, readonly: true }
+      - { name: advanced, component: advancedScripts }
+
+  - name: insightGroup
+    label: Innsikt
+    type: group
+    items:
+      - name: managedArticles
+        label: Artikler
+        type: collection
+        path: src/content/pages/managed-articles
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        description: "Create, edit and delete articles here, including the original article. Check inbound links and redirects first; other fixed pages stay protected."
+        view:
+          primary: seo.title
+          fields: [seo.title, slug]
+          search: [seo.title, slug]
+        fields:
+          - name: slug
+            label: Article URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^innsikt/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use lowercase letters, numbers and hyphens; articles start with innsikt/."
+            description: "Unique public URL /innsikt/your-guide/. Choose it before saving."
+          - *rootSeo
+          - *rootHero
+          - { name: sections, component: builderSections }
+          - { name: faq, component: builderFaq }
+          - { name: listing, component: builderListing }
+          - { name: kind, label: Page type, type: string, required: true, readonly: true, hidden: true, default: article }
+          - { name: advanced, component: advancedScripts }

@@ -1,0 +1,10 @@
+---
+import PageView from '../components/PageView.astro';
+import { pages, getPage } from '../lib/load-site';
+export function getStaticPaths() {
+  return pages.filter(p => !['home','404','sok','salgsbetingelser'].includes(p.slug))
+    .map(p => ({ params: { slug: p.slug } }));
+}
+const page = getPage(Astro.params.slug ?? '');
+---
+<PageView page={page} />

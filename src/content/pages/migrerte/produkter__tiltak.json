@@ -1,0 +1,43 @@
+{
+  "slug": "produkter/tiltak",
+  "kind": "service",
+  "seo": {
+    "title": "Tiltak mot radon",
+    "description": "Tiltak som reduserer radon: Redusere radonnivå til så lavt som praktisk mulig.\nTetting mot grunnen, Ventilasjon, Radonsug (trykkredusering/ventilering av grunnen)"
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "Tiltak",
+    "support": "Hva kan gjøres hvis radonnivået i en bygning er over grenseverdien for tiltak på 100 Bq/m3?",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/73567e9996a91b05.png",
+        "alt": "Tiltak",
+        "kind": "photo"
+      }
+    },
+    "eyebrow": "Tiltak mot radon",
+    "primaryCta": {
+      "label": "Send en henvendelse",
+      "href": "/produkter/tiltak#bestill"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "Det er tre tiltak som virker radonreduserende:  \n•    Tetting mot grunnen  \n•    Ventilasjon  \n•    Radonsug (trykkredusering/ventilering av grunnen)  \n   \nDSA anbefaler at tiltak for å redusere radonnivået i størst mulig grad er årsaksspesifikke. Det vil si at tiltak rettes mot kilden til radonproblemet og slik hindrer at radon trenger inn i bygget.\n\nVårt radonsug er nettopp årsaksspesifikt. Det retter seg mot kilden til problemet ved å lage et undertrykk under bygges såle samtidig som det leder radon ut av bygget i stedet for la det sive inn i bygget.\n\nRadonsug er erfaringsmessig det mest effektive tiltaket mot høye radonnivåer.\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n### Vedlikehold av radonsug - serviceavtale\n\nVi følger opp våre kunder etter at de har fått installert radonsug.\n\n**Innen ett år etter installasjonen**  \nEtter at resultatet av kontrollmålingene er kommet fra analyselaben, justeres viftehastigheten. Filter og utkast kontrolleres.\n\n**Annet hvert år deretter**  \nFilter skiftes og utkastventil renses. Hvis det er gjort nye målinger, justeres viften."
+    }
+  ],
+  "listing": {
+    "title": "Tiltak",
+    "summary": "Hva kan gjøres hvis radonnivået i en bygning er over grenseverdien for tiltak på 100 Bq/m3?",
+    "visual": {
+      "kind": "image",
+      "src": "/images/listing/radongruppen/ffcb35c0a068a078.png",
+      "alt": "Tiltak"
+    }
+  }
+}

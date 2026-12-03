@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { formatPrice, shipping } from '../shop/cart.mjs';
+---
+<BaseLayout title="Handlekurv | Radongruppen AS" description="Handlekurv og betaling med Vipps." noindex>
+  <section class="shell py-10 lg:py-16">
+    <h1 class="mb-6 text-4xl font-semibold">Handlekurv</h1>
+    <p data-cart-empty>Handlekurven er tom.</p>
+    <noscript><p>Slå på JavaScript for å bruke handlekurven.</p></noscript>
+    <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr] [&[hidden]]:hidden" data-cart-panel hidden>
+      <div>
+        <h2 class="sr-only">Varer i handlekurven</h2>
+        <ul class="grid gap-3" data-cart-lines></ul>
+      </div>
+      <form class="card h-fit bg-base-200" data-cart-form>
+        <div class="card-body">
+          <h2 class="card-title">Ordresammendrag</h2>
+          <dl class="grid gap-2">
+            <div class="flex justify-between gap-2"><dt>Varer</dt><dd data-cart-subtotal></dd></div>
+            <div class="flex justify-between gap-2"><dt>{shipping.name}</dt><dd>{formatPrice(shipping.price)}</dd></div>
+            <div class="mt-2 flex justify-between gap-2 border-t border-base-300 pt-3 font-semibold">
+              <dt>Totalt</dt><dd data-cart-total></dd>
+            </div>
+          </dl>
+          <label class="label my-3 items-start whitespace-normal text-base-content">
+            <input class="checkbox checkbox-sm shrink-0" type="checkbox" name="terms" required />
+            <span>Jeg godtar <a class="link" href="/salgsbetingelser" target="_blank" rel="noopener">salgsbetingelsene</a>.</span>
+          </label>
+          <button class="btn text-white bg-[#b84010] hover:bg-[#a2350e]" type="submit" disabled>Bestill og betal med Vipps</button>
+          <p class="text-sm" data-shop-message role="status"></p>
+        </div>
+      </form>
+    </div>
+    <a href="/produkter/radonmaling#radonmalere" class="link mt-6 inline-block">Se radonmålerne</a>
+  </section>
+  <template id="cart-line">
+    <li class="card border border-base-300 bg-base-100">
+      <div class="card-body gap-3">
+        <h3 class="card-title"><a class="link link-hover" data-line-product></a></h3>
+        <span data-line-unit></span>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <label class="fieldset p-0">
+            <span class="fieldset-legend">Antall</span>
+            <input class="input w-24" type="number" data-line-quantity required />
+          </label>
+          <span class="font-semibold" data-line-total></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-line-remove>Fjern</button>
+        </div>
+      </div>
+    </li>
+  </template>
+</BaseLayout>
+<script>
+  import { formatPrice, productFor, quote, termsVersion } from '../shop/cart.mjs';
+  import { readCart, saveCart } from '../shop/browser-cart.mjs';
+
+  const empty = document.querySelector<HTMLElement>('[data-cart-empty]')!;
+  const panel = document.querySelector<HTMLElement>('[data-cart-panel]')!;
+  const lines = document.querySelector<HTMLElement>('[data-cart-lines]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-cart-form]')!;
+  const template = document.querySelector<HTMLTemplateElement>('#cart-line')!;
+  const button = form.querySelector('button')!;
+  const message = form.querySelector<HTMLElement>('[data-shop-message]')!;
+  const subtotal = form.querySelector<HTMLElement>('[data-cart-subtotal]')!;
+  const total = form.querySelector<HTMLElement>('[data-cart-total]')!;
+  let ready = false;
+  let inFlight = false;
+  type Item = ReturnType<typeof readCart>['items'][number];
+  type Line = ReturnType<typeof quote>['lines'][number];
+
+  function save(items: Item[]) {
+    try { saveCart(items); }
+    catch { message.textContent = 'Handlekurven kunne ikke lagres.'; }
+  }
+
+  function updateCheckoutButton() {
+    button.disabled = !ready || inFlight || readCart().items.length === 0;
+  }
+
+  function createRow(item: Line) {
+    const product = productFor(item.id)!;
+    const row = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+    row.dataset.product = item.id;
+    const link = row.querySelector<HTMLAnchorElement>('[data-line-product]')!;
+    link.textContent = item.name;
+    link.href = '/' + product.slug;
+    row.querySelector('[data-line-unit]')!.textContent = formatPrice(item.unit) + ' per stk.';
+    const input = row.querySelector<HTMLInputElement>('[data-line-quantity]')!;
+    input.min = String(product.min);
+    input.max = String(product.max);
+    input.setAttribute('aria-label', 'Antall ' + item.name);
+    input.addEventListener('change', () => {
+      const current = readCart().items;
+      if (!input.reportValidity()) {
+        input.value = String(current.find(entry => entry.id === item.id)?.quantity ?? product.min);
+        return;
+      }
+      save(current.map(entry => entry.id === item.id ? { ...entry, quantity: input.valueAsNumber } : entry));
+    });
+    const remove = row.querySelector<HTMLButtonElement>('[data-line-remove]')!;
+    remove.setAttribute('aria-label', 'Fjern ' + item.name);
+    remove.addEventListener('click', () => {
+      save(readCart().items.filter(entry => entry.id !== item.id));
+      (lines.querySelector<HTMLButtonElement>('button') ?? document.querySelector<HTMLAnchorElement>('a[href$="#radonmalere"]'))?.focus();
+    });
+    return row;
+  }
+
+  function render() {
+    const { items } = readCart();
+    empty.hidden = items.length > 0;
+    panel.hidden = items.length === 0;
+    updateCheckoutButton();
+    const rows = new Map(Array.from(lines.querySelectorAll<HTMLLIElement>('[data-product]'),
+      row => [row.dataset.product, row]));
+    for (const [id, row] of rows) {
+      if (!items.some(item => item.id === id)) row.remove();
+    }
+    if (!items.length) return;
+    const summary = quote(items);
+    subtotal.textContent = formatPrice(summary.subtotal);
+    total.textContent = formatPrice(summary.total);
+    for (const item of summary.lines) {
+      const row = rows.get(item.id) ?? createRow(item);
+      row.querySelector('[data-line-total]')!.textContent = formatPrice(item.total);
+      const input = row.querySelector<HTMLInputElement>('[data-line-quantity]')!;
+      input.value = String(item.quantity);
+      if (!row.isConnected) lines.append(row);
+    }
+  }
+
+  window.addEventListener('radongruppen:cart', render);
+  window.addEventListener('storage', render);
+  render();
+  fetch('/api/shop/config', { cache: 'no-store' }).then(response => response.json()).then(config => {
+    ready = config.enabled === true;
+    if (!ready) message.textContent = 'Vipps-betaling er ikke tilgjengelig akkurat nå.';
+    else if (config.test) message.textContent = 'Testbutikk. Bruk Vipps-testappen.';
+    updateCheckoutButton();
+  }).catch(() => {
+    message.textContent = 'Vipps-betaling er ikke tilgjengelig akkurat nå.';
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!ready || inFlight || !form.reportValidity()) return;
+    inFlight = true;
+    button.disabled = true;
+    message.textContent = 'Starter Vipps …';
+    try {
+      const { items, attempt: savedAttempt } = readCart();
+      const attempt = savedAttempt ?? saveCart(items);
+      const response = await fetch('/api/shop/create', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items, attempt, termsVersion, total: quote(items).total }),
+        signal: AbortSignal.timeout(25_000),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (result.expired) saveCart(items);
+        throw new Error(result.error || 'Kunne ikke starte Vipps.');
+      }
+      localStorage.setItem('radongruppen-ventende', JSON.stringify({ token: result.token, attempt }));
+      window.location.assign(result.redirectUrl);
+    } catch (error) {
+      message.textContent = error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError')
+        ? 'Kunne ikke bekrefte om Vipps ble åpnet. Prøv igjen med samme handlekurv.'
+        : error instanceof Error ? error.message : 'Kunne ikke starte Vipps.';
+      inFlight = false;
+      render();
+    }
+  });
+</script>

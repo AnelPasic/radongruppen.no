@@ -1,0 +1,34 @@
+{
+  "slug": "produkter/radonmaling/sporfilmer",
+  "kind": "service",
+  "seo": {
+    "title": "Radon sporfilmer SPAR",
+    "description": "Sporfilm komplett med veiledning, analyse, analyserapport, målebevis.\nVåre sporfilmer leveres av en uavhengig 3.-part med akkreditert analyselab. \nEtter at målingene er utført, sendes sporfilmene direkte til denne laben."
+  },
+  "hero": {
+    "layout": "split-right",
+    "title": "Sporfilm - SPAR",
+    "support": "Sporfilm komplett med veiledning, analyse, analyserapport, målebevis.",
+    "visual": {
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/radongruppen/008951900afca0c0.png",
+        "alt": "Sporfilm - SPAR",
+        "kind": "illustration"
+      }
+    },
+    "eyebrow": "Radon sporfilmer SPAR",
+    "primaryCta": {
+      "label": "Bestill med Vipps",
+      "href": "/produkter/radonmaling/sporfilmer#bestill"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "informasjon",
+      "heading": "Mer informasjon",
+      "body": "DSA anbefaler minst 2 målere per boenhet.\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+    }
+  ]
+}

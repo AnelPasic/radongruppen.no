@@ -1,0 +1,62 @@
+---
+import leadConfig from '../../lead-intake/site.config.json';
+
+interface Props { formId: keyof typeof leadConfig.forms; anchor: string; }
+const { formId, anchor } = Astro.props;
+const config = leadConfig.forms[formId];
+const fields: Record<string, { type: string; required?: boolean; max?: number; values?: string[] }> = config.fields;
+const labels: Record<string, string> = {
+  name: 'Navn', email: 'E-post', phone: 'Telefon', company: 'Firmanavn', address: 'Adresse',
+  postal: 'Postnummer og poststed', place: 'Sted', topic: 'Hva kan vi hjelpe deg med?',
+  association: 'Borettslagets eller sameiets navn', message: 'Kommentar',
+};
+---
+<section class="shell py-12" id={anchor} aria-labelledby="lead-title">
+  <form class="card max-w-3xl bg-base-200" data-medon-lead data-form-id={formId}
+    data-multiple-fields={JSON.stringify(Object.keys(fields).filter(name => fields[name].type === 'multi-choice'))}>
+    <div class="card-body">
+      <h2 class="card-title text-2xl" id="lead-title">{config.label}</h2>
+      <p>Felt merket * er obligatoriske.</p>
+      {Object.entries(fields).map(([name, rule]) => rule.type === 'multi-choice'
+        ? <fieldset class="fieldset gap-2">
+            <legend class="fieldset-legend">{labels[name]}</legend>
+            {rule.values?.map(value => <label class="label items-start whitespace-normal text-base-content">
+              <input class="checkbox checkbox-sm shrink-0" type="checkbox" name={name} value={value} />
+              <span>{value}</span>
+            </label>)}
+          </fieldset>
+        : <label class="fieldset">
+          <span class="fieldset-legend">{labels[name]}{rule.required && ' *'}</span>
+          {name === 'message'
+            ? <textarea class="textarea w-full" name={name} rows="4" required={rule.required} maxlength={rule.max}></textarea>
+            : <input class="input w-full" name={name} type={rule.type === 'email' ? 'email' : rule.type === 'phone' ? 'tel' : 'text'}
+                required={rule.required} maxlength={rule.max ?? 254} />}
+        </label>)}
+      {formId === 'borettslag' && <p>Har du en målerapport, kan du sende den til <a class="link" href="mailto:post@radongruppen.no">post@radongruppen.no</a>.</p>}
+      <label hidden aria-hidden="true">La dette feltet stå tomt<input name="website_confirmation" tabindex="-1" autocomplete="off" /></label>
+      <p class="text-sm">Se hvordan vi behandler opplysningene dine under <a class="link" href="/personvern">Personvern</a>.</p>
+      <button class="btn btn-primary self-start" type="submit" disabled>Send henvendelse</button>
+      <p role="status" data-lead-status>Ring <a class="link" href="tel:91366200">91 36 62 00</a> eller send e-post til <a class="link" href="mailto:post@radongruppen.no">post@radongruppen.no</a>.</p>
+    </div>
+  </form>
+</section>
+<script>
+  import { bindLeadForm } from '../../lead-intake/src/browser.mjs';
+  const forms = document.querySelectorAll<HTMLFormElement>('form[data-medon-lead]');
+  if (forms.length) {
+    fetch('/api/shop/config', { cache: 'no-store' })
+      .then(response => response.json())
+      .then(config => {
+        if (!config.contactEnabled) return;
+        for (const form of forms) {
+          bindLeadForm(form, {
+            formId: form.dataset.formId,
+            multipleFields: JSON.parse(form.dataset.multipleFields ?? '[]'),
+            allowed: () => false,
+          });
+          form.querySelector('button')!.disabled = false;
+          form.querySelector('[data-lead-status]')!.textContent = '';
+        }
+      }).catch(() => {});
+  }
+</script>

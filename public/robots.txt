@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+Disallow: /ordre
+Sitemap: https://radongruppen.no/sitemap.xml

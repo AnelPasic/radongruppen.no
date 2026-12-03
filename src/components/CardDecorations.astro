@@ -1,0 +1,20 @@
+---
+import type { CardDecoration } from '../lib/card-decoration';
+import CardBadge from './CardBadge.astro';
+import PhosphorIcon from './PhosphorIcon.astro';
+
+interface Props extends CardDecoration { title?: string }
+const { iconName, badge, badgeClass, badgeStyle, badgeSize, title } = Astro.props;
+const badgeSizing = !badgeSize || badgeSize==='default' ? 'badge-sm min-h-5 py-1' : undefined;
+---
+{(title || iconName || badge?.trim()) && <div class:list={['flex min-w-0 justify-between', title
+  ? 'mb-[26px] items-center gap-(--gap-sm) max-[900px]:mb-[18px]'
+  : 'items-start gap-3']} data-card-decorations>
+  {title
+    ? <div class="flex min-w-0 flex-col items-start gap-2">
+        <span class="text-(length:--type-body) font-semibold leading-(--leading-body)" data-card-topline>{title}</span>
+        <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class={badgeSizing} />
+      </div>
+    : <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class={badgeSizing} />}
+  <PhosphorIcon name={iconName} class="card-icon ml-auto" />
+</div>}

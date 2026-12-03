@@ -1,0 +1,121 @@
+{
+  "brand": {
+    "name": "Radongruppen AS",
+    "homeHref": "/"
+  },
+  "skipLabel": "Hopp til innhold",
+  "navigationLabel": "Hovedmeny",
+  "mobileNavigationLabel": "Mobilmeny",
+  "openMenuLabel": "Åpne meny",
+  "closeMenuLabel": "Lukk meny",
+  "navigation": [
+    {
+      "kind": "dropdown",
+      "id": "produkter",
+      "label": "Produkter og tjenester",
+      "href": "/produkter",
+      "toggleLabel": "Vis Produkter og tjenester",
+      "links": [
+        {
+          "label": "Produkter og tjenester",
+          "href": "/produkter"
+        },
+        {
+          "label": "Radonmåling",
+          "href": "/produkter/radonmaling"
+        },
+        {
+          "label": "Befaring",
+          "href": "/produkter/befaring"
+        },
+        {
+          "label": "Tiltak",
+          "href": "/produkter/tiltak"
+        },
+        {
+          "label": "Radonkurs",
+          "href": "/produkter/kurs"
+        }
+      ]
+    },
+    {
+      "kind": "dropdown",
+      "id": "losninger",
+      "label": "Løsninger",
+      "href": "/losninger",
+      "toggleLabel": "Vis Løsninger",
+      "links": [
+        {
+          "label": "Løsninger",
+          "href": "/losninger"
+        },
+        {
+          "label": "Radon i borettslag og sameie",
+          "href": "/losninger/radon-i-borettslag"
+        },
+        {
+          "label": "Radon i utleieleilighet",
+          "href": "/losninger/radon-i-utleieleilighet"
+        }
+      ]
+    },
+    {
+      "kind": "dropdown",
+      "id": "ressurser",
+      "label": "Ressurser",
+      "href": "/ressurser",
+      "toggleLabel": "Vis Ressurser",
+      "links": [
+        {
+          "label": "Ressurser",
+          "href": "/ressurser"
+        },
+        {
+          "label": "Radonvitenskap",
+          "href": "/ressurser/radonvitenskap"
+        },
+        {
+          "label": "Myndighetene",
+          "href": "/ressurser/myndighetene"
+        }
+      ]
+    },
+    {
+      "kind": "dropdown",
+      "id": "kontakt-oss",
+      "label": "Kontakt Oss",
+      "href": "/kontakt-oss",
+      "toggleLabel": "Vis Kontakt Oss",
+      "links": [
+        {
+          "label": "Kontakt Oss",
+          "href": "/kontakt-oss"
+        },
+        {
+          "label": "Om oss",
+          "href": "/kontakt-oss/om-oss"
+        }
+      ]
+    }
+  ],
+  "primaryCta": {
+    "label": "Handlekurv",
+    "href": "/handlekurv",
+    "variant": "primary",
+    "iconName": "shopping-cart"
+  },
+  "utilityLinks": [],
+  "languages": [],
+  "search": {
+    "label": "Søk på nettstedet",
+    "mode": "pagefind"
+  },
+  "headerOptions": {
+    "sticky": true,
+    "showLanguageSwitch": false,
+    "showSearch": true,
+    "showCta": true
+  },
+  "logoLight": "/images/branding/radongruppen.png",
+  "favicon": "/images/favicons/radongruppen.png"
+}
