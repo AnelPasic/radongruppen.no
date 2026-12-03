@@ -28,15 +28,21 @@
           "label": "Les mer",
           "href": "/kontakt-oss/om-oss"
         }
-      ]
+      ],
+      "headingAlign": "left"
     },
     {
       "_block": "content",
       "id": "informasjon",
-      "heading": "Mer informasjon",
+      "heading": "Kontaktinformasjon",
       "body": [
-        "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n### Radongruppen AS\n\n- Adresse\n  :   Tapperiveien 10, 1619 Fredrikstad\n- Telefon\n  :   - [91 36 62 00](tel:91366200)\n- E-post\n  :   <mailto:post@radongruppen.no>\n- Åpningstider\n  :   Man-Fre: 09-16"
-      ]
+        "**Adresse:** Tapperiveien 10, 1619 Fredrikstad\n\n**Telefon:** [91 36 62 00](tel:91366200)\n\n**E-post:** [post@radongruppen.no](mailto:post@radongruppen.no)\n\n**Åpningstider:** Man-Fre: 09-16"
+      ],
+      "headingAlign": "left"
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "radon-og-myndighetene"
     }
   ]
 }

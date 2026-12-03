@@ -34,7 +34,7 @@
       "id": "utforsk",
       "heading": "Våre tjenester",
       "visibility": "visible",
-      "headingAlign": "default",
+      "headingAlign": "left",
       "surface": "default",
       "pageList": {
         "source": "pages",

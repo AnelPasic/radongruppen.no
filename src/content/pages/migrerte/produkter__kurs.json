@@ -27,9 +27,33 @@
       "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "body": [
-        "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n- Våre kurs kombinerer teoretisk kunnskap om strålevern og helserisiko med praktisk innsikt i hvordan radon måles, tolkes og hvilke tiltak som kan settes inn for å redusere nivåene.\n- **Deltakerne får blant annet:**\n- En gjennomgang av gjeldende lover og forskrifter for radon i bygg.\n- Praktiske metoder for måling av radon, inkludert valg av målemetode og tolkning av resultater.\n- Veiledning i planlegging og gjennomføring av tiltak for å redusere radonnivåer.\n- Eksempler og case-studier som viser hvordan andre har håndtert radonutfordringer.\n- Kurset gir deltakerne konkrete verktøy og kunnskap som gjør dem i stand til å ta ansvar for radon i egne bygg eller i områder de forvalter, og bidrar til tryggere inneklima og helsefremmende bygg. Ta kontakt med oss for en uforpliktende prat om kurs tilpasset deres behov!"
+      "body": [],
+      "headingAlign": "left",
+      "layout": "three-columns",
+      "items": [
+        {
+          "title": "Om kurset",
+          "text": "- Våre kurs kombinerer teoretisk kunnskap om strålevern og helserisiko med praktisk innsikt i hvordan radon måles, tolkes og hvilke tiltak som kan settes inn for å redusere nivåene.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Kursinnhold",
+          "text": "- En gjennomgang av gjeldende lover og forskrifter for radon i bygg.\n- Praktiske metoder for måling av radon, inkludert valg av målemetode og tolkning av resultater.\n- Veiledning i planlegging og gjennomføring av tiltak for å redusere radonnivåer.\n- Eksempler og case-studier som viser hvordan andre har håndtert radonutfordringer.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Utbytte av kurset",
+          "text": "- Kurset gir deltakerne konkrete verktøy og kunnskap som gjør dem i stand til å ta ansvar for radon i egne bygg eller i områder de forvalter, og bidrar til tryggere inneklima og helsefremmende bygg. Ta kontakt med oss for en uforpliktende prat om kurs tilpasset deres behov!",
+          "surface": "default",
+          "image": []
+        }
       ]
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "radon-og-myndighetene"
     }
   ],
   "listing": {

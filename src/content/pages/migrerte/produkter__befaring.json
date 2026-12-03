@@ -28,9 +28,27 @@
       "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "body": [
-        "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\nSom beboer eller eier av boligen er det fint å forberede boligen litt. Rydd gjerne unna eventuelle hindringer slik at man kan komme til i kjeller og eventuell krypkjeller. En skisse eller tegning av bygget sammen med informasjon om grunnforhold etc. er nyttige opplysninger.\n\n- Besøksbefaring med rapport - kr 3 000"
+      "body": [],
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "items": [
+        {
+          "title": "Forberedelser",
+          "text": "Som beboer eller eier av boligen er det fint å forberede boligen litt. Rydd gjerne unna eventuelle hindringer slik at man kan komme til i kjeller og eventuell krypkjeller. En skisse eller tegning av bygget sammen med informasjon om grunnforhold etc. er nyttige opplysninger.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Pris",
+          "text": "- Besøksbefaring med rapport - kr 3 000",
+          "surface": "default",
+          "image": []
+        }
       ]
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "radon-og-myndighetene"
     }
   ],
   "listing": {

@@ -22,9 +22,33 @@
       "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "body": [
-        "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n### **Tiltak mot radon i borettslaget eller sameiet**\n\nDersom man har målt og fått påvist for høye radonnivåer skal borettslaget iverksette tiltak mot disse. Radongruppen er eksperter på å finne kostnadseffektive løsninger som også senker radonnivåene. Målet er at dere skal bli radontrygge - til en lavest mulig kostnad.\n\nDet er flere tiltak som nytter, avhengig av radonsituasjonen deres. I hovedsak er dette\n\n- **Tetting**\n- **Ventilasjon**\n- **Trykkredusering / Radonsug**\n\nVi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket.\n\nEtter at tiltaket er utført, måles radon på nytt med sporfilmer eller elektroniske målere for å dokumentere at vi har oppnådd ønsket resultat.\n\n**Har dere målt høye nivåer? Ta kontakt med oss for en uforpliktende evaluering av radonsituasjonen deres**"
+      "body": [],
+      "headingAlign": "left",
+      "layout": "three-columns",
+      "items": [
+        {
+          "title": "Tiltak mot radon i borettslaget eller sameiet",
+          "text": "Dersom man har målt og fått påvist for høye radonnivåer skal borettslaget iverksette tiltak mot disse. Radongruppen er eksperter på å finne kostnadseffektive løsninger som også senker radonnivåene. Målet er at dere skal bli radontrygge - til en lavest mulig kostnad.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Aktuelle tiltak",
+          "text": "Det er flere tiltak som nytter, avhengig av radonsituasjonen deres. I hovedsak er dette\n\n- **Tetting**\n- **Ventilasjon**\n- **Trykkredusering / Radonsug**",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Befaring og kontrollmåling",
+          "text": "Vi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket.\n\nEtter at tiltaket er utført, måles radon på nytt med sporfilmer eller elektroniske målere for å dokumentere at vi har oppnådd ønsket resultat.\n\n**Har dere målt høye nivåer? Ta kontakt med oss for en uforpliktende evaluering av radonsituasjonen deres**",
+          "surface": "default",
+          "image": []
+        }
       ]
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "radon-og-myndighetene"
     }
   ]
 }

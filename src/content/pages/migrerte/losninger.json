@@ -22,9 +22,45 @@
       "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "body": [
-        "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**\n\n#### Tetting\n\nVed å tette mot grunnen hindrer vi radon i å trenge inn.\n\nDet er vanskelig å tette store gulvflater effektivt. Dette fungerer best ved lave radonnivåer.\n\n#### Ventilasjon\n\nVed å ventilere bygget bedre, senkes radonkonsentrasjonen ved fortynning.\n\nDette fjerner ikke radon. Dette fungerer best ved lave radonnivåer.\n\n#### Trykkredusering/ventilering av grunnen\n\nVed å lage undertrykk under byggets såle vil radon ikke suges inn i bygget, men ventileres vekk. Radonsug gjør nettopp dette for store gulvflater og høye radonnivåer.\n\nDirektoratet for strålevern og atomsikkerhet anbefaler følgende fremgangsmåte for å redusere radonnivået:\n\n1. **1. Kontakt en radonrådgiver**\n2. **2. Finn kilden til radonproblemet**\n3. **3. Rett tiltak mot kilden**\n4. **4. Mål radon på nytt**\n5. **5. Vedlikehold**\n\nDirektoratet anbefaler varige tiltak, som i størst mulig grad retter seg mot kilden og slik hindrer radon i å trenge inn i bygningen, altså årsaksspesifikke tiltak.\n\n### Våre løsninger\n\n- Vår radonrådgiver går gjennom måleresultater, bygningsinformasjon m.v..\n- Vi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket.\n- Ved høye radonnivåer vil radonsug fungere best, det leder radon vekk fra bygget og hindrer radon i å trenge inn i bygningen.\n- Etter at tiltaket er utført, måles radon på nytt med sporfilmer eller elektroniske målere.\n- Vi gjør vedlikehold på radonsugene basert på måleresultater og vi skifter filter i viften."
+      "body": [],
+      "headingAlign": "left",
+      "layout": "two-columns",
+      "items": [
+        {
+          "title": "Tetting",
+          "text": "Ved å tette mot grunnen hindrer vi radon i å trenge inn.\n\nDet er vanskelig å tette store gulvflater effektivt. Dette fungerer best ved lave radonnivåer.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Ventilasjon",
+          "text": "Ved å ventilere bygget bedre, senkes radonkonsentrasjonen ved fortynning.\n\nDette fjerner ikke radon. Dette fungerer best ved lave radonnivåer.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Trykkredusering og ventilering av grunnen",
+          "text": "Ved å lage undertrykk under byggets såle vil radon ikke suges inn i bygget, men ventileres vekk. Radonsug gjør nettopp dette for store gulvflater og høye radonnivåer.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Anbefalt fremgangsmåte",
+          "text": "Direktoratet for strålevern og atomsikkerhet anbefaler følgende fremgangsmåte for å redusere radonnivået:\n\n1. **Kontakt en radonrådgiver**\n2. **Finn kilden til radonproblemet**\n3. **Rett tiltak mot kilden**\n4. **Mål radon på nytt**\n5. **Vedlikehold**\n\nDirektoratet anbefaler varige tiltak, som i størst mulig grad retter seg mot kilden og slik hindrer radon i å trenge inn i bygningen, altså årsaksspesifikke tiltak.",
+          "surface": "default",
+          "image": []
+        },
+        {
+          "title": "Våre løsninger",
+          "text": "- Vår radonrådgiver går gjennom måleresultater, bygningsinformasjon m.v..\n- Vi gjør en befaring for å finne kilden til radonproblemet og finne ut hvordan en kan få gjort det beste tiltaket.\n- Ved høye radonnivåer vil radonsug fungere best, det leder radon vekk fra bygget og hindrer radon i å trenge inn i bygningen.\n- Etter at tiltaket er utført, måles radon på nytt med sporfilmer eller elektroniske målere.\n- Vi gjør vedlikehold på radonsugene basert på måleresultater og vi skifter filter i viften.",
+          "surface": "default",
+          "image": []
+        }
       ]
+    },
+    {
+      "_block": "sharedContent",
+      "entry": "radon-og-myndighetene"
     }
   ]
 }

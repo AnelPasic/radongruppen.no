@@ -41,15 +41,12 @@
             "slug": "produkter/kurs"
           }
         ]
-      }
+      },
+      "headingAlign": "left"
     },
     {
-      "_block": "content",
-      "id": "informasjon",
-      "heading": "Mer informasjon",
-      "body": [
-        "DSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
-      ]
+      "_block": "sharedContent",
+      "entry": "radon-og-myndighetene"
     }
   ]
 }
