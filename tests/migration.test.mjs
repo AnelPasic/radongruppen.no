@@ -10,8 +10,9 @@ import { products } from '../src/shop/cart.mjs';
 
 const readJson = filename => JSON.parse(readFileSync(filename, 'utf8'));
 const pageDir = 'src/content/pages/migrerte';
-const pages = [readJson('src/content/pages/home.json'),
-  ...readdirSync(pageDir).map(file => readJson(join(pageDir, file)))].map(page => builderPageSchema.parse(page));
+const sourcePages = [readJson('src/content/pages/home.json'),
+  ...readdirSync(pageDir).map(file => readJson(join(pageDir, file)))];
+const pages = sourcePages.map(page => builderPageSchema.parse(page));
 const header = readJson('src/content/site-chrome/header.json');
 const footer = readJson('src/content/site-chrome/footer.json');
 const appearance = readJson('src/content/site-chrome/appearance.json');
@@ -50,5 +51,16 @@ test('CMS retains edited page content without changing the migration URLs and ev
     assert.ok(original.startsWith('/'));
     assert.equal(status, '301');
     assert.ok(existsSync('public' + target), target);
+  }
+});
+
+test('migrated paragraphs and listing visuals can be saved by Pages CMS list fields', () => {
+  for (const page of sourcePages) {
+    for (const section of page.sections ?? []) {
+      if (section._block === 'content' && section.body !== undefined) {
+        assert.ok(Array.isArray(section.body), page.slug + '#' + section.id + ' body');
+      }
+    }
+    if (page.listing?.visual) assert.ok(Array.isArray(page.listing.visual), page.slug + ' listing visual');
   }
 });

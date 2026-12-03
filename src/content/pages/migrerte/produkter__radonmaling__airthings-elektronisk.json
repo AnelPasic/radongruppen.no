@@ -28,7 +28,9 @@
       "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
-      "body": "Elektroniske målere kan erstatte sporfilmer ved at det måles på samme måte, dvs. minst 2 mnd. i vinterhalvåret. Noen av de elektroniske målerne kan også benyttes til TRINN 2-målinger.\n\nMer info: <https://www.airthings.com/>\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+      "body": [
+        "Elektroniske målere kan erstatte sporfilmer ved at det måles på samme måte, dvs. minst 2 mnd. i vinterhalvåret. Noen av de elektroniske målerne kan også benyttes til TRINN 2-målinger.\n\nMer info: <https://www.airthings.com/>\n\nDSA (Direktoratet for strålevern og atomsikkerhet), Arbeidstilsynet og DiBK (Direktoratet for byggkvalitet) har laget grenseverdier, forskrifter og anbefalinger.\n\n*\"Det er umulig å forutsi om akkurat din bolig har et radonproblem. Den eneste måten å finne det ut på er å måle.\"* **– DSA**"
+      ]
     }
   ]
 }
