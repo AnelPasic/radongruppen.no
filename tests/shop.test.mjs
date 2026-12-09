@@ -41,8 +41,8 @@ function payment(reference, status = 'AUTHORIZED', change = {}) {
 }
 
 test('multiple product lines and quantities yield one 99 kroner shipping charge', () => {
-  assert.equal(summary.subtotal, 250_000);
-  assert.equal(summary.total, 259_900);
+  assert.equal(summary.subtotal, 255_000);
+  assert.equal(summary.total, 264_900);
   assert.equal(summary.lines.length, 2);
   for (const invalid of [
     [], [{ id: 'sporfilm-spar', quantity: 1 }], [{ id: 'alphae', quantity: 0.5 }],
@@ -57,7 +57,7 @@ test('Vipps receives goods subtotal and one shipping option, then resolves the o
     if (url.endsWith('/accesstoken/get')) return Response.json({ access_token: 'fixture' });
     assert.equal(init.headers['Idempotency-Key'], reference + '-create');
     const value = JSON.parse(init.body);
-    assert.deepEqual(value.amount, money(250_000));
+    assert.deepEqual(value.amount, money(255_000));
     assert.deepEqual(value.shipping.allowedCountries, ['NO']);
     assert.equal(value.shipping.fixedOptions.length, 1);
     assert.deepEqual(value.shipping.fixedOptions[0].options[0].amount, money(9_900));
