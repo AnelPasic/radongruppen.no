@@ -6,10 +6,14 @@ import {builderPageSchema} from '../src/page-builder.ts';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const source=JSON.parse(read('src/content/pages/home.json'));
 
-test('Highlights remain optional and do not change existing starter content',()=>{
- const plain=builderPageSchema.parse(source);
+test('Hero highlights support both omitted and empty CMS lists',()=>{
+ const withoutHighlights=structuredClone(source);
+ delete withoutHighlights.hero.highlights;
+ const plain=builderPageSchema.parse(withoutHighlights);
  assert.equal(plain.hero.highlights,undefined);
- assert.ok(!Object.hasOwn(source.hero,'highlights'));
+ assert.ok(!Object.hasOwn(withoutHighlights.hero,'highlights'));
+ const empty=builderPageSchema.parse({...source,hero:{...source.hero,highlights:[]}});
+ assert.deepEqual(empty.hero.highlights,[]);
  const edited={...source,hero:{...source.hero,highlights:['Med i alle pakker','Fra 4 500 kr/mnd','Velg omfang']}};
  const parsed=builderPageSchema.parse(edited);
  assert.deepEqual(parsed.hero.highlights,edited.hero.highlights);

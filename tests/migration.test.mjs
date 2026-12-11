@@ -27,11 +27,16 @@ test('every legacy URL maps to one validated MWS page and all three products hav
 
 test('site chrome preserves existing menu items and exposes search and the cart separately', () => {
   const chrome = composeSiteChrome(header, footer, appearance);
-  assert.deepEqual(chrome.navigation.map(item => [item.label, item.href, item.links.map(link => link.href).filter(path => path !== item.href)]), [
+  const menu = chrome.navigation.map(item => {
+    const children = item.kind === 'dropdown' ? item.links.map(link => link.href).filter(path => path !== item.href) : [];
+    return [item.label, item.href, children];
+  });
+  assert.deepEqual(menu, [
     ['Produkter og tjenester', '/produkter', ['/produkter/radonmaling', '/produkter/befaring', '/produkter/tiltak', '/produkter/kurs']],
     ['Løsninger', '/losninger', ['/losninger/radon-i-borettslag', '/losninger/radon-i-utleieleilighet']],
     ['Ressurser', '/ressurser', ['/ressurser/radonvitenskap', '/ressurser/myndighetene']],
-    ['Kontakt Oss', '/kontakt-oss', ['/kontakt-oss/om-oss']],
+    ['Om oss', '/kontakt-oss/om-oss', []],
+    ['Kontakt Oss', '/kontakt-oss', []],
   ]);
   assert.equal(chrome.search.mode, 'pagefind');
   assert.equal(chrome.primaryCta.href, '/handlekurv');
