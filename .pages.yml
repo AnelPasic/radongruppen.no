@@ -341,7 +341,6 @@ components:
         - { name: "/", label: "/" }
         - { name: "/kontakt-oss", label: "/kontakt-oss" }
         - { name: "/kontakt-oss/om-oss", label: "/kontakt-oss/om-oss" }
-        - { name: "/kontakt-oss/om-oss/fjaere", label: "/kontakt-oss/om-oss/fjaere" }
         - { name: "/kontakt-oss/om-oss/hakon-moe", label: "/kontakt-oss/om-oss/hakon-moe" }
         - { name: "/kontakt-oss/om-oss/karsten-fredriksen", label: "/kontakt-oss/om-oss/karsten-fredriksen" }
         - { name: "/kontakt-oss/om-oss/terje-aas", label: "/kontakt-oss/om-oss/terje-aas" }
@@ -809,7 +808,6 @@ components:
         - { name: "home", label: "/" }
         - { name: "kontakt-oss", label: "/kontakt-oss" }
         - { name: "kontakt-oss/om-oss", label: "/kontakt-oss/om-oss" }
-        - { name: "kontakt-oss/om-oss/fjaere", label: "/kontakt-oss/om-oss/fjaere" }
         - { name: "kontakt-oss/om-oss/hakon-moe", label: "/kontakt-oss/om-oss/hakon-moe" }
         - { name: "kontakt-oss/om-oss/karsten-fredriksen", label: "/kontakt-oss/om-oss/karsten-fredriksen" }
         - { name: "kontakt-oss/om-oss/terje-aas", label: "/kontakt-oss/om-oss/terje-aas" }

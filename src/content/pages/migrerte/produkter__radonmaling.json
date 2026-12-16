@@ -22,6 +22,15 @@
   "sections": [
     {
       "_block": "content",
+      "id": "maleprosedyrer",
+      "heading": "Måleprosedyrer",
+      "headingAlign": "left",
+      "body": [
+        "Sesongen for å måle radon er fra midten av oktober til midten av april. Du bør måle i minst to måneder i denne perioden."
+      ]
+    },
+    {
+      "_block": "content",
       "id": "informasjon",
       "heading": "Mer informasjon",
       "body": [],

@@ -16,11 +16,22 @@ const pages = sourcePages.map(page => builderPageSchema.parse(page));
 const header = readJson('src/content/site-chrome/header.json');
 const footer = readJson('src/content/site-chrome/footer.json');
 const appearance = readJson('src/content/site-chrome/appearance.json');
+const paths = pages.map(page => publicPath(page.slug));
+const redirects = readFileSync('public/_redirects', 'utf8').trim().split(/\r?\n/).map(line => line.split(' '));
 
-test('every legacy URL maps to one validated MWS page and all three products have existing URLs', () => {
-  const paths = pages.map(page => publicPath(page.slug));
+test('every legacy URL resolves to a validated page directly or through a permanent redirect', () => {
   assert.equal(new Set(paths).size, paths.length);
-  for (const url of readJson('src/content/legacy-urls.json')) assert.ok(paths.includes(url), url);
+  for (const url of readJson('src/content/legacy-urls.json')) {
+    const redirect = redirects.find(([original]) => original === url);
+    if (redirect) {
+      const [, target, status] = redirect;
+      assert.equal(status, '301', url);
+      assert.ok(paths.includes(target), target);
+      assert.ok(!paths.includes(url), url);
+    } else {
+      assert.ok(paths.includes(url), url);
+    }
+  }
   for (const product of products) assert.ok(paths.includes('/' + product.slug));
   assertInternalTargets(pages, [...pages, header, footer]);
 });
@@ -49,13 +60,12 @@ test('CMS retains edited page content without changing the migration URLs and ev
   assert.equal(collection.path, pageDir);
   assert.equal(collection.fields.find(field => field.name === 'slug').readonly, true);
   assert.equal(collection.operations.delete, false);
-  const redirects = readFileSync('public/_redirects', 'utf8').trim().split(/\r?\n/);
-  assert.equal(redirects.length, 51);
-  for (const redirect of redirects) {
-    const [original, target, status] = redirect.split(' ');
+  assert.equal(redirects.filter(([, target]) => !paths.includes(target)).length, 51);
+  assert.equal(new Set(redirects.map(([original]) => original)).size, redirects.length);
+  for (const [original, target, status] of redirects) {
     assert.ok(original.startsWith('/'));
     assert.equal(status, '301');
-    assert.ok(existsSync('public' + target), target);
+    assert.ok(paths.includes(target) || existsSync('public' + target), target);
   }
 });
 
