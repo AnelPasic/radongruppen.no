@@ -27,6 +27,7 @@ function page(title, content, status = 200, headers = {}, signedIn = false) {
     ${signedIn ? '<form method="post" action="/ordre/utlogging"><button class="btn" type="submit">Logg ut</button></form>' : ''}
     </header><main><h1>${escape(title)}</h1>${content}</main></body></html>`, {
     status, headers: { ...privateHeaders, ...headers, 'Content-Type': 'text/html; charset=utf-8',
+      'Referrer-Policy': 'same-origin',
       'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" },
   });
 }

@@ -250,6 +250,7 @@ test('order sign-in protects reads and mutations, throttles attempts and revokes
   });
   const signedOut = await request('/ordre');
   assert.equal(signedOut.status, 200);
+  assert.equal(signedOut.headers.get('referrer-policy'), 'same-origin');
   assert.match(await signedOut.text(), /autocomplete="current-password"/);
 
   const schema = ['0001_orders.sql', '0002_shipping_intent.sql', '0003_order_operations.sql']
