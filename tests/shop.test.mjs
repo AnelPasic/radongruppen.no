@@ -9,7 +9,7 @@ import worker from '../worker/index.mjs';
 import { startOrder, orderAction, orderStatus, syncOrder, withOrderLease, limitCreation } from '../worker/orders.mjs';
 import { checkoutEnabled, createVipps, validWebhook } from '../worker/vipps.mjs';
 import { reconcile } from '../worker/payment-state.mjs';
-import { sendConfirmation } from '../worker/email.mjs';
+import { sendConfirmation, sendOrderNotice } from '../worker/email.mjs';
 
 const items = [{ id: 'airthings', quantity: 1 }, { id: 'sporfilm-spar', quantity: 2 }];
 const summary = quote(items);
@@ -18,8 +18,16 @@ const config = {
   VIPPS_MSN: '123456', VIPPS_CLIENT_ID: 'fixture', VIPPS_CLIENT_SECRET: 'fixture',
   VIPPS_SUBSCRIPTION_KEY: 'fixture', VIPPS_WEBHOOK_SECRET: 'fixture-hmac', ORDER_RATE_SECRET: 'fixture-rate',
   RESEND_ORDER_API_KEY: 'fixture', ORDER_EMAIL_FROM: 'Radongruppen <fixture@example.test>',
-  ORDERS_ACCESS_ISSUER: 'https://example.cloudflareaccess.com', ORDERS_ACCESS_AUD: 'fixture',
   ORDER_PROFILE_RETENTION_DAYS: '30',
+};
+
+const operatorPassword = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFG';
+const operatorSalt = '1'.repeat(32);
+const operatorConfig = {
+  ORDER_ADMIN_PASSWORD_HASH: 'hmac-sha256$' + operatorSalt + '$' +
+    createHmac('sha256', operatorPassword).update('radongruppen-order-password:' + operatorSalt).digest('hex'),
+  ORDER_ADMIN_SESSION_SECRET: '2'.repeat(64),
+  ORDER_NOTIFICATION_TO: 'orders@example.test',
 };
 
 const money = value => ({ value, currency: 'NOK' });
@@ -113,6 +121,12 @@ test('public routes deny disabled payments, untrusted origins and anonymous orde
   assert.equal((await worker.fetch(new Request(config.SHOP_ORIGIN + '/ordre'), env, {})).status, 403);
   assert.equal((await worker.fetch(new Request(config.SHOP_ORIGIN + '/api/leads', { method: 'POST' }), env, {})).status, 503);
   assert.equal(checkoutEnabled({ ...env, SHOP_ENABLED: 'true', VIPPS_ENV: 'production' }, config.SHOP_ORIGIN), false);
+  const production = { ...env, ...operatorConfig, VIPPS_ENV: 'production', SHOP_ENABLED: 'true' };
+  assert.equal(checkoutEnabled(production, config.SHOP_ORIGIN), false);
+  const approved = { ...production, SHOP_APPROVED_TERMS: termsVersion };
+  assert.equal(checkoutEnabled(approved, config.SHOP_ORIGIN), true);
+  assert.equal(checkoutEnabled({ ...approved, ORDER_ADMIN_SESSION_SECRET: '' }, config.SHOP_ORIGIN), false);
+  assert.equal(checkoutEnabled({ ...approved, ORDER_NOTIFICATION_TO: '' }, config.SHOP_ORIGIN), false);
 });
 
 test('D1 preserves one order on retry and serializes capture and fulfillment', async t => {
@@ -128,7 +142,7 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
     if (persist.startsWith(sandbox + sep)) rmSync(persist, { recursive: true, force: true });
   });
   const db = await mf.getD1Database('ORDERS');
-  const schema = ['0001_orders.sql', '0002_shipping_intent.sql']
+  const schema = ['0001_orders.sql', '0002_shipping_intent.sql', '0003_order_operations.sql']
     .map(file => readFileSync(new URL('../migrations/' + file, import.meta.url), 'utf8')).join('\n');
   await db.batch(schema.split(';').map(statement => statement.trim()).filter(Boolean).map(statement => db.prepare(statement)));
   const env = { ...config, ORDERS: db };
@@ -196,8 +210,86 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
     return Response.json({ id: 'fixture' });
   }));
   assert.ok((await db.prepare('SELECT email_sent_at FROM shop_orders').first()).email_sent_at);
+  let notices = 0;
+  const noticeEnv = { ...env, ...operatorConfig };
+  const noticeRequest = async (_url, init) => {
+    notices++;
+    const body = JSON.parse(init.body);
+    assert.deepEqual(body.to, ['orders@example.test']);
+    assert.equal(init.headers['Idempotency-Key'], 'radongruppen-merchant-order/' + order.reference);
+    assert.match(body.text, new RegExp('/ordre/' + order.reference));
+    assert.doesNotMatch(body.text, /fixture@example.test|Fiktiv gate/);
+    return notices === 1 ? Response.json({}, { status: 503 }) : Response.json({ id: 'fixture-notice' });
+  };
+  const sendNotice = () => withOrderLease(db, order.reference, row => sendOrderNotice(noticeEnv, row, noticeRequest));
+  await assert.rejects(sendNotice(), /Order email provider error/);
+  assert.equal((await db.prepare('SELECT notice_sent_at FROM shop_orders').first()).notice_sent_at, null);
+  await sendNotice();
+  await sendNotice();
+  assert.equal(notices, 2);
+  assert.ok((await db.prepare('SELECT notice_sent_at FROM shop_orders').first()).notice_sent_at);
   assert.deepEqual(await orderStatus(env, initial.token), { status: 'CAPTURED', reference: current.reference });
   await assert.rejects(orderStatus(env, crypto.randomUUID()), { status: 404 });
   for (let count = 0; count < 12; count++) await limitCreation(db, 'fixture', '192.0.2.1', 1);
   await assert.rejects(limitCreation(db, 'fixture', '192.0.2.1', 1), { status: 429 });
+});
+
+test('order sign-in protects reads and mutations, throttles attempts and revokes logout on the server', async t => {
+  const mf = new Miniflare(convertV4MiniflareOptions({
+    modules: true, script: 'export default {fetch(){return new Response()}}', d1Databases: ['ORDERS'], d1Persist: false,
+  }));
+  t.after(() => mf.dispose());
+  const db = await mf.getD1Database('ORDERS');
+  const env = { ...config, ...operatorConfig, ORDERS: db };
+  const request = (path, init = {}, workerEnv = env) =>
+    worker.fetch(new Request(config.SHOP_ORIGIN + path, init), workerEnv, {});
+  const headers = { Origin: config.SHOP_ORIGIN, 'CF-Connecting-IP': '192.0.2.8' };
+  const login = (password, origin = config.SHOP_ORIGIN) => request('/ordre/innlogging', {
+    method: 'POST', headers: { ...headers, Origin: origin },
+    body: new URLSearchParams({ username: 'ordreansvarlig', password }),
+  });
+  const signedOut = await request('/ordre');
+  assert.equal(signedOut.status, 200);
+  assert.match(await signedOut.text(), /autocomplete="current-password"/);
+
+  const schema = ['0001_orders.sql', '0002_shipping_intent.sql', '0003_order_operations.sql']
+    .map(file => readFileSync(new URL('../migrations/' + file, import.meta.url), 'utf8')).join('\n');
+  await db.batch(schema.split(';').map(statement => statement.trim()).filter(Boolean).map(statement => db.prepare(statement)));
+  let reference;
+  await startOrder(env, { items, total: summary.total, termsVersion, attempt: crypto.randomUUID() }, {
+    async create(order) { reference = order.reference; return 'https://pay-mt.vipps.no/fixture'; },
+  });
+  const path = '/ordre/' + reference;
+  assert.equal((await request(path)).status, 403);
+  assert.equal((await request(path, {
+    method: 'POST', headers, body: new URLSearchParams({ operation: 'refund', confirm: 'yes' }),
+  })).status, 403);
+  assert.equal((await request(path, { headers: { 'Cf-Access-Jwt-Assertion': 'fixture' } })).status, 403);
+
+  assert.equal((await login(operatorPassword, 'https://example.org')).status, 403);
+  const successful = await login(operatorPassword);
+  assert.equal(successful.status, 303);
+  const setCookie = successful.headers.get('set-cookie');
+  assert.match(setCookie, /^__Host-rg-order-session=.+; Path=\/; Max-Age=7200; Secure; HttpOnly; SameSite=Strict$/);
+  const cookie = setCookie.split(';')[0];
+  assert.equal((await request(path, { headers: { Cookie: cookie } })).status, 200);
+  assert.equal((await request(path, { headers: { Cookie: cookie + 'x' } })).status, 403);
+  assert.equal((await request(path, { headers: { Cookie: cookie } }, {
+    ...env, ORDER_ADMIN_SESSION_SECRET: '3'.repeat(64),
+  })).status, 403);
+  assert.equal((await request(path, { headers: { Cookie: cookie } }, {
+    ...env, ORDER_ADMIN_PASSWORD_HASH: operatorConfig.ORDER_ADMIN_PASSWORD_HASH.replace(/.$/, char => char === '0' ? '1' : '0'),
+  })).status, 403);
+  assert.equal((await request(path, {
+    method: 'POST', headers: { Origin: 'https://example.org', Cookie: cookie },
+    body: new URLSearchParams({ operation: 'refund', confirm: 'yes' }),
+  })).status, 403);
+  const logout = await request('/ordre/utlogging', { method: 'POST', headers: { ...headers, Cookie: cookie } });
+  assert.equal(logout.status, 303);
+  assert.match(logout.headers.get('set-cookie'), /Max-Age=0/);
+  assert.equal((await request(path, { headers: { Cookie: cookie } })).status, 403);
+  for (let count = 0; count < 4; count++) assert.equal((await login('wrong')).status, 401);
+  const limited = await login(operatorPassword);
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('retry-after')) > 0);
 });

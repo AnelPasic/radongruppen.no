@@ -1,4 +1,5 @@
 import { shipping, termsVersion } from '../src/shop/cart.mjs';
+import { orderAdminConfigured } from './order-auth.mjs';
 
 export function merchantId(env) {
   if (!['test', 'production'].includes(env.VIPPS_ENV) || !/^\d{4,10}$/.test(env.VIPPS_MSN ?? '') ||
@@ -9,7 +10,7 @@ export function merchantId(env) {
 export function checkoutEnabled(env, origin) {
   return Boolean(env.ORDERS && env.SHOP_ENABLED === 'true' && env.SHOP_ORIGIN === origin &&
     origin.startsWith('https://') && merchantId(env) && env.VIPPS_WEBHOOK_SECRET && env.ORDER_RATE_SECRET && env.RESEND_ORDER_API_KEY &&
-    env.ORDER_EMAIL_FROM && env.ORDERS_ACCESS_ISSUER && env.ORDERS_ACCESS_AUD &&
+    env.ORDER_EMAIL_FROM && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(env.ORDER_NOTIFICATION_TO ?? '') && orderAdminConfigured(env) &&
     Number.isInteger(Number(env.ORDER_PROFILE_RETENTION_DAYS)) && Number(env.ORDER_PROFILE_RETENTION_DAYS) > 0 &&
     (env.VIPPS_ENV === 'test' || env.SHOP_APPROVED_TERMS === termsVersion));
 }

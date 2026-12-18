@@ -1,17 +1,25 @@
 # Drift av Radongruppens butikk
 
-## Forhåndsvisning
+## Åpen produksjonspilot
 
-Cloudflare Worker `radongruppen-no` serverer det statiske MWS-bygget og betalings-API-et. EU-databasen `radongruppen-orders` inneholder ordreskjemaet. Standardverdiene for betaling og innsending er begge av. Domenet radongruppen.no kan kobles til samme Worker etter godkjenning. Ved rollback kan integrasjonen deaktiveres eller domenet peke tilbake til dagens installasjon. Behold ordredatabasen.
+Piloten bruker [det midlertidige domenet](https://gjennomgang-radongruppen-no.anel.workers.dev), Workeren `radongruppen-no`, ordredatabasen `radongruppen-orders` og Radongruppens eget Vipps-salgssted i produksjon. Kunder kan bestille uten konto når piloten er åpen. Alle bestillinger behandles som vanlige ordrer. Testkjøperen godkjenner selv prøveordren i Vipps. Hoveddomenet og DNS inngår ikke i piloten.
 
-## Vipps og ordrebehandling
+## Innlogging for ordreansvarlig
 
-1. Bekreft Radongruppens eget Vipps-salgssted med Express, riktig produktvariant og pris, og godkjenn oppdaterte salgsbetingelser, angrerettskjema og personverntekst. Dagens offentlige angrerettskjema har en eldre adresse.
-2. Konfigurer `SHOP_ORIGIN`, `VIPPS_ENV`, `VIPPS_MSN`, `ORDER_EMAIL_FROM` og godkjent `ORDER_PROFILE_RETENTION_DAYS`. Registrer Vipps-webhook på `/api/shop/vipps` og legg `VIPPS_CLIENT_ID`, `VIPPS_CLIENT_SECRET`, `VIPPS_SUBSCRIPTION_KEY`, `VIPPS_WEBHOOK_SECRET`, `ORDER_RATE_SECRET` og `RESEND_ORDER_API_KEY` i Workerens hemmeligheter.
-3. Beskytt `/ordre` og `/ordre/*` med Cloudflare Access for Radongruppens ordreansvarlige. Sett `ORDERS_ACCESS_ISSUER` og `ORDERS_ACCESS_AUD` til samme tilgang. Workeren validerer JWT før den laster ordreinformasjon. Bruk eget Vipps-testmiljø til hele flyten. Se [Vipps Express](https://developer.vippsmobilepay.com/docs/APIs/epayment-api/api-guide/features/express/) og [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/).
-4. Før produksjonsaktivering verifiseres autorisering med to ulike produkter og frakt, avbrudd, utløp, duplikater, trekk ved utsending, refusjon, ordrebekreftelse i postkasse og anonym tilgangsnekt. `SHOP_APPROVED_TERMS` må samsvare med katalogens godkjente vilkårsversjon. Legg hemmeligheter inn i Cloudflare, med et separat godkjent oppsett for test og produksjon.
+Ordreansvarlig bruker `/ordre` og brukernavnet `ordreansvarlig`. Workeren validerer sesjonen på serveren før den leser eller endrer en ordre. Sesjonen varer i to timer og avsluttes i databasen ved utlogging. Innloggingsforsøk begrenses til fem per IP-adresse og 30 totalt per ti minutter.
 
-Ordrevisningen skiller mellom reservert, betalt, sendt og refundert. Ved avvik kreves kontroll mot Vipps. En kvittering fra e-postleverandøren bekrefter mottak hos leverandøren. Bruk postkassen ved testing av faktisk levering.
+Kjør `node scripts/setup-order-admin.mjs` i en privat, interaktiv terminal med Wrangler-tilgang til Radongruppen. Lagre det genererte passordet i passordbehandleren. Skriptet lagrer bare passordverifikatoren `ORDER_ADMIN_PASSWORD_HASH` og sesjonsnøkkelen `ORDER_ADMIN_SESSION_SECRET` som Worker Secrets og klargjør en ny Worker-versjon. Publiser gjennomgangsversjonen med kjøp av og verifiser innlogging, avvist anonym tilgang og utlogging. Nytt passord og ny sesjonsnøkkel gjør tidligere økter ugyldige.
+
+## Vilkår før åpning
+
+1. Bekreft rett salgssted og Vipps Express, produktvariant, varepris og frakt. Godkjenn gjeldende salgsbetingelser, oppdatert angrerettskjema og personverntekst. Angrerettskjemaet som ligger ute, har en eldre adresse. Sett `SHOP_APPROVED_TERMS` til godkjent katalogversjon først etter gjennomgangen.
+2. Bruk `SHOP_ORIGIN` for pilotdomenet, `VIPPS_ENV=production` og `VIPPS_MSN=1208635`. Ordrebekreftelsen går via Resend fra `post@radongruppen.no`. Ordrevarselet går til `ordre@radongruppen.no` med ordrenummer og lenke til den beskyttede ordrevisningen. Leveringsprofilen beholdes i 365 dager etter utsending, kansellering eller refusjon.
+3. Bekreft Vipps-webhooken på `/api/shop/vipps` og krypterte Worker-bindinger for `VIPPS_CLIENT_ID`, `VIPPS_CLIENT_SECRET`, `VIPPS_SUBSCRIPTION_KEY`, `VIPPS_WEBHOOK_SECRET`, `ORDER_RATE_SECRET`, `RESEND_ORDER_API_KEY` og de to innloggingsverdiene. Kjør D1-migreringene og verifiser at den aktive Worker-versjonen med Cron Trigger har de samme ordrebindingene og produksjonsnøklene som gjennomgangen.
+4. Kontroller autorisering med flere varer og én frakt, avbrudd, utløp, duplikater, trekk ved utsending, refusjon og anonym tilgangsnekt. Kontroller at både ordrebekreftelsen og ordrevarselet faktisk kommer fram. Behold `SHOP_ENABLED=false` ved feil eller uavklarte krav. Kjør testene i et isolert miljø før nye kjøp åpnes på pilotdomenet.
+
+Ordreoversikten viser bekreftet trekk i Vipps og utsending hver for seg. Bekreft utsending når varen er klar. Workeren kontrollerer at trekk er bekreftet før utsendingen blir registrert. Ved avvik kontrolleres ordren mot Vipps. [Vipps Express](https://developer.vippsmobilepay.com/docs/APIs/epayment-api/api-guide/features/express/)
+
+Ved rollback settes `SHOP_ENABLED=false` på pilotversjonen. Behold ordredatabasen, ordreinnloggingen, webhooken og bakgrunnsjobben slik at eksisterende bestillinger kan følges opp.
 
 ## Kontaktskjema
 

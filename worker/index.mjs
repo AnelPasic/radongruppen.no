@@ -1,7 +1,7 @@
 import leadConfig from '../lead-intake/frontend-config.mjs';
 import { handleLeadRequest } from '../lead-intake/src/frontend.mjs';
 import { adminRequest } from './admin.mjs';
-import { sendConfirmation } from './email.mjs';
+import { sendConfirmation, sendOrderNotice } from './email.mjs';
 import { HttpError, json, privateHeaders, readBody, readJson, referencePattern, requireOrigin } from './http.mjs';
 import { limitCreation, orderStatus, startOrder, syncOrder, times, withOrderLease } from './orders.mjs';
 import { checkoutEnabled, createVipps, merchantId, validWebhook } from './vipps.mjs';
@@ -43,25 +43,33 @@ async function scheduled(env) {
   if (!env.ORDERS) return;
   const merchant = merchantId(env);
   const now = Date.now();
-  await env.ORDERS.prepare('DELETE FROM shop_limits WHERE expires_at < ?').bind(now).run();
+  await env.ORDERS.batch([
+    env.ORDERS.prepare('DELETE FROM shop_limits WHERE expires_at < ?').bind(now),
+    env.ORDERS.prepare('DELETE FROM shop_admin_sessions WHERE expires_at <= ?').bind(now),
+  ]);
   if (!merchant) return;
-  const [due, confirmations] = await env.ORDERS.batch([
+  const retryAfter = now - 23 * times.HOUR;
+  const [due, emails] = await env.ORDERS.batch([
     env.ORDERS.prepare(`SELECT reference FROM shop_orders WHERE merchant = ? AND next_sync_at <= ?
       AND (status IN ('PENDING','AUTHORIZED','CAPTURED') OR review = 1) ORDER BY next_sync_at LIMIT 12`)
       .bind(merchant, now),
     env.ORDERS.prepare(`SELECT reference FROM shop_orders WHERE merchant = ? AND status IN ('AUTHORIZED','CAPTURED')
-      AND profile IS NOT NULL AND terms_document IS NOT NULL AND review = 0 AND email_sent_at IS NULL
-      AND (email_started_at IS NULL OR email_started_at > ?) ORDER BY updated_at LIMIT 12`)
-      .bind(merchant, now - 23 * times.HOUR),
+      AND ((profile IS NOT NULL AND terms_document IS NOT NULL AND review = 0 AND email_sent_at IS NULL
+      AND (email_started_at IS NULL OR email_started_at > ?))
+      OR (notice_sent_at IS NULL AND (notice_started_at IS NULL OR notice_started_at > ?)))
+      ORDER BY updated_at LIMIT 12`).bind(merchant, retryAfter, retryAfter),
   ]);
   const pending = new Set(due.results.map(row => row.reference));
-  const references = new Set([...pending, ...confirmations.results.map(row => row.reference)]);
+  const references = new Set([...pending, ...emails.results.map(row => row.reference)]);
   const vipps = createVipps(env);
   for (const reference of references) {
     try {
       await withOrderLease(env.ORDERS, reference, async order => {
         const current = pending.has(reference) ? await syncOrder(env.ORDERS, order, vipps) : order;
-        if (current) await sendConfirmation(env, current);
+        if (current) {
+          const results = await Promise.allSettled([sendConfirmation(env, current), sendOrderNotice(env, current)]);
+          if (results.some(result => result.status === 'rejected')) console.error('radongruppen-order-email-error');
+        }
       });
     } catch { console.error('radongruppen-order-background-error'); }
   }
@@ -69,8 +77,8 @@ async function scheduled(env) {
   if (Number.isInteger(retention) && retention > 0) {
     await env.ORDERS.prepare(`UPDATE shop_orders SET profile = NULL WHERE profile IS NOT NULL AND merchant = ?
       AND COALESCE(lease_until, 0) < ? AND
-      ((shipped_at IS NOT NULL AND shipped_at <= ?) OR (status IN ('CANCELLED','REFUNDED') AND terminal_at <= ?))`)
-      .bind(merchant, now, now - retention * times.DAY, now - retention * times.DAY).run();
+      (CASE WHEN status IN ('CANCELLED','REFUNDED') THEN terminal_at ELSE shipped_at END) <= ?`)
+      .bind(merchant, now, now - retention * times.DAY).run();
   }
 }
 

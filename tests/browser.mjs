@@ -55,7 +55,7 @@ try {
     await page.goto(origin + '/kontakt-oss');
     assert.equal(await page.getByRole('textbox', { name: 'E-post *' }).count(), 1);
     assert.equal(await page.getByRole('checkbox').count(), 7);
-    const admin = await context.request.get(origin + '/ordre');
+    const admin = await context.request.get(origin + '/ordre/rg-00000000000000000000000000000000');
     assert.equal(admin.status(), 403);
     assert.deepEqual(errors, []);
     console.log(viewport.width + ' px: home, navigation, two products, quantities, one shipping charge, search and contact form');

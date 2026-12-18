@@ -45,6 +45,10 @@
     "SHOP_ENABLED": "false",
     "CONTACT_ENABLED": "false",
     "VIPPS_ENV": "production",
-    "VIPPS_MSN": "1208635"
+    "VIPPS_MSN": "1208635",
+    "SHOP_ORIGIN": "https://gjennomgang-radongruppen-no.anel.workers.dev",
+    "ORDER_EMAIL_FROM": "Radongruppen <post@radongruppen.no>",
+    "ORDER_NOTIFICATION_TO": "ordre@radongruppen.no",
+    "ORDER_PROFILE_RETENTION_DAYS": "365"
   }
 }
