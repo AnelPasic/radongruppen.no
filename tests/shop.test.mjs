@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
-import { createHmac, createHash } from 'node:crypto';
+import { createHmac, createHash, pbkdf2Sync } from 'node:crypto';
 import test from 'node:test';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { quote, termsVersion } from '../src/shop/cart.mjs';
@@ -21,12 +21,15 @@ const config = {
   ORDER_PROFILE_RETENTION_DAYS: '30',
 };
 
-const operatorPassword = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFG';
+const operatorPassword = 'uK7G45jw';
 const operatorSalt = '1'.repeat(32);
+const sessionSecret = '2'.repeat(64);
+const operatorKey = pbkdf2Sync('radongruppen-order-password-v2:' + sessionSecret + ':' + operatorPassword,
+  Buffer.from(operatorSalt, 'hex'), 16_384, 32, 'sha256');
 const operatorConfig = {
-  ORDER_ADMIN_PASSWORD_HASH: 'hmac-sha256$' + operatorSalt + '$' +
-    createHmac('sha256', operatorPassword).update('radongruppen-order-password:' + operatorSalt).digest('hex'),
-  ORDER_ADMIN_SESSION_SECRET: '2'.repeat(64),
+  ORDER_ADMIN_PASSWORD_HASH: 'pbkdf2-v2$' + operatorSalt + '$' +
+    createHmac('sha256', operatorKey).update('radongruppen-order-password-check-v2').digest('hex'),
+  ORDER_ADMIN_SESSION_SECRET: sessionSecret,
   ORDER_NOTIFICATION_TO: 'orders@example.test',
 };
 
@@ -293,4 +296,19 @@ test('order sign-in protects reads and mutations, throttles attempts and revokes
   const limited = await login(operatorPassword);
   assert.equal(limited.status, 429);
   assert.ok(Number(limited.headers.get('retry-after')) > 0);
+
+  const loginFromAnotherIp = (password, workerEnv) => request('/ordre/innlogging', {
+    method: 'POST', headers: { ...headers, 'CF-Connecting-IP': '192.0.2.9' },
+    body: new URLSearchParams({ username: 'ordreansvarlig', password }),
+  }, workerEnv);
+  assert.equal((await loginFromAnotherIp(operatorPassword + 'A', env)).status, 401);
+  assert.equal((await loginFromAnotherIp(operatorPassword, {
+    ...env, ORDER_ADMIN_SESSION_SECRET: '3'.repeat(64),
+  })).status, 401);
+
+  const legacyPassword = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFG';
+  const legacyHash = createHmac('sha256', legacyPassword).update('radongruppen-order-password:' + operatorSalt).digest('hex');
+  assert.equal((await loginFromAnotherIp(legacyPassword, {
+    ...env, ORDER_ADMIN_PASSWORD_HASH: 'hmac-sha256$' + operatorSalt + '$' + legacyHash,
+  })).status, 303);
 });

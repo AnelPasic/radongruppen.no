@@ -8,7 +8,7 @@ Piloten bruker [det midlertidige domenet](https://gjennomgang-radongruppen-no.an
 
 Ordreansvarlig bruker `/ordre` og brukernavnet `ordreansvarlig`. Workeren validerer sesjonen på serveren før den leser eller endrer en ordre. Sesjonen varer i to timer og avsluttes i databasen ved utlogging. Innloggingsforsøk begrenses til fem per IP-adresse og 30 totalt per ti minutter.
 
-Kjør `node scripts/setup-order-admin.mjs` i en privat, interaktiv terminal med Wrangler-tilgang til Radongruppen. Lagre det genererte passordet i passordbehandleren. Skriptet lagrer bare passordverifikatoren `ORDER_ADMIN_PASSWORD_HASH` og sesjonsnøkkelen `ORDER_ADMIN_SESSION_SECRET` som Worker Secrets og klargjør en ny Worker-versjon. Publiser gjennomgangsversjonen med kjøp av og verifiser innlogging, avvist anonym tilgang og utlogging. Nytt passord og ny sesjonsnøkkel gjør tidligere økter ugyldige.
+Kjør `node scripts/setup-order-admin.mjs` i en privat, interaktiv terminal med Wrangler-tilgang til Radongruppen. Lagre det tilfeldig genererte passordet på åtte tegn i passordbehandleren. Skriptet lagrer bare passordverifikatoren `ORDER_ADMIN_PASSWORD_HASH` og sesjonsnøkkelen `ORDER_ADMIN_SESSION_SECRET` som Worker Secrets og klargjør en ny Worker-versjon. Publiser gjennomgangsversjonen med kjøp av og verifiser innlogging, avvist anonym tilgang og utlogging. Nytt passord og ny sesjonsnøkkel gjør tidligere økter ugyldige.
 
 ## Vilkår før åpning
 
