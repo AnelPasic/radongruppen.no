@@ -44,6 +44,7 @@
   "vars": {
     "SHOP_ENABLED": "false",
     "CONTACT_ENABLED": "false",
-    "VIPPS_ENV": "test"
+    "VIPPS_ENV": "production",
+    "VIPPS_MSN": "1208635"
   }
 }
