@@ -65,7 +65,12 @@ test('multiple product lines and quantities yield one 99 kroner shipping charge'
 test('Vipps receives goods subtotal and one shipping option, then resolves the official payment landing page', async () => {
   const reference = 'rg-7db190083daa42baa6a57acdf2a07fa5';
   const provider = createVipps(config, async (url, init) => {
-    if (url.endsWith('/accesstoken/get')) return Response.json({ access_token: 'fixture' });
+    if (url.endsWith('/accesstoken/get')) {
+      assert.equal(init.method, 'POST');
+      assert.equal(init.headers['Content-Type'], 'application/json');
+      assert.equal(init.body, '');
+      return Response.json({ access_token: 'fixture' });
+    }
     assert.equal(init.headers['Idempotency-Key'], reference + '-create');
     const value = JSON.parse(init.body);
     assert.deepEqual(value.amount, money(255_000));
@@ -78,6 +83,17 @@ test('Vipps receives goods subtotal and one shipping option, then resolves the o
   assert.equal(await provider.create({ reference, subtotal: summary.subtotal,
     view_token: crypto.randomUUID(), shipping_id: summary.shipping.id, shipping_price: summary.shipping.price }),
   'https://pay-mt.vipps.no/fixture');
+});
+
+test('Vipps attempts that expire or are aborted never authorize, capture or expose a delivery profile', () => {
+  const order = { reference: 'rg-fixture', status: 'PENDING', subtotal: summary.subtotal, total: summary.total,
+    shipping_price: 9900, shipping_id: 'hjem-i-posten', profile: null, profile_verified: 0, captured: 0, refunded: 0 };
+  for (const state of ['ABORTED', 'EXPIRED']) {
+    assert.deepEqual(reconcile(order, payment(order.reference, state)), {
+      status: state, captured: 0, refunded: 0, profile: null, profileVerified: 0,
+    });
+    assert.throws(() => reconcile(order, payment(order.reference, state, { capturedAmount: money(summary.total) })));
+  }
 });
 
 test('settlement rejects amount, currency, address and partial captures before order fulfillment', () => {
@@ -164,6 +180,16 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
     async get() { return current; },
     async modify(order, operation) {
       modified++;
+      if (operation === 'refund') {
+        current = payment(order.reference, 'AUTHORIZED', {
+          capturedAmount: money(summary.total), refundedAmount: money(summary.total),
+        });
+        return;
+      }
+      if (operation === 'cancel') {
+        current = payment(order.reference, 'AUTHORIZED', { cancelledAmount: money(summary.total) });
+        return;
+      }
       assert.equal(operation, 'capture');
       current = payment(order.reference, 'AUTHORIZED', { capturedAmount: money(summary.total) });
       if (lostCaptureResponse) {
@@ -205,13 +231,35 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
 
   const previous = { seller: 'Tidligere selgertekst', terms: [{ heading: 'Vilkår', text: 'Tidligere vilkår' }],
     withdrawalForm: '/dokumenter/tidligere.pdf' };
+  const formBytes = new TextEncoder().encode('%PDF-1.7\nfixture');
+  let assetRequests = 0;
+  let omitForm = true;
+  const emailEnv = { ...env, ASSETS: { async fetch(request) {
+    assetRequests++;
+    assert.equal(new URL(request.url).pathname, previous.withdrawalForm);
+    return new Response(omitForm ? null : formBytes, {
+      status: omitForm ? 404 : 200, headers: { 'Content-Type': 'application/pdf' },
+    });
+  } } };
+  await withOrderLease(db, order.reference, row => assert.rejects(sendConfirmation(emailEnv, {
+    ...row, terms_document: JSON.stringify({ ...previous, withdrawalForm: 'https://outside.example/form.pdf' }),
+  }, () => assert.fail('No confirmation should be sent without the order form')), /Invalid order withdrawal form path/));
   await db.prepare('UPDATE shop_orders SET terms_document = ?').bind(JSON.stringify(previous)).run();
-  await withOrderLease(db, order.reference, row => sendConfirmation(env, row, async (_url, init) => {
+  await assert.rejects(withOrderLease(db, order.reference, row => sendConfirmation(emailEnv, row,
+    () => assert.fail('No confirmation should be sent without the order form'))), /Order withdrawal form unavailable/);
+  assert.equal((await db.prepare('SELECT email_started_at FROM shop_orders').first()).email_started_at, null);
+  omitForm = false;
+  await withOrderLease(db, order.reference, row => sendConfirmation(emailEnv, row, async (_url, init) => {
     const body = JSON.parse(init.body);
     assert.match(body.text, /Tidligere vilkår/);
     assert.match(body.text, /dokumenter\/tidligere\.pdf/);
+    assert.deepEqual(body.attachments, [{ filename: 'angreskjema.pdf',
+      content: Buffer.from(formBytes).toString('base64'), content_type: 'application/pdf' }]);
     return Response.json({ id: 'fixture' });
   }));
+  await withOrderLease(db, order.reference, row => sendConfirmation(emailEnv, row,
+    () => assert.fail('Confirmation was already sent')));
+  assert.equal(assetRequests, 2);
   assert.ok((await db.prepare('SELECT email_sent_at FROM shop_orders').first()).email_sent_at);
   let notices = 0;
   const noticeEnv = { ...env, ...operatorConfig };
@@ -232,6 +280,19 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
   assert.equal(notices, 2);
   assert.ok((await db.prepare('SELECT notice_sent_at FROM shop_orders').first()).notice_sent_at);
   assert.deepEqual(await orderStatus(env, initial.token), { status: 'CAPTURED', reference: current.reference });
+  await orderAction(env, order.reference, 'refund', provider);
+  await orderAction(env, order.reference, 'refund', provider);
+  const refunded = await db.prepare('SELECT status, captured, refunded, shipped_at FROM shop_orders').first();
+  assert.deepEqual(refunded, { status: 'REFUNDED', captured: summary.total, refunded: summary.total, shipped_at: order.shipped_at });
+
+  const second = await startOrder(env, { ...request, attempt: crypto.randomUUID() }, provider);
+  current = payment(current.reference);
+  await orderAction(env, current.reference, 'cancel', provider);
+  await orderAction(env, current.reference, 'cancel', provider);
+  assert.deepEqual(await orderStatus(env, second.token), { status: 'CANCELLED', reference: current.reference });
+  assert.deepEqual(await db.prepare('SELECT captured, refunded, shipped_at FROM shop_orders WHERE reference = ?')
+    .bind(current.reference).first(), { captured: 0, refunded: 0, shipped_at: null });
+  assert.equal(modified, 3);
   await assert.rejects(orderStatus(env, crypto.randomUUID()), { status: 404 });
   for (let count = 0; count < 12; count++) await limitCreation(db, 'fixture', '192.0.2.1', 1);
   await assert.rejects(limitCreation(db, 'fixture', '192.0.2.1', 1), { status: 429 });

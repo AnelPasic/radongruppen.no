@@ -38,7 +38,10 @@ export function createVipps(env, request = fetch) {
   async function accessToken() {
     if (token) return token;
     const response = await request(origin + '/accesstoken/get', {
-      method: 'POST', headers: { ...headers, client_id: env.VIPPS_CLIENT_ID, client_secret: env.VIPPS_CLIENT_SECRET },
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json',
+        client_id: env.VIPPS_CLIENT_ID, client_secret: env.VIPPS_CLIENT_SECRET },
+      body: '',
       signal: AbortSignal.timeout(6_000), redirect: 'error',
     });
     if (!response.ok) throw new VippsError(response.status);

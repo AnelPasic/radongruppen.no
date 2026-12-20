@@ -1,4 +1,5 @@
 import { formatPrice } from '../src/shop/cart.mjs';
+import { readBody } from './http.mjs';
 import { times } from './orders.mjs';
 
 const postPaymentStates = new Set(['AUTHORIZED', 'CAPTURED']);
@@ -28,9 +29,27 @@ async function deliver(env, order, type, message, request) {
 }
 
 export async function sendConfirmation(env, order, request = fetch) {
-  if (!order.profile || !order.terms_document || order.review || !postPaymentStates.has(order.status)) return;
+  if (!env.RESEND_ORDER_API_KEY || !env.ORDER_EMAIL_FROM || order.email_sent_at ||
+    !order.profile || !order.terms_document || order.review || !postPaymentStates.has(order.status)) return;
   const profile = JSON.parse(order.profile);
   const policies = JSON.parse(order.terms_document);
+  if (!/^\/dokumenter\/[a-z0-9-]+\.pdf$/.test(policies.withdrawalForm)) {
+    throw new Error('Invalid order withdrawal form path');
+  }
+  const formUrl = new URL(policies.withdrawalForm, env.SHOP_ORIGIN);
+  const form = await env.ASSETS.fetch(new Request(formUrl, { redirect: 'error' }));
+  if (!form.ok || !/^application\/pdf(?:\s*;|$)/i.test(form.headers.get('Content-Type') ?? '')) {
+    await form.body?.cancel();
+    throw new Error('Order withdrawal form unavailable');
+  }
+  const formBytes = await readBody(form, 512 * 1024);
+  if (new TextDecoder().decode(formBytes.subarray(0, 5)) !== '%PDF-') {
+    throw new Error('Invalid order withdrawal form');
+  }
+  let formBinary = '';
+  for (let start = 0; start < formBytes.length; start += 8192) {
+    formBinary += String.fromCharCode(...formBytes.subarray(start, start + 8192));
+  }
   const lines = JSON.parse(order.lines).map(line => line.quantity + ' × ' + line.name + ' — ' + formatPrice(line.total));
   const text = [
     'Ordre ' + order.reference + ' hos Radongruppen AS', ...lines,
@@ -39,10 +58,11 @@ export async function sendConfirmation(env, order, request = fetch) {
     profile.postcode + ' ' + profile.city, '',
     'Salgsbetingelser, versjon ' + order.terms_version, policies.seller,
     ...policies.terms.flatMap(section => ['', section.heading, section.text]),
-    '', 'Angrerettskjema: ' + env.SHOP_ORIGIN + policies.withdrawalForm,
+    '', 'Angrerettskjemaet er vedlagt. Du kan også laste det ned her: ' + formUrl.href,
   ].join('\n');
   await deliver(env, order, 'confirmation', {
     to: [profile.email], subject: 'Ordrebekreftelse fra Radongruppen · ' + order.reference, text,
+    attachments: [{ filename: 'angreskjema.pdf', content: btoa(formBinary), content_type: 'application/pdf' }],
   }, request);
 }
 

@@ -34,6 +34,15 @@
     },
     {
       "_block": "content",
+      "id": "lagring-av-ordre",
+      "heading": "Hvor lenge vi beholder ordreopplysninger",
+      "body": [
+        "Vi bruker ordre- og leveringsopplysningene til å oppfylle kjøpsavtalen. Navn, e-post og leveringsadresse i ordreoversikten slettes etter 365 dager fra utsending, kansellering eller refusjon. Vi beholder ordre- og betalingshistorikk så lenge det er nødvendig for regnskap og oppfølging av kjøpet."
+      ],
+      "headingAlign": "left"
+    },
+    {
+      "_block": "content",
       "id": "rettigheter",
       "heading": "Spørsmål om personvern",
       "body": [
