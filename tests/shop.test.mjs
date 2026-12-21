@@ -4,6 +4,7 @@ import { join, resolve, sep } from 'node:path';
 import { createHmac, createHash, pbkdf2Sync } from 'node:crypto';
 import test from 'node:test';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
+import { unstable_splitSqlQuery } from 'wrangler';
 import { quote, termsVersion } from '../src/shop/cart.mjs';
 import worker from '../worker/index.mjs';
 import { startOrder, orderAction, orderStatus, syncOrder, withOrderLease, limitCreation } from '../worker/orders.mjs';
@@ -13,6 +14,7 @@ import { sendConfirmation, sendOrderNotice } from '../worker/email.mjs';
 
 const items = [{ id: 'airthings', quantity: 1 }, { id: 'sporfilm-spar', quantity: 2 }];
 const summary = quote(items);
+const orderNumbersMigration = readFileSync(new URL('../migrations/0004_order_numbers.sql', import.meta.url), 'utf8');
 const config = {
   SHOP_ORIGIN: 'https://radongruppen.no', SHOP_ENABLED: 'true', VIPPS_ENV: 'test',
   VIPPS_MSN: '123456', VIPPS_CLIENT_ID: 'fixture', VIPPS_CLIENT_SECRET: 'fixture',
@@ -203,7 +205,10 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
   assert.deepEqual(await startOrder(env, request, provider), initial);
   assert.equal(created, 1);
   assert.equal((await db.prepare('SELECT count(*) AS total FROM shop_orders').first()).total, 1);
-  assert.deepEqual(await orderStatus(env, initial.token), { status: 'PENDING', reference: current.reference });
+  await db.batch(unstable_splitSqlQuery(orderNumbersMigration).map(statement => db.prepare(statement)));
+  assert.deepEqual(await startOrder(env, request, provider), initial);
+  assert.equal(created, 1);
+  assert.deepEqual(await orderStatus(env, initial.token), { status: 'PENDING', reference: current.reference, orderNumber: 'RG-1001' });
   await assert.rejects(orderAction(env, current.reference, 'ship', provider), { status: 409 });
   current = payment(current.reference);
   await withOrderLease(db, current.reference, async () => {
@@ -251,6 +256,8 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
   omitForm = false;
   await withOrderLease(db, order.reference, row => sendConfirmation(emailEnv, row, async (_url, init) => {
     const body = JSON.parse(init.body);
+    assert.equal(body.subject, 'Ordrebekreftelse fra Radongruppen · RG-1001');
+    assert.match(body.text, /^Ordre RG-1001 hos Radongruppen AS/);
     assert.match(body.text, /Tidligere vilkår/);
     assert.match(body.text, /dokumenter\/tidligere\.pdf/);
     assert.deepEqual(body.attachments, [{ filename: 'angreskjema.pdf',
@@ -262,11 +269,16 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
   assert.equal(assetRequests, 2);
   assert.ok((await db.prepare('SELECT email_sent_at FROM shop_orders').first()).email_sent_at);
   let notices = 0;
+  let firstNoticeBody;
   const noticeEnv = { ...env, ...operatorConfig };
   const noticeRequest = async (_url, init) => {
     notices++;
     const body = JSON.parse(init.body);
     assert.deepEqual(body.to, ['orders@example.test']);
+    assert.equal(body.subject, 'Vipps-bestilling RG-1001');
+    assert.match(body.text, /^Følg opp bestilling RG-1001/);
+    if (notices === 1) firstNoticeBody = init.body;
+    else assert.equal(init.body, firstNoticeBody);
     assert.equal(init.headers['Idempotency-Key'], 'radongruppen-merchant-order/' + order.reference);
     assert.match(body.text, new RegExp('/ordre/' + order.reference));
     assert.doesNotMatch(body.text, /fixture@example.test|Fiktiv gate/);
@@ -279,7 +291,7 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
   await sendNotice();
   assert.equal(notices, 2);
   assert.ok((await db.prepare('SELECT notice_sent_at FROM shop_orders').first()).notice_sent_at);
-  assert.deepEqual(await orderStatus(env, initial.token), { status: 'CAPTURED', reference: current.reference });
+  assert.deepEqual(await orderStatus(env, initial.token), { status: 'CAPTURED', reference: current.reference, orderNumber: 'RG-1001' });
   await orderAction(env, order.reference, 'refund', provider);
   await orderAction(env, order.reference, 'refund', provider);
   const refunded = await db.prepare('SELECT status, captured, refunded, shipped_at FROM shop_orders').first();
@@ -287,9 +299,18 @@ test('D1 preserves one order on retry and serializes capture and fulfillment', a
 
   const second = await startOrder(env, { ...request, attempt: crypto.randomUUID() }, provider);
   current = payment(current.reference);
+  await withOrderLease(db, current.reference, row => syncOrder(db, row, provider));
+  await db.prepare('UPDATE shop_orders SET notice_started_at = ? WHERE reference = ?')
+    .bind(Date.now(), current.reference).run();
+  await withOrderLease(db, current.reference, row => sendOrderNotice(noticeEnv, row, async (_url, init) => {
+    const body = JSON.parse(init.body);
+    assert.equal(body.subject, 'Vipps-bestilling ' + row.reference);
+    assert.equal(init.headers['Idempotency-Key'], 'radongruppen-merchant-order/' + row.reference);
+    return Response.json({ id: 'fixture-legacy-notice' });
+  }));
   await orderAction(env, current.reference, 'cancel', provider);
   await orderAction(env, current.reference, 'cancel', provider);
-  assert.deepEqual(await orderStatus(env, second.token), { status: 'CANCELLED', reference: current.reference });
+  assert.deepEqual(await orderStatus(env, second.token), { status: 'CANCELLED', reference: current.reference, orderNumber: 'RG-1002' });
   assert.deepEqual(await db.prepare('SELECT captured, refunded, shipped_at FROM shop_orders WHERE reference = ?')
     .bind(current.reference).first(), { captured: 0, refunded: 0, shipped_at: null });
   assert.equal(modified, 3);
@@ -319,7 +340,7 @@ test('order sign-in protects reads and mutations, throttles attempts and revokes
 
   const schema = ['0001_orders.sql', '0002_shipping_intent.sql', '0003_order_operations.sql']
     .map(file => readFileSync(new URL('../migrations/' + file, import.meta.url), 'utf8')).join('\n');
-  await db.batch(schema.split(';').map(statement => statement.trim()).filter(Boolean).map(statement => db.prepare(statement)));
+  await db.batch(unstable_splitSqlQuery(schema + '\n' + orderNumbersMigration).map(statement => db.prepare(statement)));
   let reference;
   await startOrder(env, { items, total: summary.total, termsVersion, attempt: crypto.randomUUID() }, {
     async create(order) { reference = order.reference; return 'https://pay-mt.vipps.no/fixture'; },
@@ -337,7 +358,11 @@ test('order sign-in protects reads and mutations, throttles attempts and revokes
   const setCookie = successful.headers.get('set-cookie');
   assert.match(setCookie, /^__Host-rg-order-session=.+; Path=\/; Max-Age=7200; Secure; HttpOnly; SameSite=Strict$/);
   const cookie = setCookie.split(';')[0];
-  assert.equal((await request(path, { headers: { Cookie: cookie } })).status, 200);
+  const order = await request(path, { headers: { Cookie: cookie } });
+  assert.equal(order.status, 200);
+  assert.match(await order.text(), /<h1>RG-1001<\/h1>/);
+  const list = await request('/ordre', { headers: { Cookie: cookie } });
+  assert.match(await list.text(), new RegExp('<a href="' + path + '">RG-1001</a>'));
   assert.equal((await request(path, { headers: { Cookie: cookie + 'x' } })).status, 403);
   assert.equal((await request(path, { headers: { Cookie: cookie } }, {
     ...env, ORDER_ADMIN_SESSION_SECRET: '3'.repeat(64),

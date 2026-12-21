@@ -19,6 +19,8 @@ Kjør `node scripts/setup-order-admin.mjs` i en privat, interaktiv terminal med 
 
 Ordreoversikten viser bekreftet trekk i Vipps og utsending hver for seg. Bekreft utsending når varen er klar. Workeren kontrollerer at trekk er bekreftet før utsendingen blir registrert. Ved avvik kontrolleres ordren mot Vipps. [Vipps Express](https://developer.vippsmobilepay.com/docs/APIs/epayment-api/api-guide/features/express/)
 
+Bruk ordrenummeret, for eksempel `RG-1001`, i kundedialogen. Ved oppslag hos Vipps finner du betalingsreferansen i ordredetaljene. Eldre ordrelenker og e-poster med den lange referansen peker fortsatt til samme ordre.
+
 Ved rollback settes `SHOP_ENABLED=false` på pilotversjonen. Behold ordredatabasen, ordreinnloggingen, webhooken og bakgrunnsjobben slik at eksisterende bestillinger kan følges opp.
 
 ## Kontaktskjema

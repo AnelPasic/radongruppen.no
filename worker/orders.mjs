@@ -10,6 +10,8 @@ const DAY = 24 * HOUR;
 const encoder = new TextEncoder();
 const measure = result => result.meta.changes === 1;
 
+export const formatOrderNumber = order => 'RG-' + order.order_number;
+
 export async function withOrderLease(db, reference, action) {
   const now = Date.now();
   const owner = crypto.randomUUID();
@@ -122,7 +124,7 @@ export async function orderStatus(env, token, now = Date.now()) {
       ? syncOrder(db, row, createVipps(env), now) : row);
     order = current ?? order;
   }
-  return { status: order.review ? 'REVIEW' : order.status, reference: order.reference };
+  return { status: order.review ? 'REVIEW' : order.status, reference: order.reference, orderNumber: formatOrderNumber(order) };
 }
 
 async function confirmShipment(db, order, vipps) {

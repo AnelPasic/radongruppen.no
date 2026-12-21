@@ -1,7 +1,7 @@
 import { formatPrice } from '../src/shop/cart.mjs';
 import { HttpError, privateHeaders, readBody, referencePattern, requireOrigin } from './http.mjs';
 import { orderAdminConfigured, orderAdminSignedIn, orderAdminUsername, signInOrderAdmin, signOutOrderAdmin } from './order-auth.mjs';
-import { orderAction, syncOrder, withOrderLease } from './orders.mjs';
+import { formatOrderNumber, orderAction, syncOrder, withOrderLease } from './orders.mjs';
 import { createVipps, merchantId } from './vipps.mjs';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -81,11 +81,12 @@ function detail(order) {
   const profile = order.profile ? JSON.parse(order.profile) : null;
   const operations = order.review ? [] : order.status === 'AUTHORIZED' && profile ? ['ship','cancel']
     : order.status === 'CAPTURED' ? (order.shipped_at || !profile ? ['refund'] : ['ship','refund']) : [];
-  return page(order.reference, `
+  return page(formatOrderNumber(order), `
     <dl><dt>Betaling</dt><dd>${order.review ? 'Må kontrolleres mot Vipps' : labels[order.status]} · ${money(order.total)}</dd>
       <dt>Trukket i Vipps</dt><dd>${money(order.captured)}</dd>
       <dt>Refundert</dt><dd>${money(order.refunded)}</dd>
-      <dt>Utsending</dt><dd>${order.shipped_at ? `Sendt ${escape(new Date(order.shipped_at).toISOString().slice(0, 10))}` : 'Avventer'}</dd></dl>
+      <dt>Utsending</dt><dd>${order.shipped_at ? `Sendt ${escape(new Date(order.shipped_at).toISOString().slice(0, 10))}` : 'Avventer'}</dd>
+      <dt>Vipps-referanse</dt><dd>${escape(order.reference)}</dd></dl>
     <ul>${JSON.parse(order.lines).map(item => `<li>${item.quantity} × ${escape(item.name)} · ${money(item.total)}</li>`).join('')}
       <li>Hjem i posten · ${money(order.shipping_price)}</li></ul>
     ${profile ? `<h2>Leveringsadresse</h2><address>${escape(profile.firstName)} ${escape(profile.lastName)}<br>
@@ -120,11 +121,11 @@ export async function adminRequest(request, env) {
     if (request.method === 'GET' && !ref) {
       const limit = 50;
       const before = Number(url.searchParams.get('before') || Date.now() + 1);
-      const { results } = await env.ORDERS.prepare(`SELECT reference, status, review, total, created_at FROM shop_orders
+      const { results } = await env.ORDERS.prepare(`SELECT reference, order_number, status, review, total, created_at FROM shop_orders
         WHERE merchant = ? AND created_at < ? ORDER BY created_at DESC LIMIT ?`)
         .bind(merchantId(env), Number.isSafeInteger(before) ? before : 0, limit).all();
       return page('Ordrer', `<div class="table"><table><thead><tr><th>Ordrenummer</th><th>Status</th><th>Total</th><th>Dato (UTC)</th></tr></thead>
-        <tbody>${results.map(row => `<tr><td><a href="/ordre/${escape(row.reference)}">${escape(row.reference)}</a></td>
+        <tbody>${results.map(row => `<tr><td><a href="/ordre/${escape(row.reference)}">${escape(formatOrderNumber(row))}</a></td>
         <td>${row.review ? 'Må kontrolleres' : labels[row.status]}</td><td>${money(row.total)}</td>
         <td>${escape(new Date(row.created_at).toISOString().slice(0, 16).replace('T',' '))}</td></tr>`).join('')}</tbody></table></div>
         ${results.length === limit ? `<p><a href="?before=${results.at(-1).created_at}">Eldre ordrer</a></p>` : ''}`, 200, {}, true);
