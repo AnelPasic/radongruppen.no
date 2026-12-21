@@ -25,6 +25,6 @@ Ved rollback settes `SHOP_ENABLED=false` på pilotversjonen. Behold ordredatabas
 
 ## Kontaktskjema
 
-Adapteren i `lead-intake` bruker MWS-revisjonen i `kit-lock.json`. Gjennomgangslenken er bundet til `radongruppen-intake` via `INTAKE` og inngangspunktet `IntakeService`. Den separate databasen `radongruppen-leads` lagrer henvendelser fra kontaktskjemaet i 365 dager. Varsler skal gå til `post@radongruppen.no` via samme Resend-konto som butikken, med egen Worker Secret `RESEND_API_KEY`.
+Adapteren i `lead-intake` bruker MWS-revisjonen i `kit-lock.json`. Gjennomgangslenken er bundet til `radongruppen-intake` via `INTAKE` og inngangspunktet `IntakeService`. Den separate databasen `radongruppen-leads` lagrer henvendelser fra kontaktskjemaet i 365 dager. Varsler går til `post@radongruppen.no` via samme Resend-konto som butikken, med egen Worker Secret `RESEND_API_KEY`. Svar på henvendelsene fra postkassen, etter samme oppsett som Femundsundet.
 
-Hold `CONTACT_ENABLED=false` til skjemainnboksen har fått Access-tilgang for den som følger opp henvendelser, og utsending er klargjort. Kontroller deretter D1-kvittering og mottak av én godkjent testhenvendelse. Sett `CONTACT_ENABLED=false` for å stenge nye innsendinger mens skjemainnboksen og databasen beholdes. [MWS Lead Intake](https://github.com/AnelPasic/MedonWebSystem/tree/main/kits/lead-intake)
+Den offentlige kontaktruten ligger på gjennomgangslenken. Backendens `/admin/` er stengt, og operatører kan kontrollere leveringsstatus med autorisert Cloudflare-tilgang. Kontroller D1-kvittering og e-post ved godkjent test. Sett `CONTACT_ENABLED=false` for å stenge nye innsendinger og fortsatt beholde D1 og e-postjobben. [MWS Lead Intake](https://github.com/AnelPasic/MedonWebSystem/tree/main/kits/lead-intake)

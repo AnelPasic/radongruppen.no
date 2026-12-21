@@ -51,7 +51,7 @@
   "vars": {
     "SHOP_ENABLED": "true",
     "SHOP_APPROVED_TERMS": "2026-12-20",
-    "CONTACT_ENABLED": "false",
+    "CONTACT_ENABLED": "true",
     "VIPPS_ENV": "production",
     "VIPPS_MSN": "1208635",
     "SHOP_ORIGIN": "https://gjennomgang-radongruppen-no.anel.workers.dev",
