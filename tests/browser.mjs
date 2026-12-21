@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const origin = process.argv[2] ?? 'http://127.0.0.1:8787';
+const checkoutOpen = process.argv.includes('--checkout-open');
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
@@ -39,7 +40,15 @@ try {
     const quantity = page.getByRole('spinbutton', { name: 'Antall Airthings Wave' });
     await quantity.fill('2');
     resumeConfig();
-    await page.getByText('Vipps-betaling er ikke tilgjengelig akkurat nå.').waitFor();
+    if (checkoutOpen) {
+      const checkout = page.getByRole('button', { name: 'Bestill og betal med Vipps' });
+      await page.locator('[data-cart-form] button[type="submit"]:enabled').waitFor();
+      assert.equal(await checkout.isEnabled(), true);
+      assert.equal(await page.getByRole('checkbox').evaluate(input => input.required && !input.checked), true);
+      assert.equal(await page.getByText('Testbutikk. Bruk Vipps-testappen.').count(), 0);
+    } else {
+      await page.getByText('Vipps-betaling er ikke tilgjengelig akkurat nå.').waitFor();
+    }
     await quantity.press('Tab');
     assert.equal(await numericTotal(), '4649');
     assert.equal(await quantity.evaluate(input => input === document.activeElement), false);
