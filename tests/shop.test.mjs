@@ -11,6 +11,7 @@ import { startOrder, orderAction, orderStatus, syncOrder, withOrderLease, limitC
 import { checkoutEnabled, createVipps, validWebhook } from '../worker/vipps.mjs';
 import { reconcile } from '../worker/payment-state.mjs';
 import { sendConfirmation, sendOrderNotice } from '../worker/email.mjs';
+import leadConfig from '../lead-intake/frontend-config.mjs';
 
 const items = [{ id: 'airthings', quantity: 1 }, { id: 'sporfilm-spar', quantity: 2 }];
 const summary = quote(items);
@@ -148,6 +149,28 @@ test('public routes deny disabled payments, untrusted origins and anonymous orde
   assert.equal(checkoutEnabled(approved, config.SHOP_ORIGIN), true);
   assert.equal(checkoutEnabled({ ...approved, ORDER_ADMIN_SESSION_SECRET: '' }, config.SHOP_ORIGIN), false);
   assert.equal(checkoutEnabled({ ...approved, ORDER_NOTIFICATION_TO: '' }, config.SHOP_ORIGIN), false);
+});
+
+test('contact form is brokered only on the configured pilot origin when enabled', async () => {
+  const origin = leadConfig.SITE_ORIGIN;
+  const response = (destination, requestOrigin, enabled) => worker.fetch(new Request(destination + '/api/leads', {
+    method: 'POST',
+    headers: { Origin: requestOrigin, 'Content-Type': 'application/json', 'Idempotency-Key': 'contact-fixture' },
+    body: JSON.stringify({ form: 'kontakt' }),
+  }), {
+    CONTACT_ENABLED: enabled,
+    INTAKE: { async submit(input, context) {
+      assert.equal(input.form, 'kontakt');
+      assert.equal(context.origin, origin);
+      return { created: true, ok: true };
+    } },
+  }, {});
+  assert.equal((await response(origin, origin, 'false')).status, 503);
+  assert.equal((await response(config.SHOP_ORIGIN, config.SHOP_ORIGIN, 'true')).status, 503);
+  assert.equal((await response(origin, config.SHOP_ORIGIN, 'true')).status, 403);
+  const saved = await response(origin, origin, 'true');
+  assert.equal(saved.status, 201);
+  assert.deepEqual(await saved.json(), { ok: true });
 });
 
 test('D1 preserves one order on retry and serializes capture and fulfillment', async t => {

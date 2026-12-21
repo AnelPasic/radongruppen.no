@@ -7,7 +7,8 @@ import { limitCreation, orderStatus, startOrder, syncOrder, times, withOrderLeas
 import { checkoutEnabled, createVipps, merchantId, validWebhook } from './vipps.mjs';
 
 const shopPaths = new Set(['/api/shop/config', '/api/shop/create', '/api/shop/status', '/api/shop/vipps']);
-const contactEnabled = (env, origin) => Boolean(env.INTAKE && env.CONTACT_ENABLED === 'true' && origin === leadConfig.SITE_ORIGIN);
+const contactEnabled = (env, origin) => Boolean(env.INTAKE && env.CONTACT_ENABLED === 'true' &&
+  leadConfig.PRIVACY_APPROVED === 'true' && origin === leadConfig.SITE_ORIGIN);
 
 async function shop(request, env, url) {
   const { pathname, origin } = url;

@@ -42,7 +42,7 @@ const labels: Record<string, string> = {
 </section>
 <script>
   import { bindLeadForm } from '../../lead-intake/src/browser.mjs';
-  const forms = document.querySelectorAll<HTMLFormElement>('form[data-medon-lead]');
+  const forms = document.querySelectorAll<HTMLFormElement>('form[data-medon-lead][data-form-id="kontakt"]');
   if (forms.length) {
     fetch('/api/shop/config', { cache: 'no-store' })
       .then(response => response.json())

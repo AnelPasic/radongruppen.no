@@ -1,11 +1,11 @@
 {
   "siteId": "radongruppen",
   "siteLabel": "Radongruppen AS",
-  "siteOrigin": "https://radongruppen.no",
-  "ingressOrigin": "https://radongruppen-intake.unconfigured.invalid",
+  "siteOrigin": "https://gjennomgang-radongruppen-no.anel.workers.dev",
+  "ingressOrigin": "https://radongruppen-intake.anel.workers.dev",
   "workerName": "radongruppen-intake",
   "databaseName": "radongruppen-leads",
-  "databaseId": "00000000-0000-0000-0000-000000000000",
+  "databaseId": "0623df46-846d-44ad-bd2f-02160d28a022",
   "installationMode": "customer",
   "timezone": "Europe/Oslo",
   "forms": {
@@ -173,7 +173,7 @@
   },
   "packages": [],
   "privacy": {
-    "approved": false
+    "approved": true
   },
   "attribution": {
     "mode": "off",

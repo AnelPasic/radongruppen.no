@@ -19,6 +19,13 @@
       "*/2 * * * *"
     ]
   },
+  "services": [
+    {
+      "binding": "INTAKE",
+      "service": "radongruppen-intake",
+      "entrypoint": "IntakeService"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
