@@ -1,48 +1,69 @@
 {
   "slug": "kontakt-oss",
-  "kind": "article",
   "seo": {
     "title": "Kontakt Radongruppen AS",
     "description": "E-post: post@radongruppen.no | Telefon:91366200 | Postadresse: Radongruppen AS, Gjøkfaret 11, 1407 Vinterbro"
   },
   "hero": {
     "layout": "centered-none",
+    "surface": "default",
     "title": "Kontakt Oss",
     "support": "E-post: post@radongruppen.no | Telefon:91366200 | Postadresse: Radongruppen AS, Gjøkfaret 11, 1407 Vinterbro",
-    "visual": {
-      "kind": "none"
-    },
     "primaryCta": {
       "label": "Send en henvendelse",
       "href": "/kontakt-oss#henvendelse"
+    },
+    "secondaryCta": {},
+    "highlights": [],
+    "visual": {
+      "kind": "none"
     }
   },
   "sections": [
     {
-      "_block": "content",
+      "id": "informasjon",
+      "heading": "Kontaktinformasjon",
+      "headingAlign": "left",
+      "layout": "default",
+      "surface": "default",
+      "body": [
+        "**Adresse:** Tapperiveien 10, 1619 Fredrikstad\n\n**Telefon:** [91 36 62 00](tel:91366200)\n\n**E-post:** [post@radongruppen.no](mailto:post@radongruppen.no)\n\n**Åpningstider:** Man-Fre: 09-16"
+      ],
+      "items": [],
+      "afterCards": [],
+      "links": [],
+      "visibility": "visible",
+      "_block": "content"
+    },
+    {
+      "entry": "radon-og-myndighetene",
+      "visibility": "visible",
+      "_block": "sharedContent"
+    },
+    {
       "id": "les-videre",
       "heading": "Om oss",
+      "headingAlign": "left",
+      "layout": "default",
+      "surface": "default",
       "body": [],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Les mer",
           "href": "/kontakt-oss/om-oss"
         }
       ],
-      "headingAlign": "left"
-    },
-    {
-      "_block": "content",
-      "id": "informasjon",
-      "heading": "Kontaktinformasjon",
-      "body": [
-        "**Adresse:** Tapperiveien 10, 1619 Fredrikstad\n\n**Telefon:** [91 36 62 00](tel:91366200)\n\n**E-post:** [post@radongruppen.no](mailto:post@radongruppen.no)\n\n**Åpningstider:** Man-Fre: 09-16"
-      ],
-      "headingAlign": "left"
-    },
-    {
-      "_block": "sharedContent",
-      "entry": "radon-og-myndighetene"
+      "visibility": "visible",
+      "_block": "content"
     }
-  ]
+  ],
+  "faq": [],
+  "listing": {
+    "visible": true,
+    "visual": []
+  },
+  "kind": "article",
+  "advanced": {}
 }
