@@ -145,7 +145,8 @@ test('public routes deny disabled payments, untrusted origins and anonymous orde
   assert.equal(checkoutEnabled({ ...env, SHOP_ENABLED: 'true', VIPPS_ENV: 'production' }, config.SHOP_ORIGIN), false);
   const production = { ...env, ...operatorConfig, VIPPS_ENV: 'production', SHOP_ENABLED: 'true' };
   assert.equal(checkoutEnabled(production, config.SHOP_ORIGIN), false);
-  const approved = { ...production, SHOP_APPROVED_TERMS: termsVersion };
+  assert.equal(checkoutEnabled({ ...production, SHOP_APPROVED_TERMS: termsVersion }, config.SHOP_ORIGIN), false);
+  const approved = { ...production, SHOP_APPROVED_TERMS: termsVersion, VIPPS_PRODUCTION_WEBHOOK_SECRET: 'fixture-production' };
   assert.equal(checkoutEnabled(approved, config.SHOP_ORIGIN), true);
   assert.equal(checkoutEnabled({ ...approved, ORDER_ADMIN_SESSION_SECRET: '' }, config.SHOP_ORIGIN), false);
   assert.equal(checkoutEnabled({ ...approved, ORDER_NOTIFICATION_TO: '' }, config.SHOP_ORIGIN), false);

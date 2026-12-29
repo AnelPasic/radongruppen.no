@@ -4,9 +4,18 @@
 
 Piloten bruker [det midlertidige domenet](https://gjennomgang-radongruppen-no.anel.workers.dev), Workeren `radongruppen-no`, ordredatabasen `radongruppen-orders` og Radongruppens eget Vipps-salgssted i produksjon. Kunder kan bestille uten konto når piloten er åpen. Alle bestillinger behandles som vanlige ordrer. Testkjøperen godkjenner selv prøveordren i Vipps. Hoveddomenet og DNS inngår ikke i piloten.
 
-## Klargjøring av hoveddomenet
+## Hoveddomenet
 
-Bruk `https://radongruppen.no` som `SHOP_ORIGIN` og `CONTACT_ORIGIN` i versjonen for hoveddomenet. Sett samme adresse som `SITE_ORIGIN` i `radongruppen-intake` ved overgangen. La kjøp og skjema være av i den klargjorte versjonen mens Vipps-webhooken og Resend-utsendingen kontrolleres. Gjennomgangsversjonen bruker fortsatt sitt eget domene. Behold ordredatabasen og bekreft at ingen betalinger venter før overgangen.
+Bruk `https://radongruppen.no` som `SHOP_ORIGIN` og `CONTACT_ORIGIN` i produksjonsversjonen. `radongruppen-intake` bruker samme adresse som `SITE_ORIGIN`. Produksjonens Vipps-webhook bruker `VIPPS_PRODUCTION_WEBHOOK_SECRET`. Gjennomgangsversjonen bruker fortsatt sitt eget domene og `VIPPS_WEBHOOK_SECRET`, slik at ordrelenker fra piloten fungerer.
+
+Bygg nettstedet og last opp produksjonsversjonen med kommandoen under. Kontroller bindinger og signert webhook før du aktiverer versjonen for hoveddomenet. Git-bygget oppdaterer gjennomgangslenken separat.
+
+```powershell
+npm run build
+npx wrangler versions upload --var 'SHOP_ORIGIN:https://radongruppen.no' --var 'CONTACT_ORIGIN:https://radongruppen.no' --var 'SHOP_ENABLED:true' --var 'CONTACT_ENABLED:true'
+```
+
+`www.radongruppen.no` går til `radongruppen.no` via Worker-ruten i `wrangler.www.jsonc`. Ruten beholder sti og søkeparametere.
 
 ## Innlogging for ordreansvarlig
 
@@ -31,4 +40,4 @@ Ved rollback settes `SHOP_ENABLED=false` på pilotversjonen. Behold ordredatabas
 
 Adapteren i `lead-intake` bruker MWS-revisjonen i `kit-lock.json`. Gjennomgangslenken er bundet til `radongruppen-intake` via `INTAKE` og inngangspunktet `IntakeService`. Den separate databasen `radongruppen-leads` lagrer henvendelser fra kontaktskjemaet i 365 dager. Varsler går til `post@radongruppen.no` via samme Resend-konto som butikken, med egen Worker Secret `RESEND_API_KEY`. Svar på henvendelsene fra postkassen, etter samme oppsett som Femundsundet.
 
-Den offentlige kontaktruten ligger på gjennomgangslenken. Backendens `/admin/` er stengt, og operatører kan kontrollere leveringsstatus med autorisert Cloudflare-tilgang. Kontroller D1-kvittering og e-post ved godkjent test. Sett `CONTACT_ENABLED=false` for å stenge nye innsendinger og fortsatt beholde D1 og e-postjobben. [MWS Lead Intake](https://github.com/AnelPasic/MedonWebSystem/tree/main/kits/lead-intake)
+Den offentlige kontaktruten ligger på hoveddomenet. Backendens `/admin/` er stengt, og operatører kan kontrollere leveringsstatus med autorisert Cloudflare-tilgang. Sett mottakerne i `LEAD_TO_EMAIL`. Kontroller D1-kvittering og e-post ved godkjent test. Sett `CONTACT_ENABLED=false` for å stenge nye innsendinger og fortsatt beholde D1 og e-postjobben. [MWS Lead Intake](https://github.com/AnelPasic/MedonWebSystem/tree/main/kits/lead-intake)

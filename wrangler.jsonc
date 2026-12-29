@@ -49,9 +49,9 @@
     }
   },
   "vars": {
-    "SHOP_ENABLED": "true",
+    "SHOP_ENABLED": "false",
     "SHOP_APPROVED_TERMS": "2026-12-20",
-    "CONTACT_ENABLED": "true",
+    "CONTACT_ENABLED": "false",
     "VIPPS_ENV": "production",
     "VIPPS_MSN": "1208635",
     "SHOP_ORIGIN": "https://gjennomgang-radongruppen-no.anel.workers.dev",

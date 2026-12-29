@@ -4,7 +4,7 @@ import { adminRequest } from './admin.mjs';
 import { sendConfirmation, sendOrderNotice } from './email.mjs';
 import { HttpError, json, privateHeaders, readBody, readJson, referencePattern, requireOrigin } from './http.mjs';
 import { limitCreation, orderStatus, startOrder, syncOrder, times, withOrderLease } from './orders.mjs';
-import { checkoutEnabled, createVipps, merchantId, validWebhook } from './vipps.mjs';
+import { checkoutEnabled, createVipps, merchantId, validWebhook, webhookSecret } from './vipps.mjs';
 
 const shopPaths = new Set(['/api/shop/config', '/api/shop/create', '/api/shop/status', '/api/shop/vipps']);
 const contactOrigin = env => env.CONTACT_ORIGIN ?? leadConfig.SITE_ORIGIN;
@@ -21,7 +21,7 @@ async function shop(request, env, url) {
   if (!env.ORDERS || origin !== env.SHOP_ORIGIN) throw new HttpError(503, 'Nettbutikken er midlertidig utilgjengelig.');
   if (pathname === '/api/shop/vipps') {
     const body = await readBody(request, 16_384);
-    if (!await validWebhook(request, body, env.VIPPS_WEBHOOK_SECRET)) throw new HttpError(401, 'Ugyldig signatur.');
+    if (!await validWebhook(request, body, webhookSecret(env))) throw new HttpError(401, 'Ugyldig signatur.');
     let event;
     try { event = JSON.parse(new TextDecoder().decode(body)); }
     catch { throw new HttpError(400, 'Ugyldig hendelse.'); }
