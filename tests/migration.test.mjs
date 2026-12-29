@@ -60,7 +60,7 @@ test('CMS retains edited page content without changing the migration URLs and ev
   assert.equal(collection.path, pageDir);
   assert.equal(collection.fields.find(field => field.name === 'slug').readonly, true);
   assert.equal(collection.operations.delete, false);
-  assert.equal(redirects.filter(([, target]) => !paths.includes(target)).length, 51);
+  assert.equal(redirects.filter(([, target]) => !paths.includes(target)).length, 52);
   assert.equal(new Set(redirects.map(([original]) => original)).size, redirects.length);
   for (const [original, target, status] of redirects) {
     assert.ok(original.startsWith('/'));
