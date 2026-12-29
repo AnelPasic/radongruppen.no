@@ -7,8 +7,9 @@ import { limitCreation, orderStatus, startOrder, syncOrder, times, withOrderLeas
 import { checkoutEnabled, createVipps, merchantId, validWebhook } from './vipps.mjs';
 
 const shopPaths = new Set(['/api/shop/config', '/api/shop/create', '/api/shop/status', '/api/shop/vipps']);
+const contactOrigin = env => env.CONTACT_ORIGIN ?? leadConfig.SITE_ORIGIN;
 const contactEnabled = (env, origin) => Boolean(env.INTAKE && env.CONTACT_ENABLED === 'true' &&
-  leadConfig.PRIVACY_APPROVED === 'true' && origin === leadConfig.SITE_ORIGIN);
+  leadConfig.PRIVACY_APPROVED === 'true' && origin === contactOrigin(env));
 
 async function shop(request, env, url) {
   const { pathname, origin } = url;
@@ -88,7 +89,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/leads') {
       if (!contactEnabled(env, url.origin)) return json({ ok: false, error: 'unavailable' }, 503);
-      return handleLeadRequest(request, { ...leadConfig, INTAKE: env.INTAKE, PUBLIC_LEADS_ENABLED: 'true' }, ctx,
+      return handleLeadRequest(request, {
+        ...leadConfig, SITE_ORIGIN: contactOrigin(env), INTAKE: env.INTAKE, PUBLIC_LEADS_ENABLED: 'true',
+      }, ctx,
         () => env.ASSETS.fetch(request));
     }
     if (url.pathname === '/ordre' || url.pathname.startsWith('/ordre/')) return adminRequest(request, env);

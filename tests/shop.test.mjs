@@ -151,17 +151,18 @@ test('public routes deny disabled payments, untrusted origins and anonymous orde
   assert.equal(checkoutEnabled({ ...approved, ORDER_NOTIFICATION_TO: '' }, config.SHOP_ORIGIN), false);
 });
 
-test('contact form is brokered only on the configured pilot origin when enabled', async () => {
+test('contact form uses one configured origin and rejects cross-origin submissions', async () => {
   const origin = leadConfig.SITE_ORIGIN;
-  const response = (destination, requestOrigin, enabled) => worker.fetch(new Request(destination + '/api/leads', {
+  const response = (destination, requestOrigin, enabled, contactOrigin) => worker.fetch(new Request(destination + '/api/leads', {
     method: 'POST',
     headers: { Origin: requestOrigin, 'Content-Type': 'application/json', 'Idempotency-Key': 'contact-fixture' },
     body: JSON.stringify({ form: 'kontakt' }),
   }), {
     CONTACT_ENABLED: enabled,
+    CONTACT_ORIGIN: contactOrigin,
     INTAKE: { async submit(input, context) {
       assert.equal(input.form, 'kontakt');
-      assert.equal(context.origin, origin);
+      assert.equal(context.origin, contactOrigin ?? origin);
       return { created: true, ok: true };
     } },
   }, {});
@@ -171,6 +172,9 @@ test('contact form is brokered only on the configured pilot origin when enabled'
   const saved = await response(origin, origin, 'true');
   assert.equal(saved.status, 201);
   assert.deepEqual(await saved.json(), { ok: true });
+  assert.equal((await response(origin, origin, 'true', config.SHOP_ORIGIN)).status, 503);
+  assert.equal((await response(config.SHOP_ORIGIN, origin, 'true', config.SHOP_ORIGIN)).status, 403);
+  assert.equal((await response(config.SHOP_ORIGIN, config.SHOP_ORIGIN, 'true', config.SHOP_ORIGIN)).status, 201);
 });
 
 test('D1 preserves one order on retry and serializes capture and fulfillment', async t => {

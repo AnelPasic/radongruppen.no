@@ -4,6 +4,10 @@
 
 Piloten bruker [det midlertidige domenet](https://gjennomgang-radongruppen-no.anel.workers.dev), Workeren `radongruppen-no`, ordredatabasen `radongruppen-orders` og Radongruppens eget Vipps-salgssted i produksjon. Kunder kan bestille uten konto når piloten er åpen. Alle bestillinger behandles som vanlige ordrer. Testkjøperen godkjenner selv prøveordren i Vipps. Hoveddomenet og DNS inngår ikke i piloten.
 
+## Klargjøring av hoveddomenet
+
+Bruk `https://radongruppen.no` som `SHOP_ORIGIN` og `CONTACT_ORIGIN` i versjonen for hoveddomenet. Sett samme adresse som `SITE_ORIGIN` i `radongruppen-intake` ved overgangen. La kjøp og skjema være av i den klargjorte versjonen mens Vipps-webhooken og Resend-utsendingen kontrolleres. Gjennomgangsversjonen bruker fortsatt sitt eget domene. Behold ordredatabasen og bekreft at ingen betalinger venter før overgangen.
+
 ## Innlogging for ordreansvarlig
 
 Ordreansvarlig bruker `/ordre` og brukernavnet `ordreansvarlig`. Workeren validerer sesjonen på serveren før den leser eller endrer en ordre. Sesjonen varer i to timer og avsluttes i databasen ved utlogging. Innloggingsforsøk begrenses til fem per IP-adresse og 30 totalt per ti minutter.
