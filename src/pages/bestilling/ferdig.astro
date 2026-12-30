@@ -1,8 +1,27 @@
 ---
 import BaseLayout from '../../components/BaseLayout.astro';
+
+const confettiColors = ['bg-primary', 'bg-accent', 'bg-success', 'bg-warning', 'bg-info'];
+const confettiPieces = Array.from({ length: 28 }, (_, index) => ({
+  color: confettiColors[index % confettiColors.length],
+  shape: index % 3 === 0 ? 'size-1.5 rounded-full' : 'h-2.5 w-1.5 rounded-sm',
+  style: {
+    '--position': `${2 + index * 3.5}%`,
+    '--drift': `${((index % 7) - 3) * 14}px`,
+    '--turn': index % 2 === 0 ? '400deg' : '-480deg',
+    '--duration': `${1700 + (index % 6) * 130}ms`,
+    '--delay': `${(index * 67) % 390}ms`,
+  },
+}));
 ---
 <BaseLayout title="Ordrestatus | Radongruppen AS" description="Se status for Vipps-bestillingen din." noindex>
-  <section class="shell py-12">
+  <section class="shell relative isolate py-12">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden motion-reduce:hidden"
+      data-order-confetti aria-hidden="true" hidden>
+      {confettiPieces.map(piece =>
+        <span class:list={['confetti-piece absolute -top-3', piece.color, piece.shape]} style={piece.style}></span>
+      )}
+    </div>
     <h1 class="mb-5 text-4xl font-semibold">Ordrestatus</h1>
     <p data-order-status role="status">Vi sjekker bestillingen med Vipps …</p>
     <p class="mt-3" data-order-number hidden></p>
@@ -10,11 +29,25 @@ import BaseLayout from '../../components/BaseLayout.astro';
     <noscript><p>Slå på JavaScript for å se status, eller kontakt oss på 91 36 62 00.</p></noscript>
   </section>
 </BaseLayout>
+<style>
+  .confetti-piece {
+    left: var(--position);
+    animation: order-confetti var(--duration) ease-out var(--delay) both;
+  }
+
+  @keyframes order-confetti {
+    0% { opacity: 0; transform: translateY(-0.75rem) rotate(0deg); }
+    12% { opacity: 0.85; }
+    72% { opacity: 0.75; }
+    100% { opacity: 0; transform: translate(var(--drift), 19rem) rotate(var(--turn)); }
+  }
+</style>
 <script>
   import { readCart, saveCart } from '../../shop/browser-cart.mjs';
   const token = new URL(location.href).searchParams.get('ref');
   const status = document.querySelector<HTMLElement>('[data-order-status]')!;
   const orderNumber = document.querySelector<HTMLElement>('[data-order-number]')!;
+  const confetti = document.querySelector<HTMLElement>('[data-order-confetti]')!;
   const texts: Record<string,string> = {
     PENDING: 'Vi venter på svar fra Vipps.',
     AUTHORIZED: 'Bestillingen er mottatt. Beløpet er reservert og trekkes når vi sender varene.',
@@ -25,6 +58,18 @@ import BaseLayout from '../../components/BaseLayout.astro';
     REFUNDED: 'Betalingen er refundert.',
     REVIEW: 'Vi må kontrollere denne bestillingen. Kontakt oss hvis du har spørsmål.',
   };
+  function celebrateOrder(number: string | undefined) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (number) {
+      try {
+        const key = 'radongruppen-celebrated:' + number;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+      } catch { /* The animation still works when browser storage is unavailable. */ }
+    }
+    confetti.hidden = false;
+    window.setTimeout(() => { confetti.hidden = true; }, 3000);
+  }
   function updateLocalCart(payment: string) {
     try {
       const pending = JSON.parse(localStorage.getItem('radongruppen-ventende') ?? 'null');
@@ -52,6 +97,7 @@ import BaseLayout from '../../components/BaseLayout.astro';
         orderNumber.hidden = false;
         if (order.status !== 'PENDING') {
           if (order.status !== 'REVIEW') updateLocalCart(order.status);
+          if (order.status === 'AUTHORIZED' || order.status === 'CAPTURED') celebrateOrder(order.orderNumber);
           break;
         }
       } catch {
